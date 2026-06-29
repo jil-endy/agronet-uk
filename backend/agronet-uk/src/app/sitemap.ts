@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { PRODUCTS, FARMS } from "@/lib/mock-data"
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://agronet-uk.vercel.app"
+const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://agronet-uk-web.vercel.app"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()

@@ -166,6 +166,11 @@ interface DataContextType {
   redeemGiftCard: (code: string) => number
   payWithWallet: (amount: number) => boolean
 
+  // Saved recipes
+  savedRecipes: number[]
+  isRecipeSaved: (recipeId: number) => boolean
+  toggleSavedRecipe: (recipeId: number) => void
+
   hydrated: boolean
 }
 
@@ -195,6 +200,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [rewards, setRewards] = usePersistentState<Rewards>("agronet:rewards", REWARD_SEED)
   const [compareList, setCompareList] = usePersistentState<number[]>("agronet:compare", [])
   const [csaSubscriptions, setCsaSubscriptions] = usePersistentState<CsaSubscription[]>("agronet:csa", [])
+  const [savedRecipes, setSavedRecipes] = usePersistentState<number[]>("agronet:savedRecipes", [])
   const [conversations, setConversations] = usePersistentState<Conversation[]>("agronet:conversations", SEED_CONVERSATIONS)
   const [walletBalance, setWalletBalance] = usePersistentState<number>("agronet:wallet", WALLET_SEED)
   const [walletTxns, setWalletTxns] = usePersistentState<WalletTxn[]>("agronet:wallet-txns", SEED_WALLET_TXNS)
@@ -336,6 +342,12 @@ export function DataProvider({ children }: { children: ReactNode }) {
     [setCsaSubscriptions]
   )
 
+  const isRecipeSaved = useCallback((id: number) => savedRecipes.includes(id), [savedRecipes])
+  const toggleSavedRecipe = useCallback(
+    (id: number) => setSavedRecipes((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id])),
+    [setSavedRecipes]
+  )
+
   const sendMessage = useCallback(
     (conversationId: string, text: string, from: "you" | "farm" = "you") => {
       const time = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
@@ -429,6 +441,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
     topUpWallet,
     redeemGiftCard,
     payWithWallet,
+    savedRecipes,
+    isRecipeSaved,
+    toggleSavedRecipe,
     hydrated: h1 && h2 && h3,
   }
 

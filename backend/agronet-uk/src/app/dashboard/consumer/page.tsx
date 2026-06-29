@@ -24,7 +24,7 @@ const BADGES = [
 
 export default function ConsumerDashboard() {
   const { user } = useAuth()
-  const { allOrders, wishlist, rewards } = useData()
+  const { allOrders, wishlist, rewards, savedRecipes } = useData()
   const orders = allOrders
   const firstName = user?.name?.split(" ")[0] || "there"
   const totalSpent = orders.reduce((sum, o) => sum + o.total, 0)
@@ -167,18 +167,26 @@ export default function ConsumerDashboard() {
         </TabsContent>
 
         <TabsContent value="recipes">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {RECIPES.slice(0, 3).map((r) => (
-              <div key={r.id} className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={r.image} alt={r.title} className="aspect-[16/9] w-full object-cover" />
-                <div className="p-4">
-                  <p className="flex items-center gap-1 text-xs text-[#6B7280]"><BookOpen className="h-3 w-3" />Saved recipe</p>
-                  <h3 className="mt-1 font-playfair font-semibold text-[#2C2C2A]">{r.title}</h3>
-                </div>
-              </div>
-            ))}
-          </div>
+          {savedRecipes.length === 0 ? (
+            <div className="flex flex-col items-center rounded-2xl border border-dashed border-[#E5E7EB] bg-white py-14 text-center">
+              <BookOpen className="h-9 w-9 text-[#1A3C2B]/30" />
+              <p className="mt-3 text-[#6B7280]">No saved recipes yet. Bookmark recipes to find them here.</p>
+              <Button asChild className="mt-4"><Link href="/recipes">Browse recipes</Link></Button>
+            </div>
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {RECIPES.filter((r) => savedRecipes.includes(r.id)).map((r) => (
+                <Link key={r.id} href="/recipes" className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white transition-shadow hover:shadow-md">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={r.image} alt={r.title} className="aspect-[16/9] w-full object-cover" />
+                  <div className="p-4">
+                    <p className="flex items-center gap-1 text-xs text-[#6B7280]"><BookOpen className="h-3 w-3" />by {r.farm}</p>
+                    <h3 className="mt-1 font-playfair font-semibold text-[#2C2C2A]">{r.title}</h3>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="rewards" className="space-y-6">

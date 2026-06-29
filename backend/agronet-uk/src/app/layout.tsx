@@ -8,7 +8,7 @@ import { Footer } from '@/components/layout/footer'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' })
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://agronet-uk.vercel.app'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://agronet-uk-web.vercel.app'
 const DESCRIPTION =
   'AgroNet UK is the farm-to-table marketplace connecting British farms directly with your kitchen. Fresh, traceable, sustainable produce delivered to your door.'
 

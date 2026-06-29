@@ -7,6 +7,7 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@
 import { toast } from "sonner"
 import { RECIPES, productsByFarm } from "@/lib/mock-data"
 import { useCart } from "@/lib/context/cart-context"
+import { useData } from "@/lib/context/data-context"
 
 const SEASONS = ["Spring", "Summer", "Autumn", "Winter", "All year"]
 const DIFFICULTIES = ["Easy", "Medium", "Hard"]
@@ -19,9 +20,9 @@ const diffColor: Record<string, string> = {
 
 export default function RecipesPage() {
   const { addItem } = useCart()
+  const { savedRecipes, toggleSavedRecipe } = useData()
   const [season, setSeason] = useState("all")
   const [difficulty, setDifficulty] = useState("all")
-  const [saved, setSaved] = useState<number[]>([])
 
   const shopIngredients = (farmId: number, title: string) => {
     const items = productsByFarm(farmId).slice(0, 4)
@@ -40,12 +41,11 @@ export default function RecipesPage() {
     [season, difficulty]
   )
 
-  const toggleSave = (id: number, title: string) =>
-    setSaved((s) => {
-      if (s.includes(id)) return s.filter((x) => x !== id)
-      toast.success(`Saved "${title}" to your recipes`)
-      return [...s, id]
-    })
+  const toggleSave = (id: number, title: string) => {
+    const wasSaved = savedRecipes.includes(id)
+    toggleSavedRecipe(id)
+    if (!wasSaved) toast.success(`Saved "${title}" to your recipes`)
+  }
 
   return (
     <div>
@@ -92,7 +92,7 @@ export default function RecipesPage() {
                 <Badge className={`absolute left-3 top-3 ${diffColor[r.difficulty]}`}>{r.difficulty}</Badge>
                 <button onClick={() => toggleSave(r.id, r.title)}
                   className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1A3C2B] transition-colors hover:bg-white">
-                  <Bookmark className={`h-4 w-4 ${saved.includes(r.id) ? "fill-[#C8832A] text-[#C8832A]" : ""}`} />
+                  <Bookmark className={`h-4 w-4 ${savedRecipes.includes(r.id) ? "fill-[#C8832A] text-[#C8832A]" : ""}`} />
                 </button>
               </div>
               <div className="p-5">
