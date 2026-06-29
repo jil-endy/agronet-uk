@@ -152,6 +152,7 @@ interface DataContextType {
   csaSubscriptions: CsaSubscription[]
   addCsaSubscription: (sub: Omit<CsaSubscription, "id" | "status">) => void
   cancelCsaSubscription: (id: string) => void
+  toggleCsaPause: (id: string) => void
 
   // Messaging
   conversations: Conversation[]
@@ -330,6 +331,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
     (id: string) => setCsaSubscriptions((list) => list.filter((s) => s.id !== id)),
     [setCsaSubscriptions]
   )
+  const toggleCsaPause = useCallback(
+    (id: string) => setCsaSubscriptions((list) => list.map((s) => (s.id === id ? { ...s, status: s.status === "active" ? "paused" : "active" } : s))),
+    [setCsaSubscriptions]
+  )
 
   const sendMessage = useCallback(
     (conversationId: string, text: string, from: "you" | "farm" = "you") => {
@@ -415,6 +420,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     csaSubscriptions,
     addCsaSubscription,
     cancelCsaSubscription,
+    toggleCsaPause,
     conversations,
     sendMessage,
     totalUnreadMessages: 1,

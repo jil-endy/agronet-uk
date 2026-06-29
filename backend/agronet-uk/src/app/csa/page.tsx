@@ -33,7 +33,7 @@ function nextDeliveryDate() {
 }
 
 export default function CsaPage() {
-  const { csaSubscriptions, addCsaSubscription, cancelCsaSubscription } = useData()
+  const { csaSubscriptions, addCsaSubscription, cancelCsaSubscription, toggleCsaPause } = useData()
   const [boxType, setBoxType] = useState(BOX_TYPES[0])
   const [size, setSize] = useState(SIZES[1])
   const [freq, setFreq] = useState(FREQUENCIES[0])
@@ -155,7 +155,9 @@ export default function CsaPage() {
                   <p className="mt-3 font-semibold text-[#2C2C2A]">{s.size} {s.boxType}</p>
                   <p className="text-xs text-[#6B7280]">{s.frequency} · next {s.nextDelivery}</p>
                   <div className="mt-4 flex gap-2">
-                    <Button variant="outline" size="sm" className="flex-1" onClick={() => toast.message("Subscription paused (demo)")}><Pause className="h-3.5 w-3.5" /> Pause</Button>
+                    <Button variant="outline" size="sm" className="flex-1" onClick={() => { toggleCsaPause(s.id); toast.success(s.status === "active" ? "Subscription paused" : "Subscription resumed") }}>
+                      <Pause className="h-3.5 w-3.5" /> {s.status === "active" ? "Pause" : "Resume"}
+                    </Button>
                     <Button variant="outline" size="sm" onClick={() => { cancelCsaSubscription(s.id); toast.success("Subscription cancelled") }}><Trash2 className="h-3.5 w-3.5" /></Button>
                   </div>
                 </div>

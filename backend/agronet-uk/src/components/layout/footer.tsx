@@ -9,10 +9,10 @@ const COLUMNS = [
   {
     title: "About",
     links: [
-      { label: "Our Story", href: "/" },
-      { label: "How It Works", href: "/" },
-      { label: "Sustainability", href: "/" },
-      { label: "Careers", href: "/" },
+      { label: "Our Story", href: "/stories" },
+      { label: "Farm Stories", href: "/stories" },
+      { label: "Sustainability", href: "/impact" },
+      { label: "Seasonal Calendar", href: "/seasonal" },
     ],
   },
   {
@@ -29,8 +29,8 @@ const COLUMNS = [
     links: [
       { label: "Sell on AgroNet", href: "/register" },
       { label: "Farmer Dashboard", href: "/dashboard/farmer" },
-      { label: "Pricing", href: "/" },
-      { label: "Support", href: "/" },
+      { label: "Veg Boxes", href: "/csa" },
+      { label: "Messages", href: "/messages" },
     ],
   },
 ]

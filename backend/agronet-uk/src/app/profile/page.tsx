@@ -1,11 +1,13 @@
 "use client"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Camera, MapPin, Plus, Pencil, Trash2, AlertTriangle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { Avatar } from "@/components/ui/avatar"
+import { useAuth, roleLabel } from "@/lib/context/auth-context"
+import { usePersistentState } from "@/lib/use-persistent-state"
 import { toast } from "sonner"
 
 const DIET = ["Vegan", "Vegetarian", "Organic only", "Gluten-free", "Dairy-free"]
@@ -17,8 +19,23 @@ const NOTIFS = [
 ]
 
 export default function ProfilePage() {
-  const [diet, setDiet] = useState<string[]>(["Organic only"])
-  const [notifs, setNotifs] = useState<string[]>(["orders", "seasonal"])
+  const { user, updateUser } = useAuth()
+  const [diet, setDiet] = usePersistentState<string[]>("agronet:diet", ["Organic only"])
+  const [notifs, setNotifs] = usePersistentState<string[]>("agronet:notifs", ["orders", "seasonal"])
+  const [phone, setPhone] = usePersistentState<string>("agronet:phone", "07700 900123")
+  const [name, setName] = useState("")
+  const [email, setEmail] = useState("")
+
+  useEffect(() => {
+    if (user) { setName(user.name); setEmail(user.email) }
+  }, [user])
+
+  const saveProfile = (e: React.FormEvent) => {
+    e.preventDefault()
+    updateUser({ name, email })
+    toast.success("Profile updated")
+  }
+
   const [addresses, setAddresses] = useState([
     { id: 1, label: "Home", line: "14 Rosemount Place, Aberdeen, AB25 2YA", default: true },
     { id: 2, label: "Work", line: "Union Square, Aberdeen, AB11 5RG", default: false },
@@ -35,23 +52,23 @@ export default function ProfilePage() {
       <section className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
         <div className="flex items-center gap-5">
           <div className="relative">
-            <Avatar src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="Alex Morgan" className="h-20 w-20" />
-            <button onClick={() => toast.message("Photo upload (demo)")} className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#1A3C2B] text-white shadow-sm">
+            <Avatar alt={user?.name || "You"} className="h-20 w-20 text-xl" />
+            <button onClick={() => toast.message("Photo upload coming soon")} className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#1A3C2B] text-white shadow-sm">
               <Camera className="h-4 w-4" />
             </button>
           </div>
           <div>
-            <p className="font-playfair text-xl font-semibold text-[#2C2C2A]">Alex Morgan</p>
-            <p className="text-sm text-[#6B7280]">Member since 2024 · Harvest tier</p>
+            <p className="font-playfair text-xl font-semibold text-[#2C2C2A]">{user?.name || "Your profile"}</p>
+            <p className="text-sm text-[#6B7280]">{user ? `${roleLabel(user.role)} · ${user.email}` : "Sign in to manage your profile"}</p>
           </div>
         </div>
 
         <Separator className="my-6" />
 
-        <form className="grid gap-5 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); toast.success("Profile updated") }}>
-          <div><Label className="mb-1.5 block">Full name</Label><Input defaultValue="Alex Morgan" /></div>
-          <div><Label className="mb-1.5 block">Phone</Label><Input defaultValue="07700 900123" /></div>
-          <div className="sm:col-span-2"><Label className="mb-1.5 block">Email</Label><Input type="email" defaultValue="alex@email.co.uk" /></div>
+        <form className="grid gap-5 sm:grid-cols-2" onSubmit={saveProfile}>
+          <div><Label className="mb-1.5 block">Full name</Label><Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" /></div>
+          <div><Label className="mb-1.5 block">Phone</Label><Input value={phone} onChange={(e) => setPhone(e.target.value)} /></div>
+          <div className="sm:col-span-2"><Label className="mb-1.5 block">Email</Label><Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
           <div className="sm:col-span-2"><Button type="submit">Save changes</Button></div>
         </form>
       </section>

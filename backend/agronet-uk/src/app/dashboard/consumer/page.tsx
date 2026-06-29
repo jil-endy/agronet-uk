@@ -136,7 +136,7 @@ export default function ConsumerDashboard() {
                 <p className="text-sm font-semibold text-[#2C2C2A]">Weekly Veg Box · Medium</p>
                 <p className="text-xs text-[#6B7280]">£18.50 / week · Next: Mon 30 Jun</p>
               </div>
-              <Button variant="outline" size="sm" onClick={() => toast.message("Manage subscription (demo)")}>Manage</Button>
+              <Button asChild variant="outline" size="sm"><Link href="/csa">Manage</Link></Button>
             </div>
           </div>
         </TabsContent>
