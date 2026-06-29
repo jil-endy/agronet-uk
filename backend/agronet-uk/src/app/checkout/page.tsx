@@ -2,7 +2,7 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { Check, Truck, CreditCard, ClipboardCheck, Sun, Sunset, Moon, Gift, Tag, Award } from "lucide-react"
+import { Check, Truck, CreditCard, ClipboardCheck, Sun, Sunset, Moon, Gift, Tag, Award, Wallet } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -26,12 +26,13 @@ const SLOTS = [
 export default function CheckoutPage() {
   const router = useRouter()
   const { cartItems, getCartTotal, clearCart } = useCart()
-  const { placeOrder, rewards, redeemPoints } = useData()
+  const { placeOrder, rewards, redeemPoints, walletBalance, payWithWallet } = useData()
   const [step, setStep] = useState(1)
   const [slot, setSlot] = useState("morning")
   const [promo, setPromo] = useState("")
   const [promoApplied, setPromoApplied] = useState(false)
   const [usePoints, setUsePoints] = useState(false)
+  const [useWallet, setUseWallet] = useState(false)
 
   const subtotal = getCartTotal()
   const discount = promoApplied ? subtotal * 0.1 : 0
@@ -40,6 +41,7 @@ export default function CheckoutPage() {
   const maxPointsValue = Math.min(Math.floor(rewards.points / 100), Math.floor(subtotal - discount))
   const pointsDiscount = usePoints ? maxPointsValue : 0
   const total = Math.max(0, subtotal - discount - pointsDiscount + delivery)
+  const canUseWallet = walletBalance >= total
 
   if (cartItems.length === 0) {
     return (
@@ -53,6 +55,7 @@ export default function CheckoutPage() {
 
   const handlePlaceOrder = () => {
     if (usePoints && pointsDiscount > 0) redeemPoints(pointsDiscount * 100)
+    if (useWallet && canUseWallet) payWithWallet(total)
     placeOrder({
       items: cartItems,
       address: "14 Rosemount Place, Aberdeen",
@@ -60,7 +63,7 @@ export default function CheckoutPage() {
       total,
     })
     clearCart()
-    toast.success("Order placed successfully!")
+    toast.success(useWallet && canUseWallet ? "Paid with wallet — order placed!" : "Order placed successfully!")
     router.push("/order-confirmation")
   }
 
@@ -145,6 +148,21 @@ export default function CheckoutPage() {
                 </div>
                 {promoApplied && <p className="mt-1.5 text-xs text-[#4A7C59]">✓ FRESH10 applied — 10% off</p>}
               </div>
+
+              {/* Pay with wallet */}
+              <button type="button" onClick={() => canUseWallet && setUseWallet((v) => !v)} disabled={!canUseWallet}
+                className={`flex w-full items-center justify-between rounded-xl border-2 p-4 text-left transition-colors ${useWallet ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-[#E5E7EB]"} ${!canUseWallet ? "opacity-60" : ""}`}>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1A3C2B]/8 text-[#1A3C2B]"><Wallet className="h-5 w-5" /></span>
+                  <div>
+                    <p className="text-sm font-semibold text-[#2C2C2A]">Pay with AgroNet Wallet</p>
+                    <p className="text-xs text-[#6B7280]">£{walletBalance.toFixed(2)} available{!canUseWallet && " · top up to use"}</p>
+                  </div>
+                </div>
+                <span className={`relative h-6 w-11 rounded-full transition-colors ${useWallet ? "bg-[#4A7C59]" : "bg-gray-300"}`}>
+                  <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform ${useWallet ? "translate-x-5" : "translate-x-0.5"}`} />
+                </span>
+              </button>
 
               {/* Loyalty points */}
               {maxPointsValue > 0 && (

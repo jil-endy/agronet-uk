@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import {
   Leaf, ShoppingCart, Menu, X, User, LogIn, UserPlus, LayoutDashboard,
-  Bell, Heart, LogOut, Package, Search, MessageSquare, Wallet,
+  Bell, Heart, LogOut, Package, Search, MessageSquare, Wallet, Trophy,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useCart } from "@/lib/context/cart-context"
@@ -22,8 +22,8 @@ import {
 const NAV_LINKS = [
   { label: "Marketplace", href: "/marketplace" },
   { label: "Veg Boxes", href: "/csa" },
+  { label: "In Season", href: "/seasonal" },
   { label: "Farms", href: "/farms" },
-  { label: "Events", href: "/events" },
   { label: "Recipes", href: "/recipes" },
 ]
 
@@ -230,6 +230,11 @@ export function Navbar() {
                   <DropdownMenuItem asChild>
                     <Link href="/wallet" className="flex items-center gap-2">
                       <Wallet className="h-4 w-4" /> Wallet
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/achievements" className="flex items-center gap-2">
+                      <Trophy className="h-4 w-4" /> Achievements
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
