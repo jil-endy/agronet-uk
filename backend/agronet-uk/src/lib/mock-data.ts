@@ -534,3 +534,68 @@ export const LOYALTY_TIERS = [
   { name: 'Harvest', min: 1500, perk: '5% off every order' },
   { name: 'Champion', min: 3500, perk: 'Early access & 10% off' },
 ]
+
+/* ---------------- STORIES / BLOG ---------------- */
+export interface Story {
+  id: number
+  slug: string
+  title: string
+  excerpt: string
+  category: string
+  author: string
+  farm: string
+  image: string
+  date: string
+  readMins: number
+  body: string[]
+}
+
+export const STORIES: Story[] = [
+  {
+    id: 1, slug: 'a-day-in-the-life-greendale', title: 'A Day in the Life at Greendale Organics',
+    excerpt: 'From the 5am harvest to the evening pack-down, we follow the Hartley family through a midsummer day on their Devon farm.',
+    category: 'Farm Life', author: 'Sarah Hartley', farm: 'Greendale Organics',
+    image: img('photo-1500382017468-9049fed747ef', 1200), date: '24 Jun 2026', readMins: 6,
+    body: [
+      'The day begins before sunrise. By 5am, the first crates are already filling with dew-fresh salad leaves, picked while the air is still cool and the plants at their crispest.',
+      'Three generations of the Hartley family work these 240 acres of red Devon soil. Everything is grown to certified organic standards — no synthetic pesticides, no shortcuts, just careful rotation and a deep respect for the land.',
+      '“People taste the difference,” says Sarah, “because it was in the ground this morning, not in a lorry for a week.” It is this immediacy that AgroNet was built to protect: the shortest possible journey from soil to plate.',
+      'By evening, every box is packed and labelled, ready for the local drivers. Tomorrow it starts again — but that, says Sarah, is exactly the point.',
+    ],
+  },
+  {
+    id: 2, slug: 'why-seasonal-eating-matters', title: 'Why Seasonal Eating Matters More Than Ever',
+    excerpt: 'Eating with the seasons isn’t just nostalgia — it’s better for flavour, your wallet and the planet. Here’s the science.',
+    category: 'Sustainability', author: 'AgroNet Team', farm: 'AgroNet UK',
+    image: img('photo-1542838132-92c53300491e', 1200), date: '20 Jun 2026', readMins: 4,
+    body: [
+      'Produce grown in season, close to home, needs no heated greenhouses or long-haul freight — slashing its carbon footprint dramatically compared with out-of-season imports.',
+      'It tastes better, too. A June strawberry ripened in the sun bears little resemblance to one picked unripe and shipped halfway across the world.',
+      'And it’s cheaper: gluts of seasonal produce mean lower prices for shoppers and fairer margins for farmers. Everybody wins.',
+      'Our seasonal calendar makes it easy to cook with what’s at its peak right now.',
+    ],
+  },
+  {
+    id: 3, slug: 'meet-the-bees-highland-croft', title: 'Meet the Bees of Highland Croft',
+    excerpt: 'Sixty hives of native black bees produce the heather honey that has made this Perthshire croft famous. Beekeeper Fiona explains.',
+    category: 'Producers', author: 'Fiona MacLeod', farm: 'Highland Croft',
+    image: img('photo-1587049352851-8d4e89133924', 1200), date: '15 Jun 2026', readMins: 5,
+    body: [
+      'High in the Perthshire hills, the heather blooms purple in late summer and the bees get to work. The result is a dark, complex honey unlike anything from a supermarket shelf.',
+      'Native black bees are hardy and well-suited to the Scottish climate, says Fiona, who tends sixty hives alongside the croft’s soft-fruit fields.',
+      'Beyond the honey, the bees are vital pollinators for the raspberries and strawberries that thrive here — a perfect example of a farm working with nature, not against it.',
+    ],
+  },
+  {
+    id: 4, slug: 'reducing-food-waste-harvest-pools', title: 'How Harvest Pools Cut Food Waste',
+    excerpt: 'Group buying isn’t just cheaper — it helps farms sell gluts that would otherwise be ploughed back in. Here’s how it works.',
+    category: 'Sustainability', author: 'AgroNet Team', farm: 'AgroNet UK',
+    image: img('photo-1523741543316-beb7fc7023d8', 1200), date: '10 Jun 2026', readMins: 3,
+    body: [
+      'When a crop comes good all at once, farms often can’t sell it fast enough — and perfectly good food is wasted.',
+      'Harvest pools fix this. Shoppers club together to buy a glut at wholesale prices; once the pool fills, the farm harvests to order and we deliver to everyone at once.',
+      'Less waste, better prices, fresher food. Since launch, AgroNet harvest pools have rescued hundreds of tonnes of produce that might otherwise have gone to compost.',
+    ],
+  },
+]
+export const storyBySlug = (slug: string) => STORIES.find((s) => s.slug === slug)
