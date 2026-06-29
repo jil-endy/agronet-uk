@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import {
   Leaf, ShoppingCart, Menu, X, User, LogIn, UserPlus, LayoutDashboard,
-  Bell, Heart, LogOut, Package, Search,
+  Bell, Heart, LogOut, Package, Search, MessageSquare, Wallet,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useCart } from "@/lib/context/cart-context"
@@ -220,6 +220,16 @@ export function Navbar() {
                   <DropdownMenuItem asChild>
                     <Link href="/wishlist" className="flex items-center gap-2">
                       <Heart className="h-4 w-4" /> Wishlist
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/messages" className="flex items-center gap-2">
+                      <MessageSquare className="h-4 w-4" /> Messages
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/wallet" className="flex items-center gap-2">
+                      <Wallet className="h-4 w-4" /> Wallet
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>

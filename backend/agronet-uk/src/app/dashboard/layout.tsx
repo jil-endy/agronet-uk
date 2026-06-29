@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import {
   ShoppingBasket, Tractor, User, Package, Settings, LogOut, Menu, X, Leaf, ScanLine, Heart,
+  ShieldCheck, MessageSquare, Wallet,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Avatar } from "@/components/ui/avatar"
@@ -12,6 +13,7 @@ import { useAuth, roleLabel } from "@/lib/context/auth-context"
 const ROLE_LINKS = [
   { href: "/dashboard/consumer", label: "Consumer", icon: ShoppingBasket },
   { href: "/dashboard/farmer", label: "Farmer", icon: Tractor },
+  { href: "/dashboard/admin", label: "Admin", icon: ShieldCheck },
 ]
 
 const TOOL_LINKS = [
@@ -20,6 +22,8 @@ const TOOL_LINKS = [
 
 const QUICK_LINKS = [
   { href: "/orders", label: "Orders", icon: Package },
+  { href: "/messages", label: "Messages", icon: MessageSquare },
+  { href: "/wallet", label: "Wallet", icon: Wallet },
   { href: "/wishlist", label: "Wishlist", icon: Heart },
   { href: "/profile", label: "Profile", icon: User },
   { href: "/marketplace", label: "Shop", icon: Settings },

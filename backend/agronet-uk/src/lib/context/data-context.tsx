@@ -43,7 +43,54 @@ export interface CsaSubscription {
   status: "active" | "paused"
 }
 
+export interface ChatMessage {
+  id: string
+  from: "you" | "farm"
+  text: string
+  time: string
+}
+
+export interface Conversation {
+  id: string
+  farmId: number
+  farmName: string
+  farmLogo: string
+  messages: ChatMessage[]
+}
+
+export interface WalletTxn {
+  id: string
+  type: "topup" | "giftcard" | "payment" | "refund"
+  amount: number // positive = credit, negative = debit
+  label: string
+  date: string
+}
+
 const REWARD_SEED: Rewards = { points: 1840, co2SavedKg: 58, foodRescuedKg: 35 }
+
+const img100 = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=100&q=80`
+
+const SEED_CONVERSATIONS: Conversation[] = [
+  {
+    id: "c1", farmId: 1, farmName: "Greendale Organics", farmLogo: img100("photo-1560493676-04071c5f467b"),
+    messages: [
+      { id: "m1", from: "farm", text: "Hi! Thanks for your order — the heritage tomatoes were picked this morning. 🍅", time: "09:14" },
+      { id: "m2", from: "you", text: "Amazing, can't wait! Do you do the rainbow carrots weekly?", time: "09:20" },
+      { id: "m3", from: "farm", text: "We do — every Tuesday and Friday harvest. I'll pop a bunch in with your next box.", time: "09:22" },
+    ],
+  },
+  {
+    id: "c2", farmId: 4, farmName: "Highland Croft", farmLogo: img100("photo-1471193945509-9ad0617afabf"),
+    messages: [
+      { id: "m4", from: "farm", text: "Your strawberries are dispatched 🚚 enjoy! Let us know what you think.", time: "Yesterday" },
+    ],
+  },
+]
+
+const WALLET_SEED = 25
+const SEED_WALLET_TXNS: WalletTxn[] = [
+  { id: "w1", type: "topup", amount: 25, label: "Welcome credit", date: "20 Jun 2026" },
+]
 
 interface PlaceOrderInput {
   items: { id: number; name: string; price: number; quantity: number; farm?: string; image?: string; imageUrl?: string; images?: string[] }[]
@@ -106,6 +153,18 @@ interface DataContextType {
   addCsaSubscription: (sub: Omit<CsaSubscription, "id" | "status">) => void
   cancelCsaSubscription: (id: string) => void
 
+  // Messaging
+  conversations: Conversation[]
+  sendMessage: (conversationId: string, text: string, from?: "you" | "farm") => void
+  totalUnreadMessages: number
+
+  // Wallet & gift cards
+  walletBalance: number
+  walletTxns: WalletTxn[]
+  topUpWallet: (amount: number) => void
+  redeemGiftCard: (code: string) => number
+  payWithWallet: (amount: number) => boolean
+
   hydrated: boolean
 }
 
@@ -135,6 +194,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [rewards, setRewards] = usePersistentState<Rewards>("agronet:rewards", REWARD_SEED)
   const [compareList, setCompareList] = usePersistentState<number[]>("agronet:compare", [])
   const [csaSubscriptions, setCsaSubscriptions] = usePersistentState<CsaSubscription[]>("agronet:csa", [])
+  const [conversations, setConversations] = usePersistentState<Conversation[]>("agronet:conversations", SEED_CONVERSATIONS)
+  const [walletBalance, setWalletBalance] = usePersistentState<number>("agronet:wallet", WALLET_SEED)
+  const [walletTxns, setWalletTxns] = usePersistentState<WalletTxn[]>("agronet:wallet-txns", SEED_WALLET_TXNS)
 
   const addNotification = useCallback(
     (n: { type: string; title: string; message: string }) => {
@@ -269,6 +331,53 @@ export function DataProvider({ children }: { children: ReactNode }) {
     [setCsaSubscriptions]
   )
 
+  const sendMessage = useCallback(
+    (conversationId: string, text: string, from: "you" | "farm" = "you") => {
+      const time = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
+      setConversations((list) =>
+        list.map((c) =>
+          c.id === conversationId
+            ? { ...c, messages: [...c.messages, { id: uid(), from, text, time }] }
+            : c
+        )
+      )
+    },
+    [setConversations]
+  )
+
+  const topUpWallet = useCallback(
+    (amount: number) => {
+      setWalletBalance((b) => Math.round((b + amount) * 100) / 100)
+      setWalletTxns((t) => [{ id: uid(), type: "topup", amount, label: "Top up", date: today() }, ...t])
+      addNotification({ type: "system", title: "Wallet topped up", message: `£${amount.toFixed(2)} added to your AgroNet wallet.` })
+    },
+    [setWalletBalance, setWalletTxns, addNotification]
+  )
+
+  const redeemGiftCard = useCallback(
+    (code: string) => {
+      const trimmed = code.trim()
+      if (!trimmed) return 0
+      // Demo: gift cards are worth £10 (or £25 for codes starting with AGRO25).
+      const amount = trimmed.toUpperCase().startsWith("AGRO25") ? 25 : 10
+      setWalletBalance((b) => Math.round((b + amount) * 100) / 100)
+      setWalletTxns((t) => [{ id: uid(), type: "giftcard", amount, label: `Gift card ${trimmed.toUpperCase()}`, date: today() }, ...t])
+      addNotification({ type: "system", title: "Gift card redeemed", message: `£${amount.toFixed(2)} added to your wallet from gift card.` })
+      return amount
+    },
+    [setWalletBalance, setWalletTxns, addNotification]
+  )
+
+  const payWithWallet = useCallback(
+    (amount: number) => {
+      if (walletBalance < amount) return false
+      setWalletBalance((b) => Math.round((b - amount) * 100) / 100)
+      setWalletTxns((t) => [{ id: uid(), type: "payment", amount: -amount, label: "Order payment", date: today() }, ...t])
+      return true
+    },
+    [walletBalance, setWalletBalance, setWalletTxns]
+  )
+
   const allOrders = useMemo(() => [...myOrders, ...ORDERS], [myOrders])
   const unreadCount = useMemo(() => notifications.filter((n) => !n.read).length, [notifications])
 
@@ -306,6 +415,14 @@ export function DataProvider({ children }: { children: ReactNode }) {
     csaSubscriptions,
     addCsaSubscription,
     cancelCsaSubscription,
+    conversations,
+    sendMessage,
+    totalUnreadMessages: 1,
+    walletBalance,
+    walletTxns,
+    topUpWallet,
+    redeemGiftCard,
+    payWithWallet,
     hydrated: h1 && h2 && h3,
   }
 
