@@ -599,3 +599,45 @@ export const STORIES: Story[] = [
   },
 ]
 export const storyBySlug = (slug: string) => STORIES.find((s) => s.slug === slug)
+
+/* ---------------- RECIPE DETAILS ---------------- */
+export const RECIPE_DETAILS: Record<number, { ingredients: string[]; steps: string[] }> = {
+  1: {
+    ingredients: ["400g ripe strawberries", "300ml double cream", "2 tbsp icing sugar", "4 meringue nests", "1 tsp vanilla extract", "Fresh mint to garnish"],
+    steps: ["Hull and quarter the strawberries; set a few aside for the top.", "Whip the cream with icing sugar and vanilla to soft peaks.", "Roughly crush the meringues and fold through the cream with the strawberries.", "Spoon into glasses, top with reserved berries and mint, and serve immediately."],
+  },
+  2: {
+    ingredients: ["1 sheet all-butter puff pastry", "2 bunches asparagus, trimmed", "150g soft goat's cheese", "1 egg, beaten", "Zest of 1 lemon", "Olive oil, salt & pepper"],
+    steps: ["Heat oven to 200°C. Score a 2cm border on the pastry and prick the centre.", "Spread goat's cheese inside the border and arrange asparagus on top.", "Brush the border with egg, drizzle the asparagus with oil and season.", "Bake 25–30 min until golden. Finish with lemon zest and serve warm."],
+  },
+  3: {
+    ingredients: ["750g new potatoes", "3 tbsp natural yoghurt", "1 tbsp wholegrain mustard", "Small bunch fresh mint, chopped", "2 spring onions, sliced", "Salt & pepper"],
+    steps: ["Boil the potatoes in salted water for 15–18 min until tender; drain and cool slightly.", "Whisk the yoghurt, mustard and most of the mint into a dressing.", "Halve any larger potatoes and toss through the dressing while still warm.", "Scatter with spring onions and remaining mint to serve."],
+  },
+  4: {
+    ingredients: ["50g butter, plus extra", "50g plain flour", "300ml whole milk", "150g crumbly cheese, grated", "3 eggs, separated", "Pinch of nutmeg, salt & pepper"],
+    steps: ["Make a roux with butter and flour, whisk in milk to a thick sauce.", "Off the heat, stir in cheese, yolks and seasoning; fold in whisked whites.", "Bake in buttered ramekins at 190°C for 15 min until risen, then cool.", "Turn out, top with a little cream and cheese, and bake again for 10 min to serve."],
+  },
+  5: {
+    ingredients: ["300g risotto rice", "1.2L warm vegetable stock", "200g fresh peas", "1 onion, finely diced", "100ml white wine", "50g parmesan", "Handful of mint"],
+    steps: ["Soften the onion in butter, add rice and toast for 1 min.", "Pour in the wine, then add stock a ladle at a time, stirring, for ~18 min.", "Stir through the peas for the last 5 min until tender.", "Finish with parmesan and torn mint; rest 2 min before serving."],
+  },
+  6: {
+    ingredients: ["200g butter, softened", "150g heather honey", "3 eggs", "250g self-raising flour", "1 tsp baking powder", "2 tbsp milk"],
+    steps: ["Heat oven to 170°C and line a loaf tin.", "Cream the butter and honey, then beat in the eggs one at a time.", "Fold in the flour and baking powder, loosening with milk to a dropping consistency.", "Bake 45 min until a skewer comes out clean. Drizzle with extra honey to finish."],
+  },
+}
+export const recipeDetail = (id: number) =>
+  RECIPE_DETAILS[id] ?? { ingredients: ["Fresh seasonal ingredients from the farm"], steps: ["Full method coming soon — ask the farm for their tips!"] }
+
+/* ---------------- FAQ ---------------- */
+export const FAQS = [
+  { q: "How fresh is the produce?", a: "Most items are harvested within 24–48 hours of delivery. Each product shows a freshness grade and a 'best enjoyed within' window." },
+  { q: "Where do you deliver?", a: "We deliver across mainland UK. Local farms offer next-day delivery within their radius; national delivery is available on selected items." },
+  { q: "How does the weekly veg box work?", a: "Build a box by type, size and frequency on the Veg Boxes page. You can skip, pause or cancel anytime — there's no contract." },
+  { q: "What are Harvest Pools?", a: "Group buys that unlock wholesale prices. When enough people join, the farm harvests to order and we deliver to everyone at once — less waste, better prices." },
+  { q: "How do loyalty points work?", a: "Earn 10 points for every £1 spent. Redeem them at checkout or in the Rewards catalogue, and climb tiers for extra perks." },
+  { q: "Can I sell my own produce?", a: "Yes! Register as a Farmer to list products, manage orders and get paid. We charge a simple commission per sale." },
+  { q: "Is my payment secure?", a: "Payments are held in escrow and only released to the farm once your order is delivered, so you're always protected." },
+  { q: "How do I track my order?", a: "Every order has live tracking with a delivery timeline and ETA. You'll also get notifications at each stage." },
+]

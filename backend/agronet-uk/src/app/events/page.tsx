@@ -1,10 +1,10 @@
 "use client"
 import { useMemo, useState } from "react"
+import Link from "next/link"
 import { Calendar, MapPin, Ticket, CalendarDays } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"
-import { toast } from "sonner"
 import { EVENTS, REGIONS } from "@/lib/mock-data"
 
 const EVENT_TYPES = ["Pick Your Own", "Workshop", "Dining", "Open Day", "Tour"]
@@ -70,23 +70,21 @@ export default function EventsPage() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((e) => (
             <div key={e.id} className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_1px_3px_rgba(26,60,43,0.06)] transition-shadow hover:shadow-[0_12px_30px_rgba(26,60,43,0.12)]">
-              <div className="relative aspect-[16/10] overflow-hidden">
+              <Link href={`/events/${e.slug}`} className="relative block aspect-[16/10] overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={e.image} alt={e.title} className="h-full w-full object-cover" />
+                <img src={e.image} alt={e.title} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
                 <Badge className="absolute left-3 top-3 bg-[#C8832A] text-white">{e.type}</Badge>
                 <Badge className="absolute right-3 top-3 bg-white/90 text-[#1A3C2B]">{e.price === 0 ? "Free" : `£${e.price}`}</Badge>
-              </div>
+              </Link>
               <div className="p-5">
-                <h3 className="font-playfair text-lg font-semibold text-[#2C2C2A]">{e.title}</h3>
+                <Link href={`/events/${e.slug}`} className="font-playfair text-lg font-semibold text-[#2C2C2A] hover:text-[#1A3C2B]">{e.title}</Link>
                 <p className="mt-1 text-sm text-[#6B7280]">{e.farm}</p>
                 <div className="mt-3 space-y-1.5 text-sm text-[#6B7280]">
                   <p className="flex items-center gap-1.5"><Calendar className="h-4 w-4 text-[#1A3C2B]" />{e.date} · {e.time}</p>
                   <p className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-[#1A3C2B]" />{e.region}</p>
                 </div>
                 <p className="mt-3 line-clamp-2 text-sm text-[#2C2C2A]/80">{e.description}</p>
-                <Button className="mt-4 w-full" onClick={() => toast.success(`Booked: ${e.title}`)}>
-                  <Ticket className="h-4 w-4" /> Book Now
-                </Button>
+                <Button asChild className="mt-4 w-full"><Link href={`/events/${e.slug}`}><Ticket className="h-4 w-4" /> View & Book</Link></Button>
               </div>
             </div>
           ))}

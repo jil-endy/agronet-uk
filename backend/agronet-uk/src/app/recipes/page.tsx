@@ -1,5 +1,6 @@
 "use client"
 import { useMemo, useState } from "react"
+import Link from "next/link"
 import { Clock, Users, Bookmark, ChefHat, ShoppingBasket } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -87,8 +88,10 @@ export default function RecipesPage() {
           {filtered.map((r) => (
             <div key={r.id} className="group overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_1px_3px_rgba(26,60,43,0.06)] transition-shadow hover:shadow-[0_12px_30px_rgba(26,60,43,0.12)]">
               <div className="relative aspect-[16/10] overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={r.image} alt={r.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <Link href={`/recipes/${r.slug}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={r.image} alt={r.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                </Link>
                 <Badge className={`absolute left-3 top-3 ${diffColor[r.difficulty]}`}>{r.difficulty}</Badge>
                 <button onClick={() => toggleSave(r.id, r.title)}
                   className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1A3C2B] transition-colors hover:bg-white">
@@ -97,7 +100,7 @@ export default function RecipesPage() {
               </div>
               <div className="p-5">
                 <Badge className="mb-2 bg-[#1A3C2B]/8 text-[#1A3C2B]">{r.season}</Badge>
-                <h3 className="font-playfair text-lg font-semibold text-[#2C2C2A]">{r.title}</h3>
+                <Link href={`/recipes/${r.slug}`} className="font-playfair text-lg font-semibold text-[#2C2C2A] hover:text-[#1A3C2B]">{r.title}</Link>
                 <p className="mt-0.5 text-xs text-[#6B7280]">by {r.farm}</p>
                 <p className="mt-2 line-clamp-2 text-sm text-[#2C2C2A]/80">{r.description}</p>
                 <div className="mt-4 flex items-center gap-4 text-sm text-[#6B7280]">

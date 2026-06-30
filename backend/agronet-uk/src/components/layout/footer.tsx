@@ -9,10 +9,10 @@ const COLUMNS = [
   {
     title: "About",
     links: [
-      { label: "Our Story", href: "/stories" },
+      { label: "How It Works", href: "/how-it-works" },
       { label: "Farm Stories", href: "/stories" },
       { label: "Sustainability", href: "/impact" },
-      { label: "Seasonal Calendar", href: "/seasonal" },
+      { label: "Help Centre", href: "/help" },
     ],
   },
   {

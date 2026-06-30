@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation"
 import { Command } from "cmdk"
 import {
   Search, Package, Tractor, ShoppingBasket, Heart, Flame, Sprout,
-  CalendarDays, ChefHat, LayoutDashboard, ArrowRight,
+  CalendarDays, ChefHat, LayoutDashboard, ArrowRight, Bell, Gift, BookOpen, LifeBuoy, CalendarRange,
 } from "lucide-react"
 import { PRODUCTS, FARMS } from "@/lib/mock-data"
 
@@ -14,8 +14,14 @@ const PAGES = [
   { label: "Harvest Pools", href: "/harvest-pools", icon: Sprout },
   { label: "Farm Events", href: "/events", icon: CalendarDays },
   { label: "Recipes", href: "/recipes", icon: ChefHat },
+  { label: "In Season", href: "/seasonal", icon: CalendarRange },
+  { label: "Farm Stories", href: "/stories", icon: BookOpen },
   { label: "My Wishlist", href: "/wishlist", icon: Heart },
   { label: "My Orders", href: "/orders", icon: Package },
+  { label: "Notifications", href: "/notifications", icon: Bell },
+  { label: "Refer a Friend", href: "/referral", icon: Gift },
+  { label: "How It Works", href: "/how-it-works", icon: BookOpen },
+  { label: "Help Centre", href: "/help", icon: LifeBuoy },
   { label: "Dashboard", href: "/dashboard/consumer", icon: LayoutDashboard },
 ]
 

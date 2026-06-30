@@ -167,6 +167,10 @@ export function Navbar() {
                   ))}
                 </div>
               )}
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <Link href="/notifications" className="justify-center text-sm font-medium text-[#1A3C2B]">View all notifications</Link>
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -245,6 +249,11 @@ export function Navbar() {
                   <DropdownMenuItem asChild>
                     <Link href="/rewards" className="flex items-center gap-2">
                       <Award className="h-4 w-4" /> Rewards
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/referral" className="flex items-center gap-2">
+                      <Gift className="h-4 w-4" /> Refer a friend
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
