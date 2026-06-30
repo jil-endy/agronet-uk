@@ -40,7 +40,7 @@ const CATEGORY_SPLIT = [
 ]
 
 export default function FarmerDashboard() {
-  const { farmerProducts, addFarmerProduct, removeFarmerProduct, farmerFlashSales, addFarmerFlashSale, removeFarmerFlashSale } = useData()
+  const { farmerProducts, addFarmerProduct, removeFarmerProduct, farmerFlashSales, addFarmerFlashSale, removeFarmerFlashSale, farmerPools, addFarmerPool, removeFarmerPool } = useData()
   const seedProducts = productsByFarm(FARM_ID)
   const productRows = [
     ...farmerProducts.map((p) => ({ id: p.id, name: p.name, price: p.price, quantity: p.quantity, unit: p.unit, image: p.image, added: true })),
@@ -49,6 +49,7 @@ export default function FarmerDashboard() {
   const [orders, setOrders] = useState(ORDERS.slice(0, 5))
   const [addOpen, setAddOpen] = useState(false)
   const [flashOpen, setFlashOpen] = useState(false)
+  const [poolOpen, setPoolOpen] = useState(false)
 
   const advance = (id: number) => {
     const flow: Record<string, string> = { Pending: "Confirmed", Confirmed: "Dispatched", Dispatched: "Delivered" }
@@ -137,7 +138,7 @@ export default function FarmerDashboard() {
                 <div className="mt-3 space-y-2">
                   <Button className="w-full justify-start" onClick={() => setAddOpen(true)}><Plus className="h-4 w-4" /> Add Product</Button>
                   <Button variant="outline" className="w-full justify-start" onClick={() => setFlashOpen(true)}><Zap className="h-4 w-4" /> Create Flash Sale</Button>
-                  <Button variant="outline" className="w-full justify-start" onClick={() => toast.message("Harvest pool builder coming soon")}><Users2 className="h-4 w-4" /> Start Harvest Pool</Button>
+                  <Button variant="outline" className="w-full justify-start" onClick={() => setPoolOpen(true)}><Users2 className="h-4 w-4" /> Start Harvest Pool</Button>
                 </div>
               </div>
 
@@ -153,6 +154,24 @@ export default function FarmerDashboard() {
                           <p className="text-xs text-[#6B7280]"><span className="line-through">£{s.originalPrice.toFixed(2)}</span> <span className="font-semibold text-[#C0392B]">£{s.salePrice.toFixed(2)}</span> · ends in {s.hours}h</p>
                         </div>
                         <button onClick={() => { removeFarmerFlashSale(s.id); toast.success("Flash sale ended") }} className="rounded-md p-2 text-[#6B7280] hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Active harvest pools */}
+              {farmerPools.length > 0 && (
+                <div className="rounded-2xl border border-[#4A7C59]/30 bg-[#4A7C59]/5 p-6">
+                  <h2 className="flex items-center gap-2 font-playfair text-lg font-semibold text-[#2C2C2A]"><Users2 className="h-5 w-5 text-[#4A7C59]" /> Your harvest pools</h2>
+                  <div className="mt-3 space-y-2">
+                    {farmerPools.map((p) => (
+                      <div key={p.id} className="flex items-center justify-between gap-2 rounded-xl bg-white p-3">
+                        <div>
+                          <p className="text-sm font-semibold text-[#2C2C2A]">{p.productName}</p>
+                          <p className="text-xs text-[#6B7280]">Target {p.targetQty} {p.unit} · £{p.pricePerUnit.toFixed(2)}/{p.unit}</p>
+                        </div>
+                        <button onClick={() => { removeFarmerPool(p.id); toast.success("Pool closed") }} className="rounded-md p-2 text-[#6B7280] hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     ))}
                   </div>
@@ -286,6 +305,7 @@ export default function FarmerDashboard() {
 
       <AddProductDialog open={addOpen} onOpenChange={setAddOpen} onAdd={addFarmerProduct} />
       <FlashSaleDialog open={flashOpen} onOpenChange={setFlashOpen} onAdd={addFarmerFlashSale} />
+      <PoolDialog open={poolOpen} onOpenChange={setPoolOpen} onAdd={addFarmerPool} />
     </div>
   )
 }
@@ -371,6 +391,45 @@ function FlashSaleDialog({ open, onOpenChange, onAdd }: {
           <div className="flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
             <Button type="submit">Start sale</Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function PoolDialog({ open, onOpenChange, onAdd }: {
+  open: boolean
+  onOpenChange: (o: boolean) => void
+  onAdd: (p: { productName: string; targetQty: number; pricePerUnit: number; unit: string }) => void
+}) {
+  const [productName, setProductName] = useState("")
+  const [targetQty, setTargetQty] = useState("")
+  const [pricePerUnit, setPricePerUnit] = useState("")
+  const [unit, setUnit] = useState("")
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault()
+    onAdd({ productName, targetQty: parseInt(targetQty) || 0, pricePerUnit: parseFloat(pricePerUnit) || 0, unit: unit || "unit" })
+    toast.success(`Harvest pool started for ${productName}!`)
+    setProductName(""); setTargetQty(""); setPricePerUnit(""); setUnit("")
+    onOpenChange(false)
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogHeader><DialogTitle>Start a harvest pool</DialogTitle></DialogHeader>
+        <form className="space-y-4" onSubmit={submit}>
+          <div><Label className="mb-1.5 block">Product</Label><Input required value={productName} onChange={(e) => setProductName(e.target.value)} placeholder="e.g. Bulk New Potatoes" /></div>
+          <div className="grid grid-cols-2 gap-4">
+            <div><Label className="mb-1.5 block">Target qty</Label><Input required type="number" value={targetQty} onChange={(e) => setTargetQty(e.target.value)} placeholder="200" /></div>
+            <div><Label className="mb-1.5 block">Unit</Label><Input required value={unit} onChange={(e) => setUnit(e.target.value)} placeholder="5kg sack" /></div>
+          </div>
+          <div><Label className="mb-1.5 block">Price per unit (£)</Label><Input required type="number" step="0.01" value={pricePerUnit} onChange={(e) => setPricePerUnit(e.target.value)} placeholder="1.90" /></div>
+          <div className="flex justify-end gap-2">
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+            <Button type="submit">Start pool</Button>
           </div>
         </form>
       </DialogContent>
