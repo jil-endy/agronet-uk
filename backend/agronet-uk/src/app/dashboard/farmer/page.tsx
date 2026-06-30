@@ -40,7 +40,7 @@ const CATEGORY_SPLIT = [
 ]
 
 export default function FarmerDashboard() {
-  const { farmerProducts, addFarmerProduct, removeFarmerProduct } = useData()
+  const { farmerProducts, addFarmerProduct, removeFarmerProduct, farmerFlashSales, addFarmerFlashSale, removeFarmerFlashSale } = useData()
   const seedProducts = productsByFarm(FARM_ID)
   const productRows = [
     ...farmerProducts.map((p) => ({ id: p.id, name: p.name, price: p.price, quantity: p.quantity, unit: p.unit, image: p.image, added: true })),
@@ -48,6 +48,7 @@ export default function FarmerDashboard() {
   ]
   const [orders, setOrders] = useState(ORDERS.slice(0, 5))
   const [addOpen, setAddOpen] = useState(false)
+  const [flashOpen, setFlashOpen] = useState(false)
 
   const advance = (id: number) => {
     const flow: Record<string, string> = { Pending: "Confirmed", Confirmed: "Dispatched", Dispatched: "Delivered" }
@@ -135,10 +136,28 @@ export default function FarmerDashboard() {
                 <h2 className="font-playfair text-lg font-semibold text-[#2C2C2A]">Quick actions</h2>
                 <div className="mt-3 space-y-2">
                   <Button className="w-full justify-start" onClick={() => setAddOpen(true)}><Plus className="h-4 w-4" /> Add Product</Button>
-                  <Button variant="outline" className="w-full justify-start" onClick={() => toast.message("Flash sale builder coming soon")}><Zap className="h-4 w-4" /> Create Flash Sale</Button>
+                  <Button variant="outline" className="w-full justify-start" onClick={() => setFlashOpen(true)}><Zap className="h-4 w-4" /> Create Flash Sale</Button>
                   <Button variant="outline" className="w-full justify-start" onClick={() => toast.message("Harvest pool builder coming soon")}><Users2 className="h-4 w-4" /> Start Harvest Pool</Button>
                 </div>
               </div>
+
+              {/* Active flash sales */}
+              {farmerFlashSales.length > 0 && (
+                <div className="rounded-2xl border border-[#C8832A]/30 bg-[#C8832A]/5 p-6">
+                  <h2 className="flex items-center gap-2 font-playfair text-lg font-semibold text-[#2C2C2A]"><Zap className="h-5 w-5 text-[#C8832A]" /> Your flash sales</h2>
+                  <div className="mt-3 space-y-2">
+                    {farmerFlashSales.map((s) => (
+                      <div key={s.id} className="flex items-center justify-between gap-2 rounded-xl bg-white p-3">
+                        <div>
+                          <p className="text-sm font-semibold text-[#2C2C2A]">{s.productName}</p>
+                          <p className="text-xs text-[#6B7280]"><span className="line-through">£{s.originalPrice.toFixed(2)}</span> <span className="font-semibold text-[#C0392B]">£{s.salePrice.toFixed(2)}</span> · ends in {s.hours}h</p>
+                        </div>
+                        <button onClick={() => { removeFarmerFlashSale(s.id); toast.success("Flash sale ended") }} className="rounded-md p-2 text-[#6B7280] hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </TabsContent>
@@ -266,6 +285,7 @@ export default function FarmerDashboard() {
       </Tabs>
 
       <AddProductDialog open={addOpen} onOpenChange={setAddOpen} onAdd={addFarmerProduct} />
+      <FlashSaleDialog open={flashOpen} onOpenChange={setFlashOpen} onAdd={addFarmerFlashSale} />
     </div>
   )
 }
@@ -312,6 +332,45 @@ function AddProductDialog({ open, onOpenChange, onAdd }: {
           <div className="flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
             <Button type="submit">Add product</Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function FlashSaleDialog({ open, onOpenChange, onAdd }: {
+  open: boolean
+  onOpenChange: (o: boolean) => void
+  onAdd: (s: { productName: string; originalPrice: number; salePrice: number; hours: number }) => void
+}) {
+  const [productName, setProductName] = useState("")
+  const [originalPrice, setOriginalPrice] = useState("")
+  const [salePrice, setSalePrice] = useState("")
+  const [hours, setHours] = useState("24")
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault()
+    onAdd({ productName, originalPrice: parseFloat(originalPrice) || 0, salePrice: parseFloat(salePrice) || 0, hours: parseInt(hours) || 24 })
+    toast.success(`Flash sale started for ${productName}!`)
+    setProductName(""); setOriginalPrice(""); setSalePrice(""); setHours("24")
+    onOpenChange(false)
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogHeader><DialogTitle>Create a flash sale</DialogTitle></DialogHeader>
+        <form className="space-y-4" onSubmit={submit}>
+          <div><Label className="mb-1.5 block">Product</Label><Input required value={productName} onChange={(e) => setProductName(e.target.value)} placeholder="e.g. Cherry Tomatoes" /></div>
+          <div className="grid grid-cols-2 gap-4">
+            <div><Label className="mb-1.5 block">Original (£)</Label><Input required type="number" step="0.01" value={originalPrice} onChange={(e) => setOriginalPrice(e.target.value)} placeholder="2.65" /></div>
+            <div><Label className="mb-1.5 block">Sale (£)</Label><Input required type="number" step="0.01" value={salePrice} onChange={(e) => setSalePrice(e.target.value)} placeholder="1.45" /></div>
+          </div>
+          <div><Label className="mb-1.5 block">Ends in (hours)</Label><Input required type="number" value={hours} onChange={(e) => setHours(e.target.value)} placeholder="24" /></div>
+          <div className="flex justify-end gap-2">
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+            <Button type="submit">Start sale</Button>
           </div>
         </form>
       </DialogContent>
