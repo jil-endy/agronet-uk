@@ -66,6 +66,15 @@ export interface WalletTxn {
   date: string
 }
 
+export interface FarmerProduct {
+  id: number
+  name: string
+  price: number
+  quantity: number
+  unit: string
+  image: string
+}
+
 const REWARD_SEED: Rewards = { points: 1840, co2SavedKg: 58, foodRescuedKg: 35 }
 
 const img100 = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=100&q=80`
@@ -171,6 +180,11 @@ interface DataContextType {
   isRecipeSaved: (recipeId: number) => boolean
   toggleSavedRecipe: (recipeId: number) => void
 
+  // Farmer-listed products (persisted)
+  farmerProducts: FarmerProduct[]
+  addFarmerProduct: (p: Omit<FarmerProduct, "id">) => void
+  removeFarmerProduct: (id: number) => void
+
   hydrated: boolean
 }
 
@@ -201,6 +215,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [compareList, setCompareList] = usePersistentState<number[]>("agronet:compare", [])
   const [csaSubscriptions, setCsaSubscriptions] = usePersistentState<CsaSubscription[]>("agronet:csa", [])
   const [savedRecipes, setSavedRecipes] = usePersistentState<number[]>("agronet:savedRecipes", [])
+  const [farmerProducts, setFarmerProducts] = usePersistentState<FarmerProduct[]>("agronet:farmerProducts", [])
   const [conversations, setConversations] = usePersistentState<Conversation[]>("agronet:conversations", SEED_CONVERSATIONS)
   const [walletBalance, setWalletBalance] = usePersistentState<number>("agronet:wallet", WALLET_SEED)
   const [walletTxns, setWalletTxns] = usePersistentState<WalletTxn[]>("agronet:wallet-txns", SEED_WALLET_TXNS)
@@ -348,6 +363,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
     [setSavedRecipes]
   )
 
+  const addFarmerProduct = useCallback(
+    (p: Omit<FarmerProduct, "id">) => setFarmerProducts((list) => [{ id: Date.now(), ...p }, ...list]),
+    [setFarmerProducts]
+  )
+  const removeFarmerProduct = useCallback(
+    (id: number) => setFarmerProducts((list) => list.filter((p) => p.id !== id)),
+    [setFarmerProducts]
+  )
+
   const sendMessage = useCallback(
     (conversationId: string, text: string, from: "you" | "farm" = "you") => {
       const time = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
@@ -444,6 +468,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
     savedRecipes,
     isRecipeSaved,
     toggleSavedRecipe,
+    farmerProducts,
+    addFarmerProduct,
+    removeFarmerProduct,
     hydrated: h1 && h2 && h3,
   }
 

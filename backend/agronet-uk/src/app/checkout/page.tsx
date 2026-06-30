@@ -33,14 +33,17 @@ export default function CheckoutPage() {
   const [promoApplied, setPromoApplied] = useState(false)
   const [usePoints, setUsePoints] = useState(false)
   const [useWallet, setUseWallet] = useState(false)
+  const [giftWrap, setGiftWrap] = useState(false)
 
+  const GIFT_WRAP_FEE = 3.5
   const subtotal = getCartTotal()
   const discount = promoApplied ? subtotal * 0.1 : 0
   const delivery = subtotal > 25 ? 0 : 3.49
+  const wrapFee = giftWrap ? GIFT_WRAP_FEE : 0
   // Loyalty: 100 points = £1, capped so it never exceeds the remaining basket value.
   const maxPointsValue = Math.min(Math.floor(rewards.points / 100), Math.floor(subtotal - discount))
   const pointsDiscount = usePoints ? maxPointsValue : 0
-  const total = Math.max(0, subtotal - discount - pointsDiscount + delivery)
+  const total = Math.max(0, subtotal - discount - pointsDiscount + delivery + wrapFee)
   const canUseWallet = walletBalance >= total
 
   if (cartItems.length === 0) {
@@ -121,6 +124,21 @@ export default function CheckoutPage() {
                 <textarea rows={3} placeholder="Add a message for the recipient..."
                   className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm focus:border-[#1A3C2B] focus:outline-none focus:ring-2 focus:ring-[#1A3C2B]/20" />
               </div>
+
+              {/* Gift wrap */}
+              <button type="button" onClick={() => setGiftWrap((v) => !v)}
+                className={`flex w-full items-center justify-between rounded-xl border-2 p-4 text-left transition-colors ${giftWrap ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-[#E5E7EB]"}`}>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C8832A]/15 text-[#C8832A]"><Gift className="h-5 w-5" /></span>
+                  <div>
+                    <p className="text-sm font-semibold text-[#2C2C2A]">Add gift wrapping</p>
+                    <p className="text-xs text-[#6B7280]">Eco-friendly recycled wrap + ribbon · +£{GIFT_WRAP_FEE.toFixed(2)}</p>
+                  </div>
+                </div>
+                <span className={`relative h-6 w-11 rounded-full transition-colors ${giftWrap ? "bg-[#4A7C59]" : "bg-gray-300"}`}>
+                  <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform ${giftWrap ? "translate-x-5" : "translate-x-0.5"}`} />
+                </span>
+              </button>
 
               <Button className="w-full" size="lg" onClick={() => setStep(2)}>Continue to Payment</Button>
             </div>
@@ -225,6 +243,7 @@ export default function CheckoutPage() {
               <div className="flex justify-between"><dt className="text-[#6B7280]">Subtotal</dt><dd className="font-medium">£{subtotal.toFixed(2)}</dd></div>
               {promoApplied && <div className="flex justify-between"><dt className="text-[#6B7280]">Discount</dt><dd className="font-medium text-[#4A7C59]">-£{discount.toFixed(2)}</dd></div>}
               {pointsDiscount > 0 && <div className="flex justify-between"><dt className="text-[#6B7280]">Loyalty points</dt><dd className="font-medium text-[#4A7C59]">-£{pointsDiscount.toFixed(2)}</dd></div>}
+              {giftWrap && <div className="flex justify-between"><dt className="text-[#6B7280]">Gift wrap</dt><dd className="font-medium">£{GIFT_WRAP_FEE.toFixed(2)}</dd></div>}
               <div className="flex justify-between"><dt className="text-[#6B7280]">Delivery</dt><dd className="font-medium">{delivery === 0 ? <span className="text-[#4A7C59]">Free</span> : `£${delivery.toFixed(2)}`}</dd></div>
             </dl>
             <Separator className="my-4" />
