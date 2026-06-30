@@ -46,7 +46,7 @@ export default function FarmsPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Filter bar */}
-        <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-[#E5E7EB] bg-white p-5 lg:flex-row lg:items-end">
+        <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 lg:flex-row lg:items-end">
           <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
               <Label className="mb-1.5 block">Farm type</Label>
@@ -80,33 +80,33 @@ export default function FarmsPage() {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-[#2C2C2A]">
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-fg">
               <input type="checkbox" checked={verifiedOnly} onChange={() => setVerifiedOnly((v) => !v)} className="h-4 w-4 accent-[#1A3C2B]" />
               Verified only
             </label>
-            <div className="flex rounded-lg border border-[#E5E7EB] p-1">
-              <button onClick={() => setView("grid")} className={`flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm ${view === "grid" ? "bg-[#1A3C2B] text-white" : "text-[#6B7280]"}`}>
+            <div className="flex rounded-lg border border-line p-1">
+              <button onClick={() => setView("grid")} className={`flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm ${view === "grid" ? "bg-[#1A3C2B] text-white" : "text-mut"}`}>
                 <Grid3x3 className="h-4 w-4" />
               </button>
-              <button onClick={() => setView("map")} className={`flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm ${view === "map" ? "bg-[#1A3C2B] text-white" : "text-[#6B7280]"}`}>
+              <button onClick={() => setView("map")} className={`flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm ${view === "map" ? "bg-[#1A3C2B] text-white" : "text-mut"}`}>
                 <MapIcon className="h-4 w-4" />
               </button>
             </div>
           </div>
         </div>
 
-        <p className="mb-5 text-sm text-[#6B7280]">Showing <span className="font-semibold text-[#2C2C2A]">{filtered.length}</span> farms</p>
+        <p className="mb-5 text-sm text-mut">Showing <span className="font-semibold text-fg">{filtered.length}</span> farms</p>
 
         {view === "map" ? (
           <UKFarmMap farms={filtered} />
         ) : (
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {filtered.map((farm) => (
-              <div key={farm.id} className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_1px_3px_rgba(26,60,43,0.06)] transition-shadow hover:shadow-[0_12px_30px_rgba(26,60,43,0.12)]">
+              <div key={farm.id} className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_1px_3px_rgba(26,60,43,0.06)] transition-shadow hover:shadow-[0_12px_30px_rgba(26,60,43,0.12)]">
                 <Link href={`/farms/${farm.slug}`} className="relative block aspect-[16/9] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={farm.coverImage} alt={farm.name} className="h-full w-full object-cover" />
-                  <Badge className="absolute left-3 top-3 bg-white/90 text-[#1A3C2B]">{farm.type}</Badge>
+                  <Badge className="absolute left-3 top-3 bg-white/90 text-brand">{farm.type}</Badge>
                   {farm.verified && (
                     <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-[#4A7C59] px-2 py-1 text-xs font-medium text-white">
                       <CheckCircle2 className="h-3 w-3" /> Verified
@@ -116,19 +116,19 @@ export default function FarmsPage() {
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <Link href={`/farms/${farm.slug}`} className="font-playfair text-lg font-semibold text-[#2C2C2A] hover:text-[#1A3C2B]">{farm.name}</Link>
-                      <p className="mt-0.5 flex items-center gap-1 text-xs text-[#6B7280]"><MapPin className="h-3 w-3" />{farm.location}</p>
+                      <Link href={`/farms/${farm.slug}`} className="font-playfair text-lg font-semibold text-fg hover:text-brand">{farm.name}</Link>
+                      <p className="mt-0.5 flex items-center gap-1 text-xs text-mut"><MapPin className="h-3 w-3" />{farm.location}</p>
                     </div>
                     <Stars rating={farm.rating} showValue />
                   </div>
 
-                  <p className="mt-3 flex items-center gap-1 text-xs text-[#6B7280]">
+                  <p className="mt-3 flex items-center gap-1 text-xs text-mut">
                     <Calendar className="h-3.5 w-3.5" /> {farm.yearsActive} years active · since {farm.established}
                   </p>
 
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {farm.certifications.slice(0, 3).map((c) => (
-                      <span key={c} className="flex items-center gap-1 rounded-full bg-[#1A3C2B]/6 px-2 py-0.5 text-[11px] text-[#1A3C2B]">
+                      <span key={c} className="flex items-center gap-1 rounded-full bg-[#1A3C2B]/6 px-2 py-0.5 text-[11px] text-brand">
                         <ShieldCheck className="h-3 w-3 text-[#C8832A]" /> {c}
                       </span>
                     ))}
@@ -137,7 +137,7 @@ export default function FarmsPage() {
                   <div className="mt-5 flex gap-2">
                     <Button asChild className="flex-1"><Link href={`/farms/${farm.slug}`}>View Farm</Link></Button>
                     <Button variant="outline" onClick={() => toggleFollow(farm.id)}
-                      className={isFollowing(farm.id) ? "border-[#C8832A] text-[#C8832A]" : "border-[#1A3C2B]/20 text-[#1A3C2B]"}>
+                      className={isFollowing(farm.id) ? "border-[#C8832A] text-[#C8832A]" : "border-[#1A3C2B]/20 text-brand"}>
                       <Heart className={`h-4 w-4 ${isFollowing(farm.id) ? "fill-[#C8832A]" : ""}`} />
                       {isFollowing(farm.id) ? "Following" : "Follow"}
                     </Button>

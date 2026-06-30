@@ -26,7 +26,7 @@ export function Stars({
           }
         />
       ))}
-      {showValue && <span className="ml-1 text-xs font-medium text-[#6B7280]">{rating.toFixed(1)}</span>}
+      {showValue && <span className="ml-1 text-xs font-medium text-mut">{rating.toFixed(1)}</span>}
     </span>
   )
 }

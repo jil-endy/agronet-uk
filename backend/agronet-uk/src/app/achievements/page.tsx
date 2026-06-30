@@ -33,8 +33,8 @@ export default function AchievementsPage() {
       <div className="mb-8 flex items-center gap-3">
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#C8832A]/15 text-[#C8832A]"><Trophy className="h-6 w-6" /></span>
         <div>
-          <h1 className="font-playfair text-3xl font-bold text-[#2C2C2A]">Achievements</h1>
-          <p className="text-[#6B7280]">Unlock badges as you shop, save and support British farms.</p>
+          <h1 className="font-playfair text-3xl font-bold text-fg">Achievements</h1>
+          <p className="text-mut">Unlock badges as you shop, save and support British farms.</p>
         </div>
       </div>
 
@@ -49,9 +49,9 @@ export default function AchievementsPage() {
           <Progress value={completion} className="mt-3 bg-white/15" indicatorClassName="bg-[#C8832A]" />
           <p className="mt-2 text-xs text-white/60">{completion}% complete — keep going to unlock them all!</p>
         </div>
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center">
-          <p className="text-sm text-[#6B7280]">Loyalty points</p>
-          <p className="font-playfair text-4xl font-bold text-[#1A3C2B]">{rewards.points.toLocaleString()}</p>
+        <div className="rounded-2xl border border-line bg-surface p-5 text-center">
+          <p className="text-sm text-mut">Loyalty points</p>
+          <p className="font-playfair text-4xl font-bold text-brand">{rewards.points.toLocaleString()}</p>
           <Button asChild variant="outline" size="sm" className="mt-3"><Link href="/impact">View impact</Link></Button>
         </div>
       </div>
@@ -62,12 +62,12 @@ export default function AchievementsPage() {
           const done = b.current >= b.target
           const pct = Math.min(100, (b.current / b.target) * 100)
           return (
-            <div key={b.id} className={`relative overflow-hidden rounded-2xl border p-4 text-center transition-all ${done ? "border-[#C8832A]/40 bg-[#C8832A]/5" : "border-[#E5E7EB] bg-white"}`}>
+            <div key={b.id} className={`relative overflow-hidden rounded-2xl border p-4 text-center transition-all ${done ? "border-[#C8832A]/40 bg-[#C8832A]/5" : "border-line bg-surface"}`}>
               <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full text-3xl ${done ? "bg-[#C8832A]/15" : "bg-[#1A3C2B]/5 grayscale"}`}>
                 {done ? b.emoji : <Lock className="h-5 w-5 text-[#9CA3AF]" />}
               </div>
-              <p className="mt-2 text-sm font-semibold text-[#2C2C2A]">{b.name}</p>
-              <p className="mt-0.5 text-[11px] text-[#6B7280]">{b.desc}</p>
+              <p className="mt-2 text-sm font-semibold text-fg">{b.name}</p>
+              <p className="mt-0.5 text-[11px] text-mut">{b.desc}</p>
               {done ? (
                 <Badge className="mt-2 bg-[#4A7C59] text-white">Unlocked</Badge>
               ) : (

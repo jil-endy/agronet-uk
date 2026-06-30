@@ -82,11 +82,11 @@ export default function RecipesPage() {
           </div>
         </div>
 
-        <p className="mb-5 text-sm text-[#6B7280]">Showing <span className="font-semibold text-[#2C2C2A]">{filtered.length}</span> recipes</p>
+        <p className="mb-5 text-sm text-mut">Showing <span className="font-semibold text-fg">{filtered.length}</span> recipes</p>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((r) => (
-            <div key={r.id} className="group overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_1px_3px_rgba(26,60,43,0.06)] transition-shadow hover:shadow-[0_12px_30px_rgba(26,60,43,0.12)]">
+            <div key={r.id} className="group overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_1px_3px_rgba(26,60,43,0.06)] transition-shadow hover:shadow-[0_12px_30px_rgba(26,60,43,0.12)]">
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Link href={`/recipes/${r.slug}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -94,16 +94,16 @@ export default function RecipesPage() {
                 </Link>
                 <Badge className={`absolute left-3 top-3 ${diffColor[r.difficulty]}`}>{r.difficulty}</Badge>
                 <button onClick={() => toggleSave(r.id, r.title)}
-                  className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1A3C2B] transition-colors hover:bg-white">
+                  className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-brand transition-colors hover:bg-white">
                   <Bookmark className={`h-4 w-4 ${savedRecipes.includes(r.id) ? "fill-[#C8832A] text-[#C8832A]" : ""}`} />
                 </button>
               </div>
               <div className="p-5">
-                <Badge className="mb-2 bg-[#1A3C2B]/8 text-[#1A3C2B]">{r.season}</Badge>
-                <Link href={`/recipes/${r.slug}`} className="font-playfair text-lg font-semibold text-[#2C2C2A] hover:text-[#1A3C2B]">{r.title}</Link>
-                <p className="mt-0.5 text-xs text-[#6B7280]">by {r.farm}</p>
-                <p className="mt-2 line-clamp-2 text-sm text-[#2C2C2A]/80">{r.description}</p>
-                <div className="mt-4 flex items-center gap-4 text-sm text-[#6B7280]">
+                <Badge className="mb-2 bg-[#1A3C2B]/8 text-brand">{r.season}</Badge>
+                <Link href={`/recipes/${r.slug}`} className="font-playfair text-lg font-semibold text-fg hover:text-brand">{r.title}</Link>
+                <p className="mt-0.5 text-xs text-mut">by {r.farm}</p>
+                <p className="mt-2 line-clamp-2 text-sm text-fg/80">{r.description}</p>
+                <div className="mt-4 flex items-center gap-4 text-sm text-mut">
                   <span className="flex items-center gap-1"><Clock className="h-4 w-4 text-[#C8832A]" />{r.prepMins + r.cookMins} min</span>
                   <span className="flex items-center gap-1"><Users className="h-4 w-4 text-[#C8832A]" />Serves {r.serves}</span>
                 </div>

@@ -8,9 +8,9 @@ export default function NotFound() {
       <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1A3C2B]">
         <Leaf className="h-8 w-8 text-[#C8832A]" />
       </span>
-      <p className="mt-6 font-playfair text-7xl font-bold text-[#1A3C2B]">404</p>
-      <h1 className="mt-2 font-playfair text-2xl font-bold text-[#2C2C2A]">This field lies fallow</h1>
-      <p className="mt-2 text-[#6B7280]">
+      <p className="mt-6 font-playfair text-7xl font-bold text-brand">404</p>
+      <h1 className="mt-2 font-playfair text-2xl font-bold text-fg">This field lies fallow</h1>
+      <p className="mt-2 text-mut">
         The page you&apos;re looking for has been harvested or never grew here. Let&apos;s get you back to fresh produce.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">

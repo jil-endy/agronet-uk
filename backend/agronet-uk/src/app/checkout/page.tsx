@@ -49,8 +49,8 @@ export default function CheckoutPage() {
   if (cartItems.length === 0) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
-        <h1 className="font-playfair text-3xl font-bold text-[#2C2C2A]">Nothing to check out</h1>
-        <p className="mt-2 text-[#6B7280]">Your basket is empty.</p>
+        <h1 className="font-playfair text-3xl font-bold text-fg">Nothing to check out</h1>
+        <p className="mt-2 text-mut">Your basket is empty.</p>
         <Button asChild className="mt-6"><Link href="/marketplace">Browse Marketplace</Link></Button>
       </div>
     )
@@ -72,17 +72,17 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="mb-8 font-playfair text-3xl font-bold text-[#2C2C2A]">Checkout</h1>
+      <h1 className="mb-8 font-playfair text-3xl font-bold text-fg">Checkout</h1>
 
       {/* Progress */}
       <div className="mb-10 flex items-center justify-between">
         {STEPS.map((s, i) => (
           <div key={s.id} className="flex flex-1 items-center">
             <div className="flex flex-col items-center">
-              <span className={`flex h-11 w-11 items-center justify-center rounded-full border-2 transition-colors ${step >= s.id ? "border-[#1A3C2B] bg-[#1A3C2B] text-white" : "border-[#E5E7EB] bg-white text-[#6B7280]"}`}>
+              <span className={`flex h-11 w-11 items-center justify-center rounded-full border-2 transition-colors ${step >= s.id ? "border-[#1A3C2B] bg-[#1A3C2B] text-white" : "border-line bg-surface text-mut"}`}>
                 {step > s.id ? <Check className="h-5 w-5" /> : <s.icon className="h-5 w-5" />}
               </span>
-              <span className={`mt-2 text-xs font-medium ${step >= s.id ? "text-[#1A3C2B]" : "text-[#6B7280]"}`}>{s.label}</span>
+              <span className={`mt-2 text-xs font-medium ${step >= s.id ? "text-brand" : "text-mut"}`}>{s.label}</span>
             </div>
             {i < STEPS.length - 1 && <div className={`mx-2 h-0.5 flex-1 ${step > s.id ? "bg-[#1A3C2B]" : "bg-[#E5E7EB]"}`} />}
           </div>
@@ -90,11 +90,11 @@ export default function CheckoutPage() {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
+        <div className="rounded-2xl border border-line bg-surface p-6">
           {/* STEP 1 — DELIVERY */}
           {step === 1 && (
             <div className="space-y-5">
-              <h2 className="font-playfair text-xl font-semibold text-[#2C2C2A]">Delivery details</h2>
+              <h2 className="font-playfair text-xl font-semibold text-fg">Delivery details</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div><Label className="mb-1.5 block">Full name</Label><Input defaultValue="Alex Morgan" /></div>
                 <div><Label className="mb-1.5 block">Phone</Label><Input defaultValue="07700 900123" /></div>
@@ -110,10 +110,10 @@ export default function CheckoutPage() {
                 <div className="grid gap-3 sm:grid-cols-3">
                   {SLOTS.map((s) => (
                     <button key={s.id} onClick={() => setSlot(s.id)}
-                      className={`flex flex-col items-center rounded-xl border-2 p-4 transition-colors ${slot === s.id ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-[#E5E7EB]"}`}>
-                      <s.icon className={`h-6 w-6 ${slot === s.id ? "text-[#1A3C2B]" : "text-[#6B7280]"}`} />
-                      <span className="mt-2 text-sm font-semibold text-[#2C2C2A]">{s.label}</span>
-                      <span className="text-xs text-[#6B7280]">{s.time}</span>
+                      className={`flex flex-col items-center rounded-xl border-2 p-4 transition-colors ${slot === s.id ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-line"}`}>
+                      <s.icon className={`h-6 w-6 ${slot === s.id ? "text-brand" : "text-mut"}`} />
+                      <span className="mt-2 text-sm font-semibold text-fg">{s.label}</span>
+                      <span className="text-xs text-mut">{s.time}</span>
                     </button>
                   ))}
                 </div>
@@ -122,21 +122,21 @@ export default function CheckoutPage() {
               <div>
                 <Label className="mb-1.5 flex items-center gap-1.5"><Gift className="h-4 w-4 text-[#C8832A]" /> Gift message (optional)</Label>
                 <textarea rows={3} placeholder="Add a message for the recipient..."
-                  className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm focus:border-[#1A3C2B] focus:outline-none focus:ring-2 focus:ring-[#1A3C2B]/20" />
+                  className="w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm focus:border-[#1A3C2B] focus:outline-none focus:ring-2 focus:ring-[#1A3C2B]/20" />
               </div>
 
               {/* Gift wrap */}
               <button type="button" onClick={() => setGiftWrap((v) => !v)}
-                className={`flex w-full items-center justify-between rounded-xl border-2 p-4 text-left transition-colors ${giftWrap ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-[#E5E7EB]"}`}>
+                className={`flex w-full items-center justify-between rounded-xl border-2 p-4 text-left transition-colors ${giftWrap ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-line"}`}>
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C8832A]/15 text-[#C8832A]"><Gift className="h-5 w-5" /></span>
                   <div>
-                    <p className="text-sm font-semibold text-[#2C2C2A]">Add gift wrapping</p>
-                    <p className="text-xs text-[#6B7280]">Eco-friendly recycled wrap + ribbon · +£{GIFT_WRAP_FEE.toFixed(2)}</p>
+                    <p className="text-sm font-semibold text-fg">Add gift wrapping</p>
+                    <p className="text-xs text-mut">Eco-friendly recycled wrap + ribbon · +£{GIFT_WRAP_FEE.toFixed(2)}</p>
                   </div>
                 </div>
                 <span className={`relative h-6 w-11 rounded-full transition-colors ${giftWrap ? "bg-[#4A7C59]" : "bg-gray-300"}`}>
-                  <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform ${giftWrap ? "translate-x-5" : "translate-x-0.5"}`} />
+                  <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-surface transition-transform ${giftWrap ? "translate-x-5" : "translate-x-0.5"}`} />
                 </span>
               </button>
 
@@ -147,7 +147,7 @@ export default function CheckoutPage() {
           {/* STEP 2 — PAYMENT */}
           {step === 2 && (
             <div className="space-y-5">
-              <h2 className="font-playfair text-xl font-semibold text-[#2C2C2A]">Payment</h2>
+              <h2 className="font-playfair text-xl font-semibold text-fg">Payment</h2>
               <div><Label className="mb-1.5 block">Card number</Label><Input placeholder="1234 5678 9012 3456" /></div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div><Label className="mb-1.5 block">Expiry</Label><Input placeholder="MM / YY" /></div>
@@ -169,32 +169,32 @@ export default function CheckoutPage() {
 
               {/* Pay with wallet */}
               <button type="button" onClick={() => canUseWallet && setUseWallet((v) => !v)} disabled={!canUseWallet}
-                className={`flex w-full items-center justify-between rounded-xl border-2 p-4 text-left transition-colors ${useWallet ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-[#E5E7EB]"} ${!canUseWallet ? "opacity-60" : ""}`}>
+                className={`flex w-full items-center justify-between rounded-xl border-2 p-4 text-left transition-colors ${useWallet ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-line"} ${!canUseWallet ? "opacity-60" : ""}`}>
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1A3C2B]/8 text-[#1A3C2B]"><Wallet className="h-5 w-5" /></span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1A3C2B]/8 text-brand"><Wallet className="h-5 w-5" /></span>
                   <div>
-                    <p className="text-sm font-semibold text-[#2C2C2A]">Pay with AgroNet Wallet</p>
-                    <p className="text-xs text-[#6B7280]">£{walletBalance.toFixed(2)} available{!canUseWallet && " · top up to use"}</p>
+                    <p className="text-sm font-semibold text-fg">Pay with AgroNet Wallet</p>
+                    <p className="text-xs text-mut">£{walletBalance.toFixed(2)} available{!canUseWallet && " · top up to use"}</p>
                   </div>
                 </div>
                 <span className={`relative h-6 w-11 rounded-full transition-colors ${useWallet ? "bg-[#4A7C59]" : "bg-gray-300"}`}>
-                  <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform ${useWallet ? "translate-x-5" : "translate-x-0.5"}`} />
+                  <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-surface transition-transform ${useWallet ? "translate-x-5" : "translate-x-0.5"}`} />
                 </span>
               </button>
 
               {/* Loyalty points */}
               {maxPointsValue > 0 && (
                 <button type="button" onClick={() => setUsePoints((v) => !v)}
-                  className={`flex w-full items-center justify-between rounded-xl border-2 p-4 text-left transition-colors ${usePoints ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-[#E5E7EB]"}`}>
+                  className={`flex w-full items-center justify-between rounded-xl border-2 p-4 text-left transition-colors ${usePoints ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-line"}`}>
                   <div className="flex items-center gap-3">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C8832A]/15 text-[#C8832A]"><Award className="h-5 w-5" /></span>
                     <div>
-                      <p className="text-sm font-semibold text-[#2C2C2A]">Use loyalty points</p>
-                      <p className="text-xs text-[#6B7280]">{rewards.points.toLocaleString()} points available · save up to £{maxPointsValue.toFixed(2)}</p>
+                      <p className="text-sm font-semibold text-fg">Use loyalty points</p>
+                      <p className="text-xs text-mut">{rewards.points.toLocaleString()} points available · save up to £{maxPointsValue.toFixed(2)}</p>
                     </div>
                   </div>
                   <span className={`relative h-6 w-11 rounded-full transition-colors ${usePoints ? "bg-[#4A7C59]" : "bg-gray-300"}`}>
-                    <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform ${usePoints ? "translate-x-5" : "translate-x-0.5"}`} />
+                    <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-surface transition-transform ${usePoints ? "translate-x-5" : "translate-x-0.5"}`} />
                   </span>
                 </button>
               )}
@@ -209,22 +209,22 @@ export default function CheckoutPage() {
           {/* STEP 3 — REVIEW */}
           {step === 3 && (
             <div className="space-y-5">
-              <h2 className="font-playfair text-xl font-semibold text-[#2C2C2A]">Review your order</h2>
+              <h2 className="font-playfair text-xl font-semibold text-fg">Review your order</h2>
               <div className="space-y-3">
                 {cartItems.map((item) => (
                   <div key={item.id} className="flex items-center gap-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={item.image || item.imageUrl} alt={item.name} className="h-14 w-14 rounded-lg object-cover" />
                     <div className="flex-1">
-                      <p className="text-sm font-semibold text-[#2C2C2A]">{item.name}</p>
-                      <p className="text-xs text-[#6B7280]">Qty {item.quantity} · {item.farm}</p>
+                      <p className="text-sm font-semibold text-fg">{item.name}</p>
+                      <p className="text-xs text-mut">Qty {item.quantity} · {item.farm}</p>
                     </div>
-                    <span className="text-sm font-semibold text-[#1A3C2B]">£{(item.price * item.quantity).toFixed(2)}</span>
+                    <span className="text-sm font-semibold text-brand">£{(item.price * item.quantity).toFixed(2)}</span>
                   </div>
                 ))}
               </div>
               <Separator />
-              <div className="rounded-xl bg-[#1A3C2B]/5 p-4 text-sm text-[#2C2C2A]">
+              <div className="rounded-xl bg-[#1A3C2B]/5 p-4 text-sm text-fg">
                 Delivery to <strong>14 Rosemount Place, Aberdeen</strong> · <strong>{SLOTS.find((s) => s.id === slot)?.label}</strong> slot
               </div>
               <div className="flex gap-3">
@@ -237,19 +237,19 @@ export default function CheckoutPage() {
 
         {/* Summary */}
         <aside className="lg:sticky lg:top-24 lg:h-fit">
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
-            <h2 className="font-playfair text-lg font-semibold text-[#2C2C2A]">Summary</h2>
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <h2 className="font-playfair text-lg font-semibold text-fg">Summary</h2>
             <dl className="mt-4 space-y-2.5 text-sm">
-              <div className="flex justify-between"><dt className="text-[#6B7280]">Subtotal</dt><dd className="font-medium">£{subtotal.toFixed(2)}</dd></div>
-              {promoApplied && <div className="flex justify-between"><dt className="text-[#6B7280]">Discount</dt><dd className="font-medium text-[#4A7C59]">-£{discount.toFixed(2)}</dd></div>}
-              {pointsDiscount > 0 && <div className="flex justify-between"><dt className="text-[#6B7280]">Loyalty points</dt><dd className="font-medium text-[#4A7C59]">-£{pointsDiscount.toFixed(2)}</dd></div>}
-              {giftWrap && <div className="flex justify-between"><dt className="text-[#6B7280]">Gift wrap</dt><dd className="font-medium">£{GIFT_WRAP_FEE.toFixed(2)}</dd></div>}
-              <div className="flex justify-between"><dt className="text-[#6B7280]">Delivery</dt><dd className="font-medium">{delivery === 0 ? <span className="text-[#4A7C59]">Free</span> : `£${delivery.toFixed(2)}`}</dd></div>
+              <div className="flex justify-between"><dt className="text-mut">Subtotal</dt><dd className="font-medium">£{subtotal.toFixed(2)}</dd></div>
+              {promoApplied && <div className="flex justify-between"><dt className="text-mut">Discount</dt><dd className="font-medium text-[#4A7C59]">-£{discount.toFixed(2)}</dd></div>}
+              {pointsDiscount > 0 && <div className="flex justify-between"><dt className="text-mut">Loyalty points</dt><dd className="font-medium text-[#4A7C59]">-£{pointsDiscount.toFixed(2)}</dd></div>}
+              {giftWrap && <div className="flex justify-between"><dt className="text-mut">Gift wrap</dt><dd className="font-medium">£{GIFT_WRAP_FEE.toFixed(2)}</dd></div>}
+              <div className="flex justify-between"><dt className="text-mut">Delivery</dt><dd className="font-medium">{delivery === 0 ? <span className="text-[#4A7C59]">Free</span> : `£${delivery.toFixed(2)}`}</dd></div>
             </dl>
             <Separator className="my-4" />
             <div className="flex items-baseline justify-between">
-              <span className="font-semibold text-[#2C2C2A]">Total</span>
-              <span className="font-playfair text-xl font-bold text-[#1A3C2B]">£{total.toFixed(2)}</span>
+              <span className="font-semibold text-fg">Total</span>
+              <span className="font-playfair text-xl font-bold text-brand">£{total.toFixed(2)}</span>
             </div>
           </div>
         </aside>

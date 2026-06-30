@@ -46,9 +46,9 @@ export default function ImpactPage() {
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px]">
           {/* Trend chart */}
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
+          <div className="rounded-2xl border border-line bg-surface p-6">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-playfair text-lg font-semibold text-[#2C2C2A]">CO₂ saved over time</h2>
+              <h2 className="font-playfair text-lg font-semibold text-fg">CO₂ saved over time</h2>
               <span className="flex items-center gap-1 text-sm text-[#4A7C59]"><TrendingUp className="h-4 w-4" />+28% this month</span>
             </div>
             <div className="h-64">
@@ -70,8 +70,8 @@ export default function ImpactPage() {
           </div>
 
           {/* Milestone ring */}
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 text-center">
-            <h2 className="font-playfair text-lg font-semibold text-[#2C2C2A]">Next milestone</h2>
+          <div className="rounded-2xl border border-line bg-surface p-6 text-center">
+            <h2 className="font-playfair text-lg font-semibold text-fg">Next milestone</h2>
             <div className="relative mx-auto mt-2 h-48 w-48">
               <ResponsiveContainer width="100%" height="100%">
                 <RadialBarChart innerRadius="72%" outerRadius="100%" data={radial} startAngle={90} endAngle={-270}>
@@ -80,18 +80,18 @@ export default function ImpactPage() {
                 </RadialBarChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-playfair text-3xl font-bold text-[#1A3C2B]">{Math.round(milestonePct)}%</span>
-                <span className="text-xs text-[#6B7280]">to {nextMilestone}kg</span>
+                <span className="font-playfair text-3xl font-bold text-brand">{Math.round(milestonePct)}%</span>
+                <span className="text-xs text-mut">to {nextMilestone}kg</span>
               </div>
             </div>
-            <p className="mt-2 text-sm text-[#6B7280]">{(nextMilestone - rewards.co2SavedKg).toFixed(1)} kg of CO₂ until your <strong className="text-[#2C2C2A]">Climate Champion</strong> badge.</p>
+            <p className="mt-2 text-sm text-mut">{(nextMilestone - rewards.co2SavedKg).toFixed(1)} kg of CO₂ until your <strong className="text-fg">Climate Champion</strong> badge.</p>
             <div className="mt-3 flex items-center justify-center gap-1 text-sm text-[#4A7C59]"><Droplets className="h-4 w-4" />{water.toLocaleString()} L of water saved too</div>
           </div>
         </div>
 
         {/* Equivalences */}
         <div className="mt-8 rounded-2xl border border-[#C8832A]/30 bg-[#C8832A]/5 p-6">
-          <h2 className="font-playfair text-lg font-semibold text-[#2C2C2A]">What that means in the real world</h2>
+          <h2 className="font-playfair text-lg font-semibold text-fg">What that means in the real world</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
             <Equivalence emoji="🌳" text={`Same CO₂ as ${trees} mature trees absorb in a year`} />
             <Equivalence emoji="🚗" text={`Like taking a car off the road for ${miles} miles`} />
@@ -100,8 +100,8 @@ export default function ImpactPage() {
         </div>
 
         {/* Badges */}
-        <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-white p-6">
-          <h2 className="mb-4 flex items-center gap-2 font-playfair text-lg font-semibold text-[#2C2C2A]"><Award className="h-5 w-5 text-[#C8832A]" /> Impact milestones</h2>
+        <div className="mt-8 rounded-2xl border border-line bg-surface p-6">
+          <h2 className="mb-4 flex items-center gap-2 font-playfair text-lg font-semibold text-fg"><Award className="h-5 w-5 text-[#C8832A]" /> Impact milestones</h2>
           <div className="space-y-4">
             {[
               { label: "First 10kg CO₂ saved", at: 10 },
@@ -114,8 +114,8 @@ export default function ImpactPage() {
               return (
                 <div key={m.label}>
                   <div className="mb-1 flex justify-between text-sm">
-                    <span className={done ? "font-semibold text-[#1A3C2B]" : "text-[#6B7280]"}>{done ? "✓ " : ""}{m.label}</span>
-                    <span className="text-[#6B7280]">{Math.min(rewards.co2SavedKg, m.at).toFixed(0)}/{m.at}kg</span>
+                    <span className={done ? "font-semibold text-brand" : "text-mut"}>{done ? "✓ " : ""}{m.label}</span>
+                    <span className="text-mut">{Math.min(rewards.co2SavedKg, m.at).toFixed(0)}/{m.at}kg</span>
                   </div>
                   <Progress value={pct} indicatorClassName={done ? "bg-[#4A7C59]" : "bg-[#C8832A]"} />
                 </div>
@@ -138,19 +138,19 @@ export default function ImpactPage() {
 
 function ImpactStat({ icon: Icon, value, label, tint }: { icon: typeof Leaf; value: string; label: string; tint: string }) {
   return (
-    <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5">
+    <div className="rounded-2xl border border-line bg-surface p-5">
       <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: `${tint}1a`, color: tint }}><Icon className="h-5 w-5" /></span>
-      <p className="mt-3 font-playfair text-3xl font-bold text-[#2C2C2A]">{value}</p>
-      <p className="text-sm text-[#6B7280]">{label}</p>
+      <p className="mt-3 font-playfair text-3xl font-bold text-fg">{value}</p>
+      <p className="text-sm text-mut">{label}</p>
     </div>
   )
 }
 
 function Equivalence({ emoji, text }: { emoji: string; text: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-white p-4">
+    <div className="flex items-center gap-3 rounded-xl bg-surface p-4">
       <span className="text-3xl">{emoji}</span>
-      <p className="text-sm text-[#2C2C2A]">{text}</p>
+      <p className="text-sm text-fg">{text}</p>
     </div>
   )
 }

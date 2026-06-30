@@ -62,8 +62,8 @@ export default function FarmerDashboard() {
       <div className="mb-6 flex items-center gap-3">
         <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1A3C2B]"><Leaf className="h-6 w-6 text-[#C8832A]" /></span>
         <div>
-          <h1 className="font-playfair text-3xl font-bold text-[#2C2C2A]">Greendale Organics</h1>
-          <p className="text-sm text-[#6B7280]">Farmer dashboard</p>
+          <h1 className="font-playfair text-3xl font-bold text-fg">Greendale Organics</h1>
+          <p className="text-sm text-mut">Farmer dashboard</p>
         </div>
       </div>
 
@@ -86,8 +86,8 @@ export default function FarmerDashboard() {
           </div>
 
           {/* Revenue chart */}
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
-            <h2 className="mb-4 font-playfair text-lg font-semibold text-[#2C2C2A]">Revenue — last 6 months</h2>
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <h2 className="mb-4 font-playfair text-lg font-semibold text-fg">Revenue — last 6 months</h2>
             <ResponsiveContainer width="100%" height={280}>
               <LineChart data={REVENUE} margin={{ left: -10, right: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
@@ -101,14 +101,14 @@ export default function FarmerDashboard() {
 
           <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
             {/* Recent orders w/ actions */}
-            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
-              <h2 className="mb-4 font-playfair text-lg font-semibold text-[#2C2C2A]">Recent orders</h2>
+            <div className="rounded-2xl border border-line bg-surface p-6">
+              <h2 className="mb-4 font-playfair text-lg font-semibold text-fg">Recent orders</h2>
               <div className="space-y-3">
                 {orders.map((o) => (
-                  <div key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] p-3">
+                  <div key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-3">
                     <div>
-                      <div className="flex items-center gap-2"><span className="text-sm font-semibold text-[#2C2C2A]">{o.ref}</span><StatusPill status={o.status} /></div>
-                      <p className="text-xs text-[#6B7280]">£{o.total.toFixed(2)} · {o.items.length} items</p>
+                      <div className="flex items-center gap-2"><span className="text-sm font-semibold text-fg">{o.ref}</span><StatusPill status={o.status} /></div>
+                      <p className="text-xs text-mut">£{o.total.toFixed(2)} · {o.items.length} items</p>
                     </div>
                     {["Pending", "Confirmed", "Dispatched"].includes(o.status) && (
                       <Button size="sm" onClick={() => advance(o.id)}>
@@ -126,15 +126,15 @@ export default function FarmerDashboard() {
                 <h2 className="flex items-center gap-2 font-playfair text-lg font-semibold text-amber-800"><AlertTriangle className="h-5 w-5" /> Low stock</h2>
                 <ul className="mt-3 space-y-2 text-sm">
                   {seedProducts.filter((p) => p.quantity > 0 && p.quantity < 100).slice(0, 3).map((p) => (
-                    <li key={p.id} className="flex justify-between"><span className="text-[#2C2C2A]">{p.name}</span><span className="font-semibold text-amber-700">{p.quantity} left</span></li>
+                    <li key={p.id} className="flex justify-between"><span className="text-fg">{p.name}</span><span className="font-semibold text-amber-700">{p.quantity} left</span></li>
                   ))}
-                  {seedProducts.some((p) => p.quantity === 0) && <li className="flex justify-between"><span className="text-[#2C2C2A]">Cherry Tomatoes</span><span className="font-semibold text-red-600">Sold out</span></li>}
+                  {seedProducts.some((p) => p.quantity === 0) && <li className="flex justify-between"><span className="text-fg">Cherry Tomatoes</span><span className="font-semibold text-red-600">Sold out</span></li>}
                 </ul>
               </div>
 
               {/* Quick actions */}
-              <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
-                <h2 className="font-playfair text-lg font-semibold text-[#2C2C2A]">Quick actions</h2>
+              <div className="rounded-2xl border border-line bg-surface p-6">
+                <h2 className="font-playfair text-lg font-semibold text-fg">Quick actions</h2>
                 <div className="mt-3 space-y-2">
                   <Button className="w-full justify-start" onClick={() => setAddOpen(true)}><Plus className="h-4 w-4" /> Add Product</Button>
                   <Button variant="outline" className="w-full justify-start" onClick={() => setFlashOpen(true)}><Zap className="h-4 w-4" /> Create Flash Sale</Button>
@@ -145,15 +145,15 @@ export default function FarmerDashboard() {
               {/* Active flash sales */}
               {farmerFlashSales.length > 0 && (
                 <div className="rounded-2xl border border-[#C8832A]/30 bg-[#C8832A]/5 p-6">
-                  <h2 className="flex items-center gap-2 font-playfair text-lg font-semibold text-[#2C2C2A]"><Zap className="h-5 w-5 text-[#C8832A]" /> Your flash sales</h2>
+                  <h2 className="flex items-center gap-2 font-playfair text-lg font-semibold text-fg"><Zap className="h-5 w-5 text-[#C8832A]" /> Your flash sales</h2>
                   <div className="mt-3 space-y-2">
                     {farmerFlashSales.map((s) => (
-                      <div key={s.id} className="flex items-center justify-between gap-2 rounded-xl bg-white p-3">
+                      <div key={s.id} className="flex items-center justify-between gap-2 rounded-xl bg-surface p-3">
                         <div>
-                          <p className="text-sm font-semibold text-[#2C2C2A]">{s.productName}</p>
-                          <p className="text-xs text-[#6B7280]"><span className="line-through">£{s.originalPrice.toFixed(2)}</span> <span className="font-semibold text-[#C0392B]">£{s.salePrice.toFixed(2)}</span> · ends in {s.hours}h</p>
+                          <p className="text-sm font-semibold text-fg">{s.productName}</p>
+                          <p className="text-xs text-mut"><span className="line-through">£{s.originalPrice.toFixed(2)}</span> <span className="font-semibold text-[#C0392B]">£{s.salePrice.toFixed(2)}</span> · ends in {s.hours}h</p>
                         </div>
-                        <button onClick={() => { removeFarmerFlashSale(s.id); toast.success("Flash sale ended") }} className="rounded-md p-2 text-[#6B7280] hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
+                        <button onClick={() => { removeFarmerFlashSale(s.id); toast.success("Flash sale ended") }} className="rounded-md p-2 text-mut hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     ))}
                   </div>
@@ -163,15 +163,15 @@ export default function FarmerDashboard() {
               {/* Active harvest pools */}
               {farmerPools.length > 0 && (
                 <div className="rounded-2xl border border-[#4A7C59]/30 bg-[#4A7C59]/5 p-6">
-                  <h2 className="flex items-center gap-2 font-playfair text-lg font-semibold text-[#2C2C2A]"><Users2 className="h-5 w-5 text-[#4A7C59]" /> Your harvest pools</h2>
+                  <h2 className="flex items-center gap-2 font-playfair text-lg font-semibold text-fg"><Users2 className="h-5 w-5 text-[#4A7C59]" /> Your harvest pools</h2>
                   <div className="mt-3 space-y-2">
                     {farmerPools.map((p) => (
-                      <div key={p.id} className="flex items-center justify-between gap-2 rounded-xl bg-white p-3">
+                      <div key={p.id} className="flex items-center justify-between gap-2 rounded-xl bg-surface p-3">
                         <div>
-                          <p className="text-sm font-semibold text-[#2C2C2A]">{p.productName}</p>
-                          <p className="text-xs text-[#6B7280]">Target {p.targetQty} {p.unit} · £{p.pricePerUnit.toFixed(2)}/{p.unit}</p>
+                          <p className="text-sm font-semibold text-fg">{p.productName}</p>
+                          <p className="text-xs text-mut">Target {p.targetQty} {p.unit} · £{p.pricePerUnit.toFixed(2)}/{p.unit}</p>
                         </div>
-                        <button onClick={() => { removeFarmerPool(p.id); toast.success("Pool closed") }} className="rounded-md p-2 text-[#6B7280] hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
+                        <button onClick={() => { removeFarmerPool(p.id); toast.success("Pool closed") }} className="rounded-md p-2 text-mut hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     ))}
                   </div>
@@ -183,24 +183,24 @@ export default function FarmerDashboard() {
 
         {/* ORDERS */}
         <TabsContent value="orders">
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
-            <h2 className="mb-4 font-playfair text-lg font-semibold text-[#2C2C2A]">All orders</h2>
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <h2 className="mb-4 font-playfair text-lg font-semibold text-fg">All orders</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead><tr className="border-b border-[#E5E7EB] text-left text-xs text-[#6B7280]">
+                <thead><tr className="border-b border-line text-left text-xs text-mut">
                   <th className="pb-2">Order</th><th className="pb-2">Items</th><th className="pb-2">Total</th><th className="pb-2">Status</th><th className="pb-2">Action</th>
                 </tr></thead>
                 <tbody>
                   {orders.map((o) => (
-                    <tr key={o.id} className="border-b border-[#E5E7EB] last:border-0">
-                      <td className="py-3 font-medium text-[#2C2C2A]">{o.ref}</td>
-                      <td className="py-3 text-[#6B7280]">{o.items.length}</td>
-                      <td className="py-3 font-semibold text-[#1A3C2B]">£{o.total.toFixed(2)}</td>
+                    <tr key={o.id} className="border-b border-line last:border-0">
+                      <td className="py-3 font-medium text-fg">{o.ref}</td>
+                      <td className="py-3 text-mut">{o.items.length}</td>
+                      <td className="py-3 font-semibold text-brand">£{o.total.toFixed(2)}</td>
                       <td className="py-3"><StatusPill status={o.status} /></td>
                       <td className="py-3">
                         {["Pending", "Confirmed", "Dispatched"].includes(o.status)
                           ? <Button size="sm" variant="outline" onClick={() => advance(o.id)}>Advance</Button>
-                          : <span className="text-xs text-[#6B7280]">—</span>}
+                          : <span className="text-xs text-mut">—</span>}
                       </td>
                     </tr>
                   ))}
@@ -213,26 +213,26 @@ export default function FarmerDashboard() {
         {/* PRODUCTS */}
         <TabsContent value="products">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-playfair text-lg font-semibold text-[#2C2C2A]">Your products</h2>
+            <h2 className="font-playfair text-lg font-semibold text-fg">Your products</h2>
             <Button onClick={() => setAddOpen(true)}><Plus className="h-4 w-4" /> Add New Product</Button>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
+          <div className="overflow-hidden rounded-2xl border border-line bg-surface">
             <table className="w-full text-sm">
-              <thead><tr className="border-b border-[#E5E7EB] bg-[#FAF7F2] text-left text-xs text-[#6B7280]">
+              <thead><tr className="border-b border-line bg-appbg text-left text-xs text-mut">
                 <th className="p-4">Product</th><th className="p-4">Price</th><th className="p-4">Stock</th><th className="p-4 text-right">Actions</th>
               </tr></thead>
               <tbody>
                 {productRows.map((p) => (
-                  <tr key={p.id} className="border-b border-[#E5E7EB] last:border-0">
+                  <tr key={p.id} className="border-b border-line last:border-0">
                     <td className="p-4">
                       <div className="flex items-center gap-3">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={p.image} alt={p.name} className="h-10 w-10 rounded-lg object-cover" />
-                        <span className="font-medium text-[#2C2C2A]">{p.name}</span>
+                        <span className="font-medium text-fg">{p.name}</span>
                         {p.added && <Badge className="bg-[#4A7C59] text-white">New</Badge>}
                       </div>
                     </td>
-                    <td className="p-4 text-[#2C2C2A]">£{p.price.toFixed(2)}</td>
+                    <td className="p-4 text-fg">£{p.price.toFixed(2)}</td>
                     <td className="p-4">
                       {p.quantity === 0
                         ? <Badge className="bg-red-100 text-red-700">Sold out</Badge>
@@ -242,10 +242,10 @@ export default function FarmerDashboard() {
                     </td>
                     <td className="p-4">
                       <div className="flex justify-end gap-1">
-                        <button onClick={() => toast.message("Edit coming soon")} className="rounded-md p-2 text-[#6B7280] hover:bg-[#1A3C2B]/5"><Pencil className="h-4 w-4" /></button>
+                        <button onClick={() => toast.message("Edit coming soon")} className="rounded-md p-2 text-mut hover:bg-[#1A3C2B]/5"><Pencil className="h-4 w-4" /></button>
                         <button
                           onClick={() => p.added ? (removeFarmerProduct(p.id), toast.success("Product removed")) : toast.message("Sample product — add your own to manage it")}
-                          className="rounded-md p-2 text-[#6B7280] hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
+                          className="rounded-md p-2 text-mut hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     </td>
                   </tr>
@@ -258,8 +258,8 @@ export default function FarmerDashboard() {
         {/* ANALYTICS */}
         <TabsContent value="analytics" className="space-y-6">
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
-              <h2 className="mb-4 font-playfair text-lg font-semibold text-[#2C2C2A]">Top products</h2>
+            <div className="rounded-2xl border border-line bg-surface p-6">
+              <h2 className="mb-4 font-playfair text-lg font-semibold text-fg">Top products</h2>
               <ResponsiveContainer width="100%" height={260}>
                 <BarChart data={TOP_PRODUCTS} margin={{ left: -10 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
@@ -270,8 +270,8 @@ export default function FarmerDashboard() {
                 </BarChart>
               </ResponsiveContainer>
             </div>
-            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
-              <h2 className="mb-4 font-playfair text-lg font-semibold text-[#2C2C2A]">Orders by category</h2>
+            <div className="rounded-2xl border border-line bg-surface p-6">
+              <h2 className="mb-4 font-playfair text-lg font-semibold text-fg">Orders by category</h2>
               <ResponsiveContainer width="100%" height={260}>
                 <PieChart>
                   <Pie data={CATEGORY_SPLIT} dataKey="value" nameKey="name" innerRadius={55} outerRadius={90} paddingAngle={2}>
@@ -282,14 +282,14 @@ export default function FarmerDashboard() {
               </ResponsiveContainer>
               <div className="mt-2 flex flex-wrap justify-center gap-3">
                 {CATEGORY_SPLIT.map((c) => (
-                  <span key={c.name} className="flex items-center gap-1.5 text-xs text-[#6B7280]"><span className="h-3 w-3 rounded-full" style={{ background: c.color }} />{c.name}</span>
+                  <span key={c.name} className="flex items-center gap-1.5 text-xs text-mut"><span className="h-3 w-3 rounded-full" style={{ background: c.color }} />{c.name}</span>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
-            <h2 className="mb-4 font-playfair text-lg font-semibold text-[#2C2C2A]">Revenue trend</h2>
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <h2 className="mb-4 font-playfair text-lg font-semibold text-fg">Revenue trend</h2>
             <ResponsiveContainer width="100%" height={240}>
               <LineChart data={REVENUE} margin={{ left: -10 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
@@ -312,10 +312,10 @@ export default function FarmerDashboard() {
 
 function StatCard({ icon: Icon, label, value, accent }: { icon: typeof Wallet; label: string; value: string; accent?: boolean }) {
   return (
-    <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5">
-      <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${accent ? "bg-[#C8832A]/12 text-[#C8832A]" : "bg-[#1A3C2B]/8 text-[#1A3C2B]"}`}><Icon className="h-5 w-5" /></span>
-      <p className="mt-3 font-playfair text-2xl font-bold text-[#2C2C2A]">{value}</p>
-      <p className="text-xs text-[#6B7280]">{label}</p>
+    <div className="rounded-2xl border border-line bg-surface p-5">
+      <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${accent ? "bg-[#C8832A]/12 text-[#C8832A]" : "bg-[#1A3C2B]/8 text-brand"}`}><Icon className="h-5 w-5" /></span>
+      <p className="mt-3 font-playfair text-2xl font-bold text-fg">{value}</p>
+      <p className="text-xs text-mut">{label}</p>
     </div>
   )
 }

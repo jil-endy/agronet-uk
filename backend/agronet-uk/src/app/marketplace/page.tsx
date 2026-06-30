@@ -57,10 +57,10 @@ export default function MarketplacePage() {
   const Filters = (
     <div className="space-y-6">
       <div>
-        <h3 className="mb-3 font-semibold text-[#2C2C2A]">Category</h3>
+        <h3 className="mb-3 font-semibold text-fg">Category</h3>
         <div className="space-y-2.5">
           {CATEGORIES.map((c) => (
-            <label key={c} className="flex cursor-pointer items-center gap-2.5 text-sm text-[#2C2C2A]">
+            <label key={c} className="flex cursor-pointer items-center gap-2.5 text-sm text-fg">
               <input type="checkbox" checked={cats.includes(c)} onChange={() => toggle(cats, c, setCats)}
                 className="h-4 w-4 accent-[#1A3C2B]" />
               {c}
@@ -71,25 +71,25 @@ export default function MarketplacePage() {
       <Separator />
       <div>
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-semibold text-[#2C2C2A]">Max Price</h3>
-          <span className="text-sm font-medium text-[#1A3C2B]">£{maxPrice.toFixed(2)}</span>
+          <h3 className="font-semibold text-fg">Max Price</h3>
+          <span className="text-sm font-medium text-brand">£{maxPrice.toFixed(2)}</span>
         </div>
         <input type="range" min={1} max={10} step={0.5} value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           className="w-full accent-[#C8832A]" />
-        <div className="mt-1 flex justify-between text-xs text-[#6B7280]"><span>£1</span><span>£10+</span></div>
+        <div className="mt-1 flex justify-between text-xs text-mut"><span>£1</span><span>£10+</span></div>
       </div>
       <Separator />
       <div className="flex items-center justify-between">
         <Label htmlFor="organic" className="cursor-pointer">Organic only</Label>
         <button id="organic" onClick={() => setOrganicOnly((v) => !v)}
           className={`relative h-6 w-11 rounded-full transition-colors ${organicOnly ? "bg-[#4A7C59]" : "bg-gray-300"}`}>
-          <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform ${organicOnly ? "translate-x-5" : "translate-x-0.5"}`} />
+          <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-surface transition-transform ${organicOnly ? "translate-x-5" : "translate-x-0.5"}`} />
         </button>
       </div>
       <Separator />
       <div>
-        <h3 className="mb-2 font-semibold text-[#2C2C2A]">Region</h3>
+        <h3 className="mb-2 font-semibold text-fg">Region</h3>
         <Select value={region} onValueChange={setRegion}>
           <SelectTrigger><SelectValue placeholder="All regions" /></SelectTrigger>
           <SelectContent>
@@ -100,11 +100,11 @@ export default function MarketplacePage() {
       </div>
       <Separator />
       <div>
-        <h3 className="mb-3 font-semibold text-[#2C2C2A]">Freshness Grade</h3>
+        <h3 className="mb-3 font-semibold text-fg">Freshness Grade</h3>
         <div className="flex gap-2">
           {FRESHNESS_GRADES.map((g) => (
             <button key={g} onClick={() => toggle(grades, g, setGrades)}
-              className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${grades.includes(g) ? "border-[#1A3C2B] bg-[#1A3C2B] text-white" : "border-[#E5E7EB] text-[#2C2C2A] hover:border-[#1A3C2B]"}`}>
+              className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${grades.includes(g) ? "border-[#1A3C2B] bg-[#1A3C2B] text-white" : "border-line text-fg hover:border-[#1A3C2B]"}`}>
               {g}
             </button>
           ))}
@@ -117,8 +117,8 @@ export default function MarketplacePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <h1 className="font-playfair text-3xl font-bold text-[#2C2C2A] sm:text-4xl">Marketplace</h1>
-        <p className="mt-1 text-[#6B7280]">Farm-fresh produce from across the United Kingdom.</p>
+        <h1 className="font-playfair text-3xl font-bold text-fg sm:text-4xl">Marketplace</h1>
+        <p className="mt-1 text-mut">Farm-fresh produce from across the United Kingdom.</p>
       </div>
 
       {/* Search + sort */}
@@ -149,19 +149,19 @@ export default function MarketplacePage() {
       <div className="flex gap-8">
         {/* Sidebar */}
         <aside className="hidden w-64 shrink-0 lg:block">
-          <div className="sticky top-24 rounded-2xl border border-[#E5E7EB] bg-white p-6">{Filters}</div>
+          <div className="sticky top-24 rounded-2xl border border-line bg-surface p-6">{Filters}</div>
         </aside>
 
         {/* Grid */}
         <div className="flex-1">
-          <p className="mb-5 text-sm text-[#6B7280]">
-            Showing <span className="font-semibold text-[#2C2C2A]">{filtered.length}</span> of {PRODUCTS.length} products
+          <p className="mb-5 text-sm text-mut">
+            Showing <span className="font-semibold text-fg">{filtered.length}</span> of {PRODUCTS.length} products
           </p>
 
           {loading ? (
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
+                <div key={i} className="overflow-hidden rounded-2xl border border-line bg-surface">
                   <Skeleton className="aspect-[4/3] w-full rounded-none" />
                   <div className="space-y-3 p-4">
                     <Skeleton className="h-5 w-3/4" />
@@ -172,12 +172,12 @@ export default function MarketplacePage() {
               ))}
             </div>
           ) : filtered.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E5E7EB] bg-white py-20 text-center">
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-surface py-20 text-center">
               <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#1A3C2B]/8">
-                <PackageOpen className="h-8 w-8 text-[#1A3C2B]" />
+                <PackageOpen className="h-8 w-8 text-brand" />
               </span>
-              <h3 className="mt-4 font-playfair text-xl font-semibold text-[#2C2C2A]">No produce found</h3>
-              <p className="mt-1 max-w-sm text-sm text-[#6B7280]">Try widening your filters or searching for something else.</p>
+              <h3 className="mt-4 font-playfair text-xl font-semibold text-fg">No produce found</h3>
+              <p className="mt-1 max-w-sm text-sm text-mut">Try widening your filters or searching for something else.</p>
               <Button className="mt-5" onClick={clearAll}>Reset filters</Button>
             </div>
           ) : (
@@ -192,7 +192,7 @@ export default function MarketplacePage() {
       {mobileFilters && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/40" onClick={() => setMobileFilters(false)} />
-          <div className="absolute right-0 top-0 h-full w-80 max-w-[85vw] overflow-y-auto bg-white p-6">
+          <div className="absolute right-0 top-0 h-full w-80 max-w-[85vw] overflow-y-auto bg-surface p-6">
             <div className="mb-5 flex items-center justify-between">
               <h2 className="font-playfair text-lg font-semibold">Filters</h2>
               <button onClick={() => setMobileFilters(false)}><X className="h-5 w-5" /></button>

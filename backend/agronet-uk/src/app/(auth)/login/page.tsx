@@ -54,8 +54,8 @@ export default function LoginPage() {
       {/* Form */}
       <div className="flex items-center justify-center px-4 py-12 sm:px-6">
         <div className="w-full max-w-sm">
-          <h1 className="font-playfair text-3xl font-bold text-[#2C2C2A]">Sign in</h1>
-          <p className="mt-1 text-[#6B7280]">Enter your details to access your account.</p>
+          <h1 className="font-playfair text-3xl font-bold text-fg">Sign in</h1>
+          <p className="mt-1 text-mut">Enter your details to access your account.</p>
 
           <form className="mt-8 space-y-5" onSubmit={handleLogin}>
             <div>
@@ -64,12 +64,12 @@ export default function LoginPage() {
                 <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]" />
                 <Input id="email" type="email" required placeholder="you@email.co.uk" className="pl-10" value={email} onChange={(e) => setEmail(e.target.value)} />
               </div>
-              <p className="mt-1.5 text-xs text-[#6B7280]">Tip: try <code className="rounded bg-[#1A3C2B]/5 px-1">farmer@demo.uk</code> to sign in as a farmer.</p>
+              <p className="mt-1.5 text-xs text-mut">Tip: try <code className="rounded bg-[#1A3C2B]/5 px-1">farmer@demo.uk</code> to sign in as a farmer.</p>
             </div>
             <div>
               <div className="mb-1.5 flex items-center justify-between">
                 <Label htmlFor="password">Password</Label>
-                <Link href="/login" className="text-xs text-[#1A3C2B] hover:underline">Forgot password?</Link>
+                <Link href="/login" className="text-xs text-brand hover:underline">Forgot password?</Link>
               </div>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]" />
@@ -80,7 +80,7 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-[#2C2C2A]">
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-fg">
               <input type="checkbox" className="h-4 w-4 accent-[#1A3C2B]" defaultChecked /> Remember me
             </label>
 
@@ -89,7 +89,7 @@ export default function LoginPage() {
 
           <div className="my-6 flex items-center gap-3">
             <span className="h-px flex-1 bg-[#E5E7EB]" />
-            <span className="text-xs text-[#6B7280]">OR</span>
+            <span className="text-xs text-mut">OR</span>
             <span className="h-px flex-1 bg-[#E5E7EB]" />
           </div>
 
@@ -98,8 +98,8 @@ export default function LoginPage() {
             Continue with Google
           </Button>
 
-          <p className="mt-6 text-center text-sm text-[#6B7280]">
-            New to AgroNet? <Link href="/register" className="font-semibold text-[#1A3C2B] hover:underline">Create an account</Link>
+          <p className="mt-6 text-center text-sm text-mut">
+            New to AgroNet? <Link href="/register" className="font-semibold text-brand hover:underline">Create an account</Link>
           </p>
         </div>
       </div>

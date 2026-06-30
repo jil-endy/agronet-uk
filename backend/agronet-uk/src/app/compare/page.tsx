@@ -17,17 +17,17 @@ export default function ComparePage() {
   if (products.length === 0) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1A3C2B]/8"><Scale className="h-7 w-7 text-[#1A3C2B]" /></span>
-        <h1 className="mt-4 font-playfair text-3xl font-bold text-[#2C2C2A]">Nothing to compare yet</h1>
-        <p className="mt-2 text-[#6B7280]">Add up to 4 products using the compare icon on any product, then see them side by side.</p>
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1A3C2B]/8"><Scale className="h-7 w-7 text-brand" /></span>
+        <h1 className="mt-4 font-playfair text-3xl font-bold text-fg">Nothing to compare yet</h1>
+        <p className="mt-2 text-mut">Add up to 4 products using the compare icon on any product, then see them side by side.</p>
         <Button asChild className="mt-6"><Link href="/marketplace">Browse Marketplace</Link></Button>
       </div>
     )
   }
 
   const rows: { label: string; render: (p: NonNullable<ReturnType<typeof productById>>) => React.ReactNode }[] = [
-    { label: "Price", render: (p) => <span className="font-bold text-[#1A3C2B]">£{p.price.toFixed(2)}<span className="text-xs font-normal text-[#6B7280]">/{p.unit}</span></span> },
-    { label: "Rating", render: (p) => <div className="flex items-center gap-1"><Stars rating={p.rating} size={12} /><span className="text-xs text-[#6B7280]">({p.reviewCount})</span></div> },
+    { label: "Price", render: (p) => <span className="font-bold text-brand">£{p.price.toFixed(2)}<span className="text-xs font-normal text-mut">/{p.unit}</span></span> },
+    { label: "Rating", render: (p) => <div className="flex items-center gap-1"><Stars rating={p.rating} size={12} /><span className="text-xs text-mut">({p.reviewCount})</span></div> },
     { label: "Farm", render: (p) => <span className="text-sm">{p.farm}</span> },
     { label: "Region", render: (p) => <span className="text-sm">{p.region}</span> },
     { label: "Category", render: (p) => <span className="text-sm">{p.category}</span> },
@@ -42,10 +42,10 @@ export default function ComparePage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1A3C2B]/8"><Scale className="h-5 w-5 text-[#1A3C2B]" /></span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1A3C2B]/8"><Scale className="h-5 w-5 text-brand" /></span>
           <div>
-            <h1 className="font-playfair text-3xl font-bold text-[#2C2C2A]">Compare Products</h1>
-            <p className="text-[#6B7280]">{products.length} of 4 products</p>
+            <h1 className="font-playfair text-3xl font-bold text-fg">Compare Products</h1>
+            <p className="text-mut">{products.length} of 4 products</p>
           </div>
         </div>
         <Button variant="outline" onClick={clearCompare}>Clear all</Button>
@@ -58,11 +58,11 @@ export default function ComparePage() {
               <th className="w-32" />
               {products.map((p) => (
                 <th key={p.id} className="align-top">
-                  <div className="relative rounded-2xl border border-[#E5E7EB] bg-white p-3">
-                    <button onClick={() => toggleCompare(p.id)} className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-[#6B7280] shadow-sm hover:text-[#C0392B]"><X className="h-3.5 w-3.5" /></button>
+                  <div className="relative rounded-2xl border border-line bg-surface p-3">
+                    <button onClick={() => toggleCompare(p.id)} className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-mut shadow-sm hover:text-[#C0392B]"><X className="h-3.5 w-3.5" /></button>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.image} alt={p.name} className="aspect-square w-full rounded-xl object-cover" />
-                    <Link href={`/product/${p.id}`} className="mt-2 block text-left font-playfair font-semibold leading-tight text-[#2C2C2A] hover:text-[#1A3C2B]">{p.name}</Link>
+                    <Link href={`/product/${p.id}`} className="mt-2 block text-left font-playfair font-semibold leading-tight text-fg hover:text-brand">{p.name}</Link>
                   </div>
                 </th>
               ))}
@@ -71,7 +71,7 @@ export default function ComparePage() {
           <tbody>
             {rows.map((row, i) => (
               <tr key={row.label} className={i % 2 ? "bg-[#1A3C2B]/[0.03]" : ""}>
-                <td className="py-3 pl-2 text-sm font-semibold text-[#6B7280]">{row.label}</td>
+                <td className="py-3 pl-2 text-sm font-semibold text-mut">{row.label}</td>
                 {products.map((p) => (
                   <td key={p.id} className="py-3 text-center">{row.render(p)}</td>
                 ))}

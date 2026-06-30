@@ -45,7 +45,7 @@ export const viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfair.variable}`}>
-      <body className={`${inter.className} min-h-screen bg-[#FAF7F2] text-[#2C2C2A]`}>
+      <body className={`${inter.className} min-h-screen bg-appbg text-fg`}>
         <Providers>
           <Navbar />
           <main className="min-h-[60vh]">{children}</main>

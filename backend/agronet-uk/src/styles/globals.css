@@ -1,33 +1,47 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================
    AgroNet UK — Design System
+   Semantic tokens switch between light & dark at runtime.
    ============================================================ */
 
 @theme {
   --color-primary: #1A3C2B;
-  --color-primary-foreground: #FFFFFF;
   --color-accent: #C8832A;
-  --color-accent-foreground: #FFFFFF;
-  --color-background: #FAF7F2;
-  --color-charcoal: #2C2C2A;
   --color-sage: #4A7C59;
-  --color-muted: #6B7280;
-  --color-brand-border: #E5E7EB;
+
+  /* Themed tokens — resolve via the runtime vars below */
+  --color-appbg: var(--appbg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-mut: var(--mut);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
 
   --font-inter: var(--font-inter), system-ui, sans-serif;
   --font-playfair: var(--font-playfair), Georgia, serif;
 }
 
 :root {
-  --color-primary: #1A3C2B;
-  --color-accent: #C8832A;
-  --color-background: #FAF7F2;
-  --color-charcoal: #2C2C2A;
-  --color-sage: #4A7C59;
-  --color-muted: #6B7280;
-  --color-border: #E5E7EB;
+  --appbg: #FAF7F2;
+  --surface: #FFFFFF;
+  --fg: #2C2C2A;
+  --mut: #6B7280;
+  --line: #E5E7EB;
+  --brand: #1A3C2B;
+  --scroll-track: #F1ECE4;
   --radius: 0.625rem;
+}
+
+.dark {
+  --appbg: #12201A;
+  --surface: #1B2E24;
+  --fg: #ECEAE3;
+  --mut: #9BA89F;
+  --line: #2C4035;
+  --brand: #7FC0A0;
+  --scroll-track: #18271F;
 }
 
 html {
@@ -35,8 +49,8 @@ html {
 }
 
 body {
-  background-color: #FAF7F2;
-  color: #2C2C2A;
+  background-color: var(--appbg);
+  color: var(--fg);
   font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -54,14 +68,14 @@ h1, h2, h3 {
 /* ---------- Custom Scrollbar ---------- */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #C8832A #FAF7F2;
+  scrollbar-color: #C8832A var(--scroll-track);
 }
 *::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 *::-webkit-scrollbar-track {
-  background: #F1ECE4;
+  background: var(--scroll-track);
 }
 *::-webkit-scrollbar-thumb {
   background: #1A3C2B;

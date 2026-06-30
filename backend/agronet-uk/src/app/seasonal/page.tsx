@@ -60,35 +60,35 @@ export default function SeasonalPage() {
         <div className="mb-8 flex flex-wrap gap-2">
           {MONTHS.map((m, i) => (
             <button key={m} onClick={() => setMonth(i)}
-              className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${i === month ? "bg-[#1A3C2B] text-white" : "border border-[#E5E7EB] bg-white text-[#2C2C2A] hover:border-[#1A3C2B]"}`}>
+              className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${i === month ? "bg-[#1A3C2B] text-white" : "border border-line bg-surface text-fg hover:border-[#1A3C2B]"}`}>
               {m.slice(0, 3)}
             </button>
           ))}
         </div>
 
         <div className="mb-6 flex items-center gap-3">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1A3C2B]/8 text-[#1A3C2B]"><SeasonIcon className="h-6 w-6" /></span>
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1A3C2B]/8 text-brand"><SeasonIcon className="h-6 w-6" /></span>
           <div>
-            <h2 className="font-playfair text-2xl font-bold text-[#2C2C2A]">{MONTHS[month]}</h2>
-            <p className="text-sm text-[#6B7280]">{season} · {items.length} crops in season</p>
+            <h2 className="font-playfair text-2xl font-bold text-fg">{MONTHS[month]}</h2>
+            <p className="text-sm text-mut">{season} · {items.length} crops in season</p>
           </div>
         </div>
 
         {/* Produce grid */}
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {items.map((item) => (
-            <div key={item.name} className={`relative overflow-hidden rounded-2xl border p-5 text-center transition-all hover:-translate-y-1 hover:shadow-md ${item.peak ? "border-[#C8832A]/40 bg-[#C8832A]/5" : "border-[#E5E7EB] bg-white"}`}>
+            <div key={item.name} className={`relative overflow-hidden rounded-2xl border p-5 text-center transition-all hover:-translate-y-1 hover:shadow-md ${item.peak ? "border-[#C8832A]/40 bg-[#C8832A]/5" : "border-line bg-surface"}`}>
               {item.peak && <span className="absolute right-2 top-2 rounded-full bg-[#C8832A] px-2 py-0.5 text-[10px] font-bold text-white">PEAK</span>}
               <span className="text-4xl">{item.emoji}</span>
-              <p className="mt-2 font-semibold text-[#2C2C2A]">{item.name}</p>
+              <p className="mt-2 font-semibold text-fg">{item.name}</p>
             </div>
           ))}
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#4A7C59]/10 p-6 text-center sm:flex-row sm:text-left">
           <div>
-            <h3 className="font-playfair text-xl font-bold text-[#2C2C2A]">Shop what&apos;s fresh this month</h3>
-            <p className="mt-1 text-sm text-[#6B7280]">Seasonal produce is fresher, cheaper and lower-carbon.</p>
+            <h3 className="font-playfair text-xl font-bold text-fg">Shop what&apos;s fresh this month</h3>
+            <p className="mt-1 text-sm text-mut">Seasonal produce is fresher, cheaper and lower-carbon.</p>
           </div>
           <Button asChild className="bg-[#1A3C2B] hover:bg-[#1A3C2B]/90"><Link href="/marketplace">Browse marketplace</Link></Button>
         </div>

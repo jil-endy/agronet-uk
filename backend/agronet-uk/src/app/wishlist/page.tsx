@@ -17,16 +17,16 @@ export default function WishlistPage() {
           <Heart className="h-5 w-5 fill-[#C0392B] text-[#C0392B]" />
         </span>
         <div>
-          <h1 className="font-playfair text-3xl font-bold text-[#2C2C2A]">My Wishlist</h1>
-          <p className="text-[#6B7280]">{items.length} saved {items.length === 1 ? "item" : "items"}.</p>
+          <h1 className="font-playfair text-3xl font-bold text-fg">My Wishlist</h1>
+          <p className="text-mut">{items.length} saved {items.length === 1 ? "item" : "items"}.</p>
         </div>
       </div>
 
       {items.length === 0 ? (
-        <div className="flex flex-col items-center rounded-2xl border border-dashed border-[#E5E7EB] bg-white py-20 text-center">
-          <Heart className="h-12 w-12 text-[#1A3C2B]/30" />
-          <h2 className="mt-4 font-playfair text-xl font-semibold text-[#2C2C2A]">Nothing saved yet</h2>
-          <p className="mt-1 max-w-sm text-[#6B7280]">Tap the heart on any product to save it here for later.</p>
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-surface py-20 text-center">
+          <Heart className="h-12 w-12 text-brand/30" />
+          <h2 className="mt-4 font-playfair text-xl font-semibold text-fg">Nothing saved yet</h2>
+          <p className="mt-1 max-w-sm text-mut">Tap the heart on any product to save it here for later.</p>
           <Button asChild className="mt-6"><Link href="/marketplace">Browse Marketplace</Link></Button>
         </div>
       ) : (

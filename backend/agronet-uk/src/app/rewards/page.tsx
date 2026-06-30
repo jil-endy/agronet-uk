@@ -38,8 +38,8 @@ export default function RewardsPage() {
       <div className="mb-8 flex items-center gap-3">
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#C8832A]/15 text-[#C8832A]"><Award className="h-6 w-6" /></span>
         <div>
-          <h1 className="font-playfair text-3xl font-bold text-[#2C2C2A]">Rewards</h1>
-          <p className="text-[#6B7280]">Turn your loyalty points into perks.</p>
+          <h1 className="font-playfair text-3xl font-bold text-fg">Rewards</h1>
+          <p className="text-mut">Turn your loyalty points into perks.</p>
         </div>
       </div>
 
@@ -50,15 +50,15 @@ export default function RewardsPage() {
           <p className="font-playfair text-5xl font-bold text-[#C8832A]">{points.toLocaleString()}</p>
           <Badge className="mt-2 bg-white/15 text-white">{tier.name} tier · {tier.perk}</Badge>
         </div>
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
+        <div className="rounded-2xl border border-line bg-surface p-6">
           <div className="flex items-center justify-between">
-            <p className="font-semibold text-[#2C2C2A]">Progress to {nextTier?.name ?? "max tier"}</p>
-            <span className="text-sm text-[#6B7280]">{nextTier ? `${(nextTier.min - points).toLocaleString()} pts to go` : "Top tier reached 🎉"}</span>
+            <p className="font-semibold text-fg">Progress to {nextTier?.name ?? "max tier"}</p>
+            <span className="text-sm text-mut">{nextTier ? `${(nextTier.min - points).toLocaleString()} pts to go` : "Top tier reached 🎉"}</span>
           </div>
           <Progress value={tierPct} className="mt-3" indicatorClassName="bg-[#C8832A]" />
           <div className="mt-4 grid grid-cols-4 gap-2">
             {LOYALTY_TIERS.map((t) => (
-              <div key={t.name} className={`rounded-lg p-2 text-center text-xs ${points >= t.min ? "bg-[#1A3C2B]/8 font-semibold text-[#1A3C2B]" : "text-[#9CA3AF]"}`}>{t.name}</div>
+              <div key={t.name} className={`rounded-lg p-2 text-center text-xs ${points >= t.min ? "bg-[#1A3C2B]/8 font-semibold text-brand" : "text-[#9CA3AF]"}`}>{t.name}</div>
             ))}
           </div>
         </div>
@@ -69,12 +69,12 @@ export default function RewardsPage() {
         {REWARDS.map((r) => {
           const affordable = points >= r.cost
           return (
-            <div key={r.id} className="flex flex-col rounded-2xl border border-[#E5E7EB] bg-white p-5">
+            <div key={r.id} className="flex flex-col rounded-2xl border border-line bg-surface p-5">
               <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${affordable ? "bg-[#4A7C59]/12 text-[#4A7C59]" : "bg-[#1A3C2B]/5 text-[#9CA3AF]"}`}><r.icon className="h-6 w-6" /></span>
-              <h3 className="mt-3 font-playfair text-lg font-semibold text-[#2C2C2A]">{r.name}</h3>
-              <p className="mt-0.5 flex-1 text-sm text-[#6B7280]">{r.desc}</p>
+              <h3 className="mt-3 font-playfair text-lg font-semibold text-fg">{r.name}</h3>
+              <p className="mt-0.5 flex-1 text-sm text-mut">{r.desc}</p>
               <div className="mt-4 flex items-center justify-between">
-                <span className="font-bold text-[#1A3C2B]">{r.cost.toLocaleString()} pts</span>
+                <span className="font-bold text-brand">{r.cost.toLocaleString()} pts</span>
                 <Button size="sm" disabled={!affordable} onClick={() => redeem(r)}>{affordable ? "Redeem" : "Locked"}</Button>
               </div>
             </div>
@@ -82,7 +82,7 @@ export default function RewardsPage() {
         })}
       </div>
 
-      <p className="mt-8 text-center text-sm text-[#6B7280]">Earn 10 points for every £1 you spend. <Link href="/marketplace" className="font-semibold text-[#1A3C2B] hover:underline">Start shopping</Link></p>
+      <p className="mt-8 text-center text-sm text-mut">Earn 10 points for every £1 you spend. <Link href="/marketplace" className="font-semibold text-brand hover:underline">Start shopping</Link></p>
     </div>
   )
 }

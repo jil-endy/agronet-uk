@@ -42,24 +42,24 @@ export default function RegisterPage() {
       <div className="text-center">
         <Link href="/" className="inline-flex items-center gap-2">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1A3C2B]"><Leaf className="h-5 w-5 text-[#C8832A]" /></span>
-          <span className="font-playfair text-2xl font-bold text-[#1A3C2B]">AgroNet UK</span>
+          <span className="font-playfair text-2xl font-bold text-brand">AgroNet UK</span>
         </Link>
-        <h1 className="mt-6 font-playfair text-3xl font-bold text-[#2C2C2A]">Create your account</h1>
-        <p className="mt-1 text-[#6B7280]">Join the marketplace connecting British farms to tables.</p>
+        <h1 className="mt-6 font-playfair text-3xl font-bold text-fg">Create your account</h1>
+        <p className="mt-1 text-mut">Join the marketplace connecting British farms to tables.</p>
       </div>
 
       {/* Progress indicator */}
       <div className="mx-auto mt-8 flex max-w-xs items-center">
         {[1, 2].map((n, i) => (
           <div key={n} className="flex flex-1 items-center">
-            <span className={`flex h-9 w-9 items-center justify-center rounded-full border-2 text-sm font-semibold ${step >= n ? "border-[#1A3C2B] bg-[#1A3C2B] text-white" : "border-[#E5E7EB] bg-white text-[#6B7280]"}`}>
+            <span className={`flex h-9 w-9 items-center justify-center rounded-full border-2 text-sm font-semibold ${step >= n ? "border-[#1A3C2B] bg-[#1A3C2B] text-white" : "border-line bg-surface text-mut"}`}>
               {step > n ? <Check className="h-4 w-4" /> : n}
             </span>
             {i === 0 && <span className={`mx-2 h-0.5 flex-1 ${step > 1 ? "bg-[#1A3C2B]" : "bg-[#E5E7EB]"}`} />}
           </div>
         ))}
       </div>
-      <div className="mx-auto mt-2 flex max-w-xs justify-between text-xs font-medium text-[#6B7280]">
+      <div className="mx-auto mt-2 flex max-w-xs justify-between text-xs font-medium text-mut">
         <span>Choose role</span><span>Your details</span>
       </div>
 
@@ -69,12 +69,12 @@ export default function RegisterPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ROLES.map((r) => (
               <button key={r.id} onClick={() => setRole(r.id)}
-                className={`flex flex-col rounded-2xl border-2 p-6 text-left transition-all ${role === r.id ? "border-[#1A3C2B] bg-[#1A3C2B]/5 shadow-sm" : "border-[#E5E7EB] bg-white hover:border-[#1A3C2B]/40"}`}>
-                <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${role === r.id ? "bg-[#1A3C2B] text-white" : "bg-[#1A3C2B]/8 text-[#1A3C2B]"}`}>
+                className={`flex flex-col rounded-2xl border-2 p-6 text-left transition-all ${role === r.id ? "border-[#1A3C2B] bg-[#1A3C2B]/5 shadow-sm" : "border-line bg-surface hover:border-[#1A3C2B]/40"}`}>
+                <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${role === r.id ? "bg-[#1A3C2B] text-white" : "bg-[#1A3C2B]/8 text-brand"}`}>
                   <r.icon className="h-6 w-6" />
                 </span>
-                <h3 className="mt-4 font-playfair text-lg font-semibold text-[#2C2C2A]">{r.label}</h3>
-                <p className="mt-1 text-sm text-[#6B7280]">{r.desc}</p>
+                <h3 className="mt-4 font-playfair text-lg font-semibold text-fg">{r.label}</h3>
+                <p className="mt-1 text-sm text-mut">{r.desc}</p>
               </button>
             ))}
           </div>
@@ -90,8 +90,8 @@ export default function RegisterPage() {
           <div className="mb-6 flex items-center gap-3 rounded-xl bg-[#1A3C2B]/5 p-4">
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1A3C2B] text-white"><selected.icon className="h-5 w-5" /></span>
             <div>
-              <p className="text-sm font-semibold text-[#2C2C2A]">Registering as {selected.label}</p>
-              <button onClick={() => setStep(1)} className="text-xs text-[#1A3C2B] hover:underline">Change role</button>
+              <p className="text-sm font-semibold text-fg">Registering as {selected.label}</p>
+              <button onClick={() => setStep(1)} className="text-xs text-brand hover:underline">Change role</button>
             </div>
           </div>
 
@@ -103,9 +103,9 @@ export default function RegisterPage() {
             <div><Label className="mb-1.5 block">Email</Label><Input required type="email" placeholder="you@email.co.uk" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
             <div><Label className="mb-1.5 block">Password</Label><Input required type="password" placeholder="Create a password" /></div>
 
-            <label className="flex cursor-pointer items-start gap-2 text-sm text-[#6B7280]">
+            <label className="flex cursor-pointer items-start gap-2 text-sm text-mut">
               <input required type="checkbox" className="mt-0.5 h-4 w-4 accent-[#1A3C2B]" />
-              I agree to AgroNet&apos;s <Link href="/" className="text-[#1A3C2B] hover:underline">Terms</Link> and <Link href="/" className="text-[#1A3C2B] hover:underline">Privacy Policy</Link>.
+              I agree to AgroNet&apos;s <Link href="/" className="text-brand hover:underline">Terms</Link> and <Link href="/" className="text-brand hover:underline">Privacy Policy</Link>.
             </label>
 
             <div className="flex gap-3">
@@ -114,8 +114,8 @@ export default function RegisterPage() {
             </div>
           </form>
 
-          <p className="mt-6 text-center text-sm text-[#6B7280]">
-            Already have an account? <Link href="/login" className="font-semibold text-[#1A3C2B] hover:underline">Sign in</Link>
+          <p className="mt-6 text-center text-sm text-mut">
+            Already have an account? <Link href="/login" className="font-semibold text-brand hover:underline">Sign in</Link>
           </p>
         </div>
       )}

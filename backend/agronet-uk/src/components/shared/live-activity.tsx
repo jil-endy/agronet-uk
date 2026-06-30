@@ -48,20 +48,20 @@ export function LiveActivity() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: -24, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 220, damping: 22 }}
-            className="pointer-events-auto flex max-w-xs items-center gap-3 rounded-2xl border border-[#E5E7EB] bg-white p-3 shadow-[0_8px_30px_rgba(26,60,43,0.15)]"
+            className="pointer-events-auto flex max-w-xs items-center gap-3 rounded-2xl border border-line bg-surface p-3 shadow-[0_8px_30px_rgba(26,60,43,0.15)]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={activity.image} alt="" className="h-11 w-11 rounded-xl object-cover" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm text-[#2C2C2A]">
+              <p className="text-sm text-fg">
                 <span className="font-semibold">{activity.person}</span> from {activity.city}
               </p>
-              <p className="flex items-center gap-1 text-xs text-[#6B7280]">
+              <p className="flex items-center gap-1 text-xs text-mut">
                 <ShoppingBag className="h-3 w-3 text-[#4A7C59]" /> ordered {activity.product}
               </p>
               <p className="text-[10px] text-[#9CA3AF]">{activity.ago}</p>
             </div>
-            <button onClick={() => setDismissed(true)} aria-label="Dismiss" className="text-[#9CA3AF] hover:text-[#2C2C2A]"><X className="h-3.5 w-3.5" /></button>
+            <button onClick={() => setDismissed(true)} aria-label="Dismiss" className="text-[#9CA3AF] hover:text-fg"><X className="h-3.5 w-3.5" /></button>
           </motion.div>
         )}
       </AnimatePresence>

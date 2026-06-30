@@ -46,10 +46,10 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="mb-8 font-playfair text-3xl font-bold text-[#2C2C2A]">My Profile</h1>
+      <h1 className="mb-8 font-playfair text-3xl font-bold text-fg">My Profile</h1>
 
       {/* Photo + personal info */}
-      <section className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
+      <section className="rounded-2xl border border-line bg-surface p-6">
         <div className="flex items-center gap-5">
           <div className="relative">
             <Avatar alt={user?.name || "You"} className="h-20 w-20 text-xl" />
@@ -58,8 +58,8 @@ export default function ProfilePage() {
             </button>
           </div>
           <div>
-            <p className="font-playfair text-xl font-semibold text-[#2C2C2A]">{user?.name || "Your profile"}</p>
-            <p className="text-sm text-[#6B7280]">{user ? `${roleLabel(user.role)} · ${user.email}` : "Sign in to manage your profile"}</p>
+            <p className="font-playfair text-xl font-semibold text-fg">{user?.name || "Your profile"}</p>
+            <p className="text-sm text-mut">{user ? `${roleLabel(user.role)} · ${user.email}` : "Sign in to manage your profile"}</p>
           </div>
         </div>
 
@@ -74,9 +74,9 @@ export default function ProfilePage() {
       </section>
 
       {/* Addresses */}
-      <section className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white p-6">
+      <section className="mt-6 rounded-2xl border border-line bg-surface p-6">
         <div className="flex items-center justify-between">
-          <h2 className="font-playfair text-xl font-semibold text-[#2C2C2A]">Delivery addresses</h2>
+          <h2 className="font-playfair text-xl font-semibold text-fg">Delivery addresses</h2>
           <Button variant="outline" size="sm" onClick={() => {
             setAddresses((a) => [...a, { id: Date.now(), label: "New address", line: "Add details...", default: false }])
             toast.success("Address added")
@@ -84,18 +84,18 @@ export default function ProfilePage() {
         </div>
         <div className="mt-4 space-y-3">
           {addresses.map((addr) => (
-            <div key={addr.id} className="flex items-start gap-3 rounded-xl border border-[#E5E7EB] p-4">
-              <MapPin className="mt-0.5 h-5 w-5 text-[#1A3C2B]" />
+            <div key={addr.id} className="flex items-start gap-3 rounded-xl border border-line p-4">
+              <MapPin className="mt-0.5 h-5 w-5 text-brand" />
               <div className="flex-1">
-                <p className="flex items-center gap-2 text-sm font-semibold text-[#2C2C2A]">
+                <p className="flex items-center gap-2 text-sm font-semibold text-fg">
                   {addr.label}
                   {addr.default && <span className="rounded-full bg-[#4A7C59]/10 px-2 py-0.5 text-xs text-[#4A7C59]">Default</span>}
                 </p>
-                <p className="text-sm text-[#6B7280]">{addr.line}</p>
+                <p className="text-sm text-mut">{addr.line}</p>
               </div>
               <div className="flex gap-1">
-                <button onClick={() => toast.message("Edit address (demo)")} className="rounded-md p-2 text-[#6B7280] hover:bg-[#1A3C2B]/5"><Pencil className="h-4 w-4" /></button>
-                <button onClick={() => { setAddresses((a) => a.filter((x) => x.id !== addr.id)); toast.success("Address removed") }} className="rounded-md p-2 text-[#6B7280] hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
+                <button onClick={() => toast.message("Edit address (demo)")} className="rounded-md p-2 text-mut hover:bg-[#1A3C2B]/5"><Pencil className="h-4 w-4" /></button>
+                <button onClick={() => { setAddresses((a) => a.filter((x) => x.id !== addr.id)); toast.success("Address removed") }} className="rounded-md p-2 text-mut hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
               </div>
             </div>
           ))}
@@ -103,13 +103,13 @@ export default function ProfilePage() {
       </section>
 
       {/* Dietary preferences */}
-      <section className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white p-6">
-        <h2 className="font-playfair text-xl font-semibold text-[#2C2C2A]">Dietary preferences</h2>
-        <p className="text-sm text-[#6B7280]">We&apos;ll highlight produce that matches your diet.</p>
+      <section className="mt-6 rounded-2xl border border-line bg-surface p-6">
+        <h2 className="font-playfair text-xl font-semibold text-fg">Dietary preferences</h2>
+        <p className="text-sm text-mut">We&apos;ll highlight produce that matches your diet.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {DIET.map((d) => (
             <button key={d} onClick={() => toggle(diet, d, setDiet)}
-              className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${diet.includes(d) ? "border-[#1A3C2B] bg-[#1A3C2B] text-white" : "border-[#E5E7EB] text-[#2C2C2A] hover:border-[#1A3C2B]"}`}>
+              className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${diet.includes(d) ? "border-[#1A3C2B] bg-[#1A3C2B] text-white" : "border-line text-fg hover:border-[#1A3C2B]"}`}>
               {d}
             </button>
           ))}
@@ -117,20 +117,20 @@ export default function ProfilePage() {
       </section>
 
       {/* Notification preferences */}
-      <section className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white p-6">
-        <h2 className="font-playfair text-xl font-semibold text-[#2C2C2A]">Notifications</h2>
+      <section className="mt-6 rounded-2xl border border-line bg-surface p-6">
+        <h2 className="font-playfair text-xl font-semibold text-fg">Notifications</h2>
         <div className="mt-4 space-y-3">
           {NOTIFS.map((n) => {
             const on = notifs.includes(n.id)
             return (
               <div key={n.id} className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm font-semibold text-[#2C2C2A]">{n.label}</p>
-                  <p className="text-xs text-[#6B7280]">{n.desc}</p>
+                  <p className="text-sm font-semibold text-fg">{n.label}</p>
+                  <p className="text-xs text-mut">{n.desc}</p>
                 </div>
                 <button onClick={() => toggle(notifs, n.id, setNotifs)}
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${on ? "bg-[#4A7C59]" : "bg-gray-300"}`}>
-                  <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform ${on ? "translate-x-5" : "translate-x-0.5"}`} />
+                  <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-surface transition-transform ${on ? "translate-x-5" : "translate-x-0.5"}`} />
                 </button>
               </div>
             )

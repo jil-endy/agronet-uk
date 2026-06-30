@@ -80,11 +80,11 @@ export default function HomePage() {
       </section>
 
       {/* ============== TRUST BAR ============== */}
-      <section className="border-b border-[#E5E7EB] bg-white">
+      <section className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-4 py-5 sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Certified &amp; trusted:</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-mut">Certified &amp; trusted:</span>
           {TRUST_BADGES.map((b) => (
-            <span key={b} className="flex items-center gap-1.5 text-sm font-medium text-[#1A3C2B]">
+            <span key={b} className="flex items-center gap-1.5 text-sm font-medium text-brand">
               <ShieldCheck className="h-4 w-4 text-[#C8832A]" /> {b}
             </span>
           ))}
@@ -111,25 +111,25 @@ export default function HomePage() {
               viewport={{ once: true, amount: 0.3 }}
               variants={fadeUp}
               transition={{ delay: i * 0.1 }}
-              className="relative rounded-2xl border border-[#E5E7EB] bg-white p-7 shadow-[0_1px_3px_rgba(26,60,43,0.06)]"
+              className="relative rounded-2xl border border-line bg-surface p-7 shadow-[0_1px_3px_rgba(26,60,43,0.06)]"
             >
-              <span className="absolute right-6 top-6 font-playfair text-4xl font-bold text-[#1A3C2B]/10">{step.n}</span>
+              <span className="absolute right-6 top-6 font-playfair text-4xl font-bold text-brand/10">{step.n}</span>
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1A3C2B]/8">
-                <step.icon className="h-6 w-6 text-[#1A3C2B]" />
+                <step.icon className="h-6 w-6 text-brand" />
               </span>
-              <h3 className="mt-5 font-playfair text-xl font-semibold text-[#2C2C2A]">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">{step.desc}</p>
+              <h3 className="mt-5 font-playfair text-xl font-semibold text-fg">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-mut">{step.desc}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
       {/* ============== FEATURED PRODUCTS ============== */}
-      <section className="bg-white py-20">
+      <section className="bg-surface py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between">
             <SectionHeading align="left" eyebrow="Fresh this week" title="Featured Produce" />
-            <Button asChild variant="link" className="text-[#1A3C2B]">
+            <Button asChild variant="link" className="text-brand">
               <Link href="/marketplace">View all <ArrowRight className="h-4 w-4" /></Link>
             </Button>
           </div>
@@ -146,23 +146,23 @@ export default function HomePage() {
         <SectionHeading eyebrow="Meet the growers" title="Featured Farms" subtitle="Real farms, real families, real food." />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {featuredFarms.map((farm) => (
-            <div key={farm.id} className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_1px_3px_rgba(26,60,43,0.06)] transition-shadow hover:shadow-[0_12px_30px_rgba(26,60,43,0.12)]">
+            <div key={farm.id} className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_1px_3px_rgba(26,60,43,0.06)] transition-shadow hover:shadow-[0_12px_30px_rgba(26,60,43,0.12)]">
               <Link href={`/farms/${farm.slug}`} className="relative block aspect-[16/9] overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={farm.coverImage} alt={farm.name} className="h-full w-full object-cover" />
-                <Badge className="absolute left-3 top-3 bg-white/90 text-[#1A3C2B]">{farm.type}</Badge>
+                <Badge className="absolute left-3 top-3 bg-white/90 text-brand">{farm.type}</Badge>
               </Link>
               <div className="p-5">
                 <div className="flex items-start justify-between">
                   <div>
-                    <Link href={`/farms/${farm.slug}`} className="font-playfair text-lg font-semibold text-[#2C2C2A] hover:text-[#1A3C2B]">{farm.name}</Link>
-                    <p className="mt-0.5 flex items-center gap-1 text-xs text-[#6B7280]"><MapPin className="h-3 w-3" />{farm.location}</p>
+                    <Link href={`/farms/${farm.slug}`} className="font-playfair text-lg font-semibold text-fg hover:text-brand">{farm.name}</Link>
+                    <p className="mt-0.5 flex items-center gap-1 text-xs text-mut"><MapPin className="h-3 w-3" />{farm.location}</p>
                   </div>
                   <Stars rating={farm.rating} showValue />
                 </div>
                 <div className="mt-4 flex items-center justify-between">
-                  <span className="flex items-center gap-1 text-xs text-[#6B7280]"><Users className="h-3.5 w-3.5" />{farm.followers.toLocaleString()} followers</span>
-                  <Button size="sm" variant="outline" className="border-[#1A3C2B]/20 text-[#1A3C2B]"><Heart className="h-3.5 w-3.5" /> Follow</Button>
+                  <span className="flex items-center gap-1 text-xs text-mut"><Users className="h-3.5 w-3.5" />{farm.followers.toLocaleString()} followers</span>
+                  <Button size="sm" variant="outline" className="border-[#1A3C2B]/20 text-brand"><Heart className="h-3.5 w-3.5" /> Follow</Button>
                 </div>
               </div>
             </div>
@@ -194,26 +194,26 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between">
           <SectionHeading align="left" eyebrow="Limited time" title="Flash Sales" />
-          <Button asChild variant="link" className="text-[#1A3C2B]"><Link href="/flash-sales">See all deals <ArrowRight className="h-4 w-4" /></Link></Button>
+          <Button asChild variant="link" className="text-brand"><Link href="/flash-sales">See all deals <ArrowRight className="h-4 w-4" /></Link></Button>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {flashSales.map((sale) => (
-            <div key={sale.id} className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_1px_3px_rgba(26,60,43,0.06)]">
+            <div key={sale.id} className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_1px_3px_rgba(26,60,43,0.06)]">
               <Link href={`/product/${sale.productId}`} className="relative block aspect-[16/10] overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={sale.image} alt={sale.name} className="h-full w-full object-cover" />
                 <Badge className="absolute left-3 top-3 bg-red-600 text-white">-{sale.discountPct}%</Badge>
               </Link>
               <div className="p-5">
-                <h3 className="font-playfair text-lg font-semibold text-[#2C2C2A]">{sale.name}</h3>
-                <p className="text-xs text-[#6B7280]">{sale.farm}</p>
+                <h3 className="font-playfair text-lg font-semibold text-fg">{sale.name}</h3>
+                <p className="text-xs text-mut">{sale.farm}</p>
                 <div className="mt-3 flex items-baseline gap-2">
-                  <span className="text-xl font-bold text-[#1A3C2B]">£{sale.salePrice.toFixed(2)}</span>
-                  <span className="text-sm text-[#6B7280] line-through">£{sale.originalPrice.toFixed(2)}</span>
+                  <span className="text-xl font-bold text-brand">£{sale.salePrice.toFixed(2)}</span>
+                  <span className="text-sm text-mut line-through">£{sale.originalPrice.toFixed(2)}</span>
                 </div>
-                <div className="mt-4 flex items-center gap-2 text-xs text-[#6B7280]">
+                <div className="mt-4 flex items-center gap-2 text-xs text-mut">
                   <Clock className="h-3.5 w-3.5 text-[#C8832A]" /> Ends in
-                  <Countdown endsAt={sale.endsAt} compact className="font-mono font-semibold text-[#1A3C2B]" />
+                  <Countdown endsAt={sale.endsAt} compact className="font-mono font-semibold text-brand" />
                 </div>
               </div>
             </div>
@@ -256,15 +256,15 @@ export default function HomePage() {
         <SectionHeading eyebrow="Loved by households" title="What Our Customers Say" />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {TESTIMONIALS.map((t) => (
-            <div key={t.id} className="rounded-2xl border border-[#E5E7EB] bg-white p-7 shadow-[0_1px_3px_rgba(26,60,43,0.06)]">
+            <div key={t.id} className="rounded-2xl border border-line bg-surface p-7 shadow-[0_1px_3px_rgba(26,60,43,0.06)]">
               <Quote className="h-7 w-7 text-[#C8832A]/40" />
-              <p className="mt-3 text-sm leading-relaxed text-[#2C2C2A]">&ldquo;{t.quote}&rdquo;</p>
+              <p className="mt-3 text-sm leading-relaxed text-fg">&ldquo;{t.quote}&rdquo;</p>
               <div className="mt-5 flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={t.avatar} alt={t.name} className="h-11 w-11 rounded-full object-cover" />
                 <div>
-                  <p className="text-sm font-semibold text-[#2C2C2A]">{t.name}</p>
-                  <p className="text-xs text-[#6B7280]">{t.location}</p>
+                  <p className="text-sm font-semibold text-fg">{t.name}</p>
+                  <p className="text-xs text-mut">{t.location}</p>
                 </div>
                 <Stars rating={t.rating} className="ml-auto" />
               </div>
@@ -280,7 +280,7 @@ export default function HomePage() {
             <Sprout className="h-9 w-9 text-[#C8832A]" />
             <h3 className="mt-4 font-playfair text-2xl font-bold text-white">For Farmers</h3>
             <p className="mt-2 text-white/75">Reach thousands of local customers, set your own prices and get paid fairly. Free tools for inventory, orders and analytics.</p>
-            <Button asChild className="mt-6 bg-white text-[#1A3C2B] hover:bg-white/90"><Link href="/register">Become a seller</Link></Button>
+            <Button asChild className="mt-6 bg-surface text-brand hover:bg-white/90"><Link href="/register">Become a seller</Link></Button>
           </div>
           <div className="bg-[#C8832A] p-10 sm:p-12">
             <Building2 className="h-9 w-9 text-white" />
@@ -310,8 +310,8 @@ function SectionHeading({
           dangerouslySetInnerHTML={{ __html: eyebrow }}
         />
       )}
-      <h2 className="mt-2 font-playfair text-3xl font-bold text-[#2C2C2A] sm:text-4xl">{title}</h2>
-      {subtitle && <p className="mt-3 text-[#6B7280]">{subtitle}</p>}
+      <h2 className="mt-2 font-playfair text-3xl font-bold text-fg sm:text-4xl">{title}</h2>
+      {subtitle && <p className="mt-3 text-mut">{subtitle}</p>}
     </div>
   )
 }

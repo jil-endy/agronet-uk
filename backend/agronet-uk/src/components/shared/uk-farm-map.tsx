@@ -28,7 +28,7 @@ export function UKFarmMap({ farms }: { farms: Farm[] }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
       {/* Map */}
-      <div className="relative overflow-hidden rounded-2xl border border-[#E5E7EB] bg-gradient-to-b from-[#EAF1EC] to-[#DCE8DF]">
+      <div className="relative overflow-hidden rounded-2xl border border-line bg-gradient-to-b from-[#EAF1EC] to-[#DCE8DF]">
         <div className="relative mx-auto aspect-[3/4] max-h-[560px] w-full max-w-md">
           <svg viewBox="0 0 300 400" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
             <path d={GB_PATH} transform="scale(0.95) translate(8 4)" fill="#1A3C2B" fillOpacity={0.14} stroke="#1A3C2B" strokeOpacity={0.35} strokeWidth={1.5} />
@@ -50,51 +50,51 @@ export function UKFarmMap({ farms }: { farms: Farm[] }) {
                     <MapPin className="h-4 w-4 text-white" />
                   </span>
                   {isActive && (
-                    <span className="mt-1 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-[#1A3C2B] shadow">{farm.name}</span>
+                    <span className="mt-1 whitespace-nowrap rounded-full bg-surface px-2 py-0.5 text-[11px] font-semibold text-brand shadow">{farm.name}</span>
                   )}
                 </span>
               </button>
             )
           })}
         </div>
-        <p className="absolute bottom-3 right-4 text-[11px] text-[#1A3C2B]/50">Tap a pin to preview a farm</p>
+        <p className="absolute bottom-3 right-4 text-[11px] text-brand/50">Tap a pin to preview a farm</p>
       </div>
 
       {/* Selected farm card */}
       <div className="lg:sticky lg:top-24 lg:h-fit">
         {activeFarm ? (
-          <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
+          <div className="overflow-hidden rounded-2xl border border-line bg-surface">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={activeFarm.coverImage} alt={activeFarm.name} className="aspect-[16/10] w-full object-cover" />
             <div className="p-5">
               <div className="flex items-center justify-between">
-                <h3 className="font-playfair text-xl font-bold text-[#2C2C2A]">{activeFarm.name}</h3>
-                <span className="flex items-center gap-1 text-sm font-semibold text-[#2C2C2A]"><Star className="h-4 w-4 fill-[#C8832A] text-[#C8832A]" />{activeFarm.rating}</span>
+                <h3 className="font-playfair text-xl font-bold text-fg">{activeFarm.name}</h3>
+                <span className="flex items-center gap-1 text-sm font-semibold text-fg"><Star className="h-4 w-4 fill-[#C8832A] text-[#C8832A]" />{activeFarm.rating}</span>
               </div>
-              <p className="mt-1 flex items-center gap-1 text-sm text-[#6B7280]"><MapPin className="h-3.5 w-3.5" />{activeFarm.location}</p>
-              <p className="mt-3 line-clamp-3 text-sm text-[#2C2C2A]/80">{activeFarm.story}</p>
+              <p className="mt-1 flex items-center gap-1 text-sm text-mut"><MapPin className="h-3.5 w-3.5" />{activeFarm.location}</p>
+              <p className="mt-3 line-clamp-3 text-sm text-fg/80">{activeFarm.story}</p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {activeFarm.certifications.slice(0, 2).map((c) => (
-                  <span key={c} className="rounded-full bg-[#1A3C2B]/6 px-2 py-0.5 text-[11px] text-[#1A3C2B]">{c}</span>
+                  <span key={c} className="rounded-full bg-[#1A3C2B]/6 px-2 py-0.5 text-[11px] text-brand">{c}</span>
                 ))}
               </div>
               <Button asChild className="mt-4 w-full"><Link href={`/farms/${activeFarm.slug}`}>Visit farm <ArrowRight className="h-4 w-4" /></Link></Button>
             </div>
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-[#E5E7EB] p-8 text-center text-sm text-[#6B7280]">No farms match your filters.</div>
+          <div className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-mut">No farms match your filters.</div>
         )}
 
         {/* Quick list */}
         <div className="mt-4 space-y-2">
           {farms.map((f) => (
             <button key={f.id} onClick={() => setActive(f.id)}
-              className={`flex w-full items-center gap-3 rounded-xl border p-2.5 text-left transition-colors ${f.id === active ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-[#E5E7EB] bg-white hover:border-[#1A3C2B]/30"}`}>
+              className={`flex w-full items-center gap-3 rounded-xl border p-2.5 text-left transition-colors ${f.id === active ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-line bg-surface hover:border-[#1A3C2B]/30"}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={f.logoImage} alt="" className="h-9 w-9 rounded-lg object-cover" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-[#2C2C2A]">{f.name}</p>
-                <p className="truncate text-xs text-[#6B7280]">{f.region}</p>
+                <p className="truncate text-sm font-semibold text-fg">{f.name}</p>
+                <p className="truncate text-xs text-mut">{f.region}</p>
               </div>
             </button>
           ))}

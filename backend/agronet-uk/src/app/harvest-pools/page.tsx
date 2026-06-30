@@ -35,24 +35,24 @@ export default function HarvestPoolsPage() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {myPools.length > 0 && (
           <section className="mb-10">
-            <h2 className="mb-4 font-playfair text-2xl font-bold text-[#2C2C2A]">My Active Pools</h2>
+            <h2 className="mb-4 font-playfair text-2xl font-bold text-fg">My Active Pools</h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {myPools.map((p) => (
                 <div key={p.id} className="flex items-center gap-3 rounded-2xl border border-[#4A7C59]/30 bg-[#4A7C59]/5 p-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.image} alt={p.productName} className="h-14 w-14 rounded-xl object-cover" />
                   <div className="flex-1">
-                    <p className="flex items-center gap-1 font-semibold text-[#2C2C2A]"><CheckCircle2 className="h-4 w-4 text-[#4A7C59]" />{p.productName}</p>
-                    <p className="text-xs text-[#6B7280]">{p.farm} · {poolQty(p.id)} units reserved</p>
+                    <p className="flex items-center gap-1 font-semibold text-fg"><CheckCircle2 className="h-4 w-4 text-[#4A7C59]" />{p.productName}</p>
+                    <p className="text-xs text-mut">{p.farm} · {poolQty(p.id)} units reserved</p>
                   </div>
-                  <span className="font-bold text-[#1A3C2B]">£{(p.pricePerUnit * poolQty(p.id)).toFixed(2)}</span>
+                  <span className="font-bold text-brand">£{(p.pricePerUnit * poolQty(p.id)).toFixed(2)}</span>
                 </div>
               ))}
             </div>
           </section>
         )}
 
-        <h2 className="mb-4 font-playfair text-2xl font-bold text-[#2C2C2A]">Open Pools</h2>
+        <h2 className="mb-4 font-playfair text-2xl font-bold text-fg">Open Pools</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {HARVEST_POOLS.map((pool) => {
             const joined = isPoolJoined(pool.id)
@@ -61,7 +61,7 @@ export default function HarvestPoolsPage() {
             const pct = Math.min(100, (effectiveQty / pool.targetQty) * 100)
             const filled = pct >= 100
             return (
-              <div key={pool.id} className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_1px_3px_rgba(26,60,43,0.06)]">
+              <div key={pool.id} className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_1px_3px_rgba(26,60,43,0.06)]">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={pool.image} alt={pool.productName} className="h-full w-full object-cover" />
@@ -69,20 +69,20 @@ export default function HarvestPoolsPage() {
                   {joined && <Badge className="absolute right-3 top-3 bg-[#4A7C59] text-white">Joined</Badge>}
                 </div>
                 <div className="p-5">
-                  <h3 className="font-playfair text-lg font-semibold text-[#2C2C2A]">{pool.productName}</h3>
-                  <p className="text-xs text-[#6B7280]">{pool.farm}</p>
+                  <h3 className="font-playfair text-lg font-semibold text-fg">{pool.productName}</h3>
+                  <p className="text-xs text-mut">{pool.farm}</p>
 
                   <div className="mt-4">
-                    <div className="mb-1 flex justify-between text-xs text-[#6B7280]">
-                      <span className="font-semibold text-[#1A3C2B]">{effectiveQty} / {pool.targetQty} units</span>
+                    <div className="mb-1 flex justify-between text-xs text-mut">
+                      <span className="font-semibold text-brand">{effectiveQty} / {pool.targetQty} units</span>
                       <span>{Math.round(pct)}%</span>
                     </div>
                     <Progress value={pct} indicatorClassName={filled ? "bg-[#4A7C59]" : "bg-[#C8832A]"} />
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between text-xs text-[#6B7280]">
+                  <div className="mt-4 flex items-center justify-between text-xs text-mut">
                     <span className="flex items-center gap-1"><Users2 className="h-3.5 w-3.5" />{pool.participants + (joined ? 1 : 0)} joined</span>
-                    <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5 text-[#C8832A]" /><Countdown endsAt={pool.deadline} compact className="font-mono font-semibold text-[#1A3C2B]" /></span>
+                    <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5 text-[#C8832A]" /><Countdown endsAt={pool.deadline} compact className="font-mono font-semibold text-brand" /></span>
                   </div>
 
                   {joined ? (
@@ -92,10 +92,10 @@ export default function HarvestPoolsPage() {
                     </div>
                   ) : (
                     <div className="mt-4 flex gap-2">
-                      <div className="flex items-center rounded-lg border border-[#E5E7EB]">
-                        <button onClick={() => setQty(pool.id, qtyFor(pool.id) - 1)} className="flex h-10 w-9 items-center justify-center text-[#1A3C2B] hover:bg-[#1A3C2B]/5"><Minus className="h-3.5 w-3.5" /></button>
+                      <div className="flex items-center rounded-lg border border-line">
+                        <button onClick={() => setQty(pool.id, qtyFor(pool.id) - 1)} className="flex h-10 w-9 items-center justify-center text-brand hover:bg-[#1A3C2B]/5"><Minus className="h-3.5 w-3.5" /></button>
                         <span className="w-8 text-center text-sm font-semibold">{qtyFor(pool.id)}</span>
-                        <button onClick={() => setQty(pool.id, qtyFor(pool.id) + 1)} className="flex h-10 w-9 items-center justify-center text-[#1A3C2B] hover:bg-[#1A3C2B]/5"><Plus className="h-3.5 w-3.5" /></button>
+                        <button onClick={() => setQty(pool.id, qtyFor(pool.id) + 1)} className="flex h-10 w-9 items-center justify-center text-brand hover:bg-[#1A3C2B]/5"><Plus className="h-3.5 w-3.5" /></button>
                       </div>
                       <Button className="flex-1" onClick={() => { joinPool(pool.id, qtyFor(pool.id), pool.productName); toast.success(`Joined the ${pool.productName} pool!`) }}>
                         Join · £{(pool.pricePerUnit * qtyFor(pool.id)).toFixed(2)}

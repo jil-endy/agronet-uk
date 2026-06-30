@@ -53,37 +53,37 @@ export default function OrdersPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="mb-2 font-playfair text-3xl font-bold text-[#2C2C2A]">My Orders</h1>
-      <p className="mb-8 text-[#6B7280]">Track and manage all your AgroNet orders.</p>
+      <h1 className="mb-2 font-playfair text-3xl font-bold text-fg">My Orders</h1>
+      <p className="mb-8 text-mut">Track and manage all your AgroNet orders.</p>
 
       {/* Filter tabs */}
       <div className="mb-8 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
           <button key={f} onClick={() => setFilter(f)}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${filter === f ? "bg-[#1A3C2B] text-white" : "bg-white text-[#2C2C2A] border border-[#E5E7EB] hover:border-[#1A3C2B]"}`}>
+            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${filter === f ? "bg-[#1A3C2B] text-white" : "bg-surface text-fg border border-line hover:border-[#1A3C2B]"}`}>
             {f}
           </button>
         ))}
       </div>
 
       {orders.length === 0 ? (
-        <div className="flex flex-col items-center rounded-2xl border border-dashed border-[#E5E7EB] bg-white py-16 text-center">
-          <Package className="h-10 w-10 text-[#1A3C2B]/40" />
-          <p className="mt-3 text-[#6B7280]">No {filter.toLowerCase()} orders.</p>
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-surface py-16 text-center">
+          <Package className="h-10 w-10 text-brand/40" />
+          <p className="mt-3 text-mut">No {filter.toLowerCase()} orders.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {orders.map((order) => (
-            <div key={order.id} className="rounded-2xl border border-[#E5E7EB] bg-white p-5">
+            <div key={order.id} className="rounded-2xl border border-line bg-surface p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-[#2C2C2A]">{order.ref}</span>
+                    <span className="font-semibold text-fg">{order.ref}</span>
                     <StatusPill status={order.status} />
                   </div>
-                  <p className="mt-0.5 text-sm text-[#6B7280]">{order.date} · {order.farm}</p>
+                  <p className="mt-0.5 text-sm text-mut">{order.date} · {order.farm}</p>
                 </div>
-                <span className="font-playfair text-xl font-bold text-[#1A3C2B]">£{order.total.toFixed(2)}</span>
+                <span className="font-playfair text-xl font-bold text-brand">£{order.total.toFixed(2)}</span>
               </div>
 
               {/* Items preview */}
@@ -92,7 +92,7 @@ export default function OrdersPage() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img key={item.productId} src={item.image} alt={item.name} className="h-12 w-12 rounded-lg object-cover" />
                 ))}
-                <span className="ml-1 text-sm text-[#6B7280]">{order.items.reduce((n, i) => n + i.quantity, 0)} items</span>
+                <span className="ml-1 text-sm text-mut">{order.items.reduce((n, i) => n + i.quantity, 0)} items</span>
               </div>
 
               <div className="mt-4 flex justify-end gap-2">
@@ -134,7 +134,7 @@ function OrderDetailDialog({ order }: { order: MockOrder }) {
 
         <div className="flex items-center justify-between text-sm">
           <StatusPill status={order.status} />
-          <span className="text-[#6B7280]">{order.date}</span>
+          <span className="text-mut">{order.date}</span>
         </div>
 
         <div className="space-y-3">
@@ -143,29 +143,29 @@ function OrderDetailDialog({ order }: { order: MockOrder }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={item.image} alt={item.name} className="h-12 w-12 rounded-lg object-cover" />
               <div className="flex-1">
-                <p className="text-sm font-semibold text-[#2C2C2A]">{item.name}</p>
-                <p className="text-xs text-[#6B7280]">Qty {item.quantity} · £{item.price.toFixed(2)}</p>
+                <p className="text-sm font-semibold text-fg">{item.name}</p>
+                <p className="text-xs text-mut">Qty {item.quantity} · £{item.price.toFixed(2)}</p>
               </div>
-              <span className="text-sm font-semibold text-[#1A3C2B]">£{(item.price * item.quantity).toFixed(2)}</span>
+              <span className="text-sm font-semibold text-brand">£{(item.price * item.quantity).toFixed(2)}</span>
             </div>
           ))}
         </div>
 
         <Separator />
         <div className="flex justify-between text-sm">
-          <span className="text-[#6B7280]">Total</span>
-          <span className="font-bold text-[#1A3C2B]">£{order.total.toFixed(2)}</span>
+          <span className="text-mut">Total</span>
+          <span className="font-bold text-brand">£{order.total.toFixed(2)}</span>
         </div>
-        <p className="flex items-center gap-1.5 text-sm text-[#6B7280]"><MapPin className="h-4 w-4" />{order.address}</p>
+        <p className="flex items-center gap-1.5 text-sm text-mut"><MapPin className="h-4 w-4" />{order.address}</p>
 
         {/* Farmer messaging */}
         <Separator />
         <div>
-          <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-[#2C2C2A]"><MessageSquare className="h-4 w-4 text-[#C8832A]" /> Message {order.farm}</p>
+          <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-fg"><MessageSquare className="h-4 w-4 text-[#C8832A]" /> Message {order.farm}</p>
           <div className="max-h-40 space-y-2 overflow-y-auto rounded-xl bg-[#1A3C2B]/5 p-3">
             {messages.map((m, i) => (
               <div key={i} className={`flex ${m.from === "you" ? "justify-end" : "justify-start"}`}>
-                <span className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm ${m.from === "you" ? "bg-[#1A3C2B] text-white" : "bg-white text-[#2C2C2A] border border-[#E5E7EB]"}`}>{m.text}</span>
+                <span className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm ${m.from === "you" ? "bg-[#1A3C2B] text-white" : "bg-surface text-fg border border-line"}`}>{m.text}</span>
               </div>
             ))}
           </div>

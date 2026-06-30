@@ -17,7 +17,7 @@ export function CompareBar() {
 
   return (
     <div className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4">
-      <div className="flex w-full max-w-2xl items-center gap-3 rounded-2xl border border-[#E5E7EB] bg-white p-3 shadow-[0_8px_30px_rgba(26,60,43,0.18)]">
+      <div className="flex w-full max-w-2xl items-center gap-3 rounded-2xl border border-line bg-surface p-3 shadow-[0_8px_30px_rgba(26,60,43,0.18)]">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1A3C2B] text-white"><Scale className="h-4 w-4" /></span>
         <div className="flex flex-1 items-center gap-2 overflow-x-auto">
           {items.map((p) => (
@@ -28,10 +28,10 @@ export function CompareBar() {
             </div>
           ))}
           {Array.from({ length: 4 - items.length }).map((_, i) => (
-            <div key={i} className="h-11 w-11 shrink-0 rounded-lg border-2 border-dashed border-[#E5E7EB]" />
+            <div key={i} className="h-11 w-11 shrink-0 rounded-lg border-2 border-dashed border-line" />
           ))}
         </div>
-        <button onClick={clearCompare} className="hidden text-sm text-[#6B7280] hover:text-[#2C2C2A] sm:block">Clear</button>
+        <button onClick={clearCompare} className="hidden text-sm text-mut hover:text-fg sm:block">Clear</button>
         <Button asChild disabled={items.length < 2}>
           <Link href="/compare">Compare <ArrowRight className="h-4 w-4" /></Link>
         </Button>

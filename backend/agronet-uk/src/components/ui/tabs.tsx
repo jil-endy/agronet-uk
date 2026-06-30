@@ -39,7 +39,7 @@ const TabsList = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEl
       ref={ref}
       role="tablist"
       className={cn(
-        "inline-flex flex-wrap items-center gap-1 rounded-xl bg-[#1A3C2B]/5 p-1 text-[#6B7280]",
+        "inline-flex flex-wrap items-center gap-1 rounded-xl bg-[#1A3C2B]/5 p-1 text-mut",
         className
       )}
       {...props}
@@ -64,8 +64,8 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
         className={cn(
           "inline-flex items-center justify-center whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition-all",
           active
-            ? "bg-white text-[#1A3C2B] shadow-sm"
-            : "text-[#6B7280] hover:text-[#1A3C2B]",
+            ? "bg-surface text-brand shadow-sm"
+            : "text-mut hover:text-brand",
           className
         )}
         {...props}

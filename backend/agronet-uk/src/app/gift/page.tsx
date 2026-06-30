@@ -63,17 +63,17 @@ export default function GiftPage() {
           {/* Builder */}
           <div className="space-y-8">
             <div>
-              <h2 className="mb-3 font-playfair text-xl font-semibold text-[#2C2C2A]">1. Choose a box</h2>
+              <h2 className="mb-3 font-playfair text-xl font-semibold text-fg">1. Choose a box</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {BOXES.map((b) => {
                   const active = box.id === b.id
                   return (
                     <button key={b.id} onClick={() => setBox(b)}
-                      className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition-all ${active ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-[#E5E7EB] bg-white hover:border-[#1A3C2B]/40"}`}>
-                      <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${active ? "bg-[#1A3C2B] text-white" : "bg-[#1A3C2B]/8 text-[#1A3C2B]"}`}><b.icon className="h-5 w-5" /></span>
+                      className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition-all ${active ? "border-[#1A3C2B] bg-[#1A3C2B]/5" : "border-line bg-surface hover:border-[#1A3C2B]/40"}`}>
+                      <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${active ? "bg-[#1A3C2B] text-white" : "bg-[#1A3C2B]/8 text-brand"}`}><b.icon className="h-5 w-5" /></span>
                       <div className="flex-1">
-                        <p className="font-semibold text-[#2C2C2A]">{b.label}</p>
-                        <p className="text-sm text-[#1A3C2B]">£{b.price}</p>
+                        <p className="font-semibold text-fg">{b.label}</p>
+                        <p className="text-sm text-brand">£{b.price}</p>
                       </div>
                     </button>
                   )
@@ -82,7 +82,7 @@ export default function GiftPage() {
             </div>
 
             <div>
-              <h2 className="mb-3 font-playfair text-xl font-semibold text-[#2C2C2A]">2. Who&apos;s it for?</h2>
+              <h2 className="mb-3 font-playfair text-xl font-semibold text-fg">2. Who&apos;s it for?</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div><Label className="mb-1.5 block">Recipient name</Label><Input value={to} onChange={(e) => setTo(e.target.value)} placeholder="e.g. Mum" /></div>
                 <div><Label className="mb-1.5 block">Recipient email</Label><Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@email.co.uk" /></div>
@@ -91,28 +91,28 @@ export default function GiftPage() {
             </div>
 
             <div>
-              <h2 className="mb-3 font-playfair text-xl font-semibold text-[#2C2C2A]">3. Add a message</h2>
+              <h2 className="mb-3 font-playfair text-xl font-semibold text-fg">3. Add a message</h2>
               <textarea rows={4} value={message} onChange={(e) => setMessage(e.target.value)}
                 placeholder="Write a personal note to include with the gift…"
-                className="w-full rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm focus:border-[#1A3C2B] focus:outline-none focus:ring-2 focus:ring-[#1A3C2B]/20" />
+                className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm focus:border-[#1A3C2B] focus:outline-none focus:ring-2 focus:ring-[#1A3C2B]/20" />
             </div>
           </div>
 
           {/* Summary */}
           <aside className="lg:sticky lg:top-24 lg:h-fit">
-            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
-              <div className="flex items-center gap-2 text-[#C8832A]"><Gift className="h-5 w-5" /><span className="font-playfair text-lg font-semibold text-[#2C2C2A]">Your gift</span></div>
+            <div className="rounded-2xl border border-line bg-surface p-6">
+              <div className="flex items-center gap-2 text-[#C8832A]"><Gift className="h-5 w-5" /><span className="font-playfair text-lg font-semibold text-fg">Your gift</span></div>
               <dl className="mt-4 space-y-2.5 text-sm">
-                <div className="flex justify-between"><dt className="text-[#6B7280]">Box</dt><dd className="font-medium text-[#2C2C2A]">{box.label}</dd></div>
-                <div className="flex justify-between"><dt className="text-[#6B7280]">To</dt><dd className="font-medium text-[#2C2C2A]">{to || "—"}</dd></div>
-                <div className="flex justify-between"><dt className="text-[#6B7280]">Date</dt><dd className="font-medium text-[#2C2C2A]">{date || "—"}</dd></div>
+                <div className="flex justify-between"><dt className="text-mut">Box</dt><dd className="font-medium text-fg">{box.label}</dd></div>
+                <div className="flex justify-between"><dt className="text-mut">To</dt><dd className="font-medium text-fg">{to || "—"}</dd></div>
+                <div className="flex justify-between"><dt className="text-mut">Date</dt><dd className="font-medium text-fg">{date || "—"}</dd></div>
               </dl>
-              <div className="mt-4 flex items-baseline justify-between border-t border-[#E5E7EB] pt-4">
-                <span className="text-[#6B7280]">Total</span>
-                <span className="font-playfair text-3xl font-bold text-[#1A3C2B]">£{box.price}</span>
+              <div className="mt-4 flex items-baseline justify-between border-t border-line pt-4">
+                <span className="text-mut">Total</span>
+                <span className="font-playfair text-3xl font-bold text-brand">£{box.price}</span>
               </div>
               <Button className="mt-4 w-full bg-[#C8832A] hover:bg-[#C8832A]/90" size="lg" onClick={send}><Send className="h-4 w-4" /> Send gift</Button>
-              <p className="mt-3 flex items-center justify-center gap-1 text-xs text-[#6B7280]"><Check className="h-3.5 w-3.5 text-[#4A7C59]" />Free gift wrapping & message card</p>
+              <p className="mt-3 flex items-center justify-center gap-1 text-xs text-mut"><Check className="h-3.5 w-3.5 text-[#4A7C59]" />Free gift wrapping & message card</p>
             </div>
           </aside>
         </div>
@@ -120,16 +120,16 @@ export default function GiftPage() {
         {/* Sent gifts */}
         {sentGifts.length > 0 && (
           <section className="mt-12">
-            <h2 className="mb-4 font-playfair text-2xl font-bold text-[#2C2C2A]">Gifts you&apos;ve sent</h2>
+            <h2 className="mb-4 font-playfair text-2xl font-bold text-fg">Gifts you&apos;ve sent</h2>
             <div className="space-y-3">
               {sentGifts.map((g) => (
-                <div key={g.id} className="flex items-center gap-3 rounded-2xl border border-[#E5E7EB] bg-white p-4">
+                <div key={g.id} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#C8832A]/12 text-[#C8832A]"><Heart className="h-5 w-5" /></span>
                   <div className="flex-1">
-                    <p className="font-semibold text-[#2C2C2A]">{g.box} → {g.to}</p>
-                    <p className="text-xs text-[#6B7280]">{g.date}{g.message && ` · "${g.message}"`}</p>
+                    <p className="font-semibold text-fg">{g.box} → {g.to}</p>
+                    <p className="text-xs text-mut">{g.date}{g.message && ` · "${g.message}"`}</p>
                   </div>
-                  <span className="font-bold text-[#1A3C2B]">£{g.price}</span>
+                  <span className="font-bold text-brand">£{g.price}</span>
                 </div>
               ))}
             </div>

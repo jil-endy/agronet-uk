@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils"
 import { useCart } from "@/lib/context/cart-context"
 import { useAuth, dashboardPath, roleLabel } from "@/lib/context/auth-context"
 import { useData } from "@/lib/context/data-context"
+import { ThemeToggle } from "@/components/shared/theme-toggle"
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -56,8 +57,8 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-40 w-full transition-all duration-300",
         scrolled
-          ? "border-b border-[#E5E7EB] bg-[#FAF7F2]/85 backdrop-blur-md shadow-sm"
-          : "bg-[#FAF7F2]"
+          ? "border-b border-line bg-appbg/85 backdrop-blur-md shadow-sm"
+          : "bg-appbg"
       )}
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -66,7 +67,7 @@ export function Navbar() {
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1A3C2B]">
             <Leaf className="h-5 w-5 text-[#C8832A]" />
           </span>
-          <span className="font-playfair text-xl font-bold tracking-tight text-[#1A3C2B]">
+          <span className="font-playfair text-xl font-bold tracking-tight text-brand">
             AgroNet <span className="text-[#C8832A]">UK</span>
           </span>
         </Link>
@@ -81,7 +82,7 @@ export function Navbar() {
                   href={link.href}
                   className={cn(
                     "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
-                    active ? "text-[#1A3C2B]" : "text-[#2C2C2A]/80 hover:text-[#1A3C2B] hover:bg-[#1A3C2B]/5"
+                    active ? "text-brand" : "text-fg/80 hover:text-brand hover:bg-[#1A3C2B]/5"
                   )}
                 >
                   {link.label}
@@ -96,16 +97,18 @@ export function Navbar() {
           {/* Global search (⌘K) */}
           <button
             onClick={() => (window as unknown as { __openCommand?: () => void }).__openCommand?.()}
-            className="hidden items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white/60 px-3 py-2 text-sm text-[#6B7280] hover:border-[#1A3C2B]/30 lg:flex"
+            className="hidden items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-mut hover:border-[#1A3C2B]/30 lg:flex"
             aria-label="Search"
           >
             <Search className="h-4 w-4" />
             <span>Search…</span>
-            <kbd className="rounded border border-[#E5E7EB] bg-[#FAF7F2] px-1.5 py-0.5 text-[10px] font-medium">⌘K</kbd>
+            <kbd className="rounded border border-line bg-appbg px-1.5 py-0.5 text-[10px] font-medium">⌘K</kbd>
           </button>
+
+          <ThemeToggle />
           <button
             onClick={() => (window as unknown as { __openCommand?: () => void }).__openCommand?.()}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-[#2C2C2A] hover:bg-[#1A3C2B]/5 lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-fg hover:bg-[#1A3C2B]/5 lg:hidden"
             aria-label="Search"
           >
             <Search className="h-5 w-5" />
@@ -114,7 +117,7 @@ export function Navbar() {
           {/* Wishlist */}
           <Link
             href="/wishlist"
-            className="relative hidden h-10 w-10 items-center justify-center rounded-lg text-[#2C2C2A] hover:bg-[#1A3C2B]/5 sm:flex"
+            className="relative hidden h-10 w-10 items-center justify-center rounded-lg text-fg hover:bg-[#1A3C2B]/5 sm:flex"
             aria-label="Wishlist"
           >
             <Heart className="h-5 w-5" />
@@ -129,7 +132,7 @@ export function Navbar() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
-                className="relative flex h-10 w-10 items-center justify-center rounded-lg text-[#2C2C2A] hover:bg-[#1A3C2B]/5"
+                className="relative flex h-10 w-10 items-center justify-center rounded-lg text-fg hover:bg-[#1A3C2B]/5"
                 aria-label="Notifications"
                 onClick={() => { if (unreadCount > 0) setTimeout(markAllRead, 1200) }}
               >
@@ -145,22 +148,22 @@ export function Navbar() {
               <div className="flex items-center justify-between px-1 py-1">
                 <DropdownMenuLabel className="px-1">Notifications</DropdownMenuLabel>
                 {unreadCount > 0 && (
-                  <button onClick={markAllRead} className="text-xs font-medium text-[#1A3C2B] hover:underline">Mark all read</button>
+                  <button onClick={markAllRead} className="text-xs font-medium text-brand hover:underline">Mark all read</button>
                 )}
               </div>
               <DropdownMenuSeparator />
               {notifications.length === 0 ? (
-                <p className="px-3 py-6 text-center text-sm text-[#6B7280]">No notifications yet.</p>
+                <p className="px-3 py-6 text-center text-sm text-mut">No notifications yet.</p>
               ) : (
                 <div className="max-h-80 overflow-y-auto">
                   {notifications.slice(0, 8).map((n) => (
                     <div key={n.id} className={cn("flex gap-2.5 px-3 py-2.5", !n.read && "bg-[#1A3C2B]/[0.04]")}>
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1A3C2B]/8 text-[#1A3C2B]">
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1A3C2B]/8 text-brand">
                         <Package className="h-3.5 w-3.5" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#2C2C2A]">{n.title}</p>
-                        <p className="truncate text-xs text-[#6B7280]">{n.message}</p>
+                        <p className="text-sm font-semibold text-fg">{n.title}</p>
+                        <p className="truncate text-xs text-mut">{n.message}</p>
                         <p className="mt-0.5 text-[10px] text-[#9CA3AF]">{n.date}</p>
                       </div>
                     </div>
@@ -169,7 +172,7 @@ export function Navbar() {
               )}
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
-                <Link href="/notifications" className="justify-center text-sm font-medium text-[#1A3C2B]">View all notifications</Link>
+                <Link href="/notifications" className="justify-center text-sm font-medium text-brand">View all notifications</Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -177,7 +180,7 @@ export function Navbar() {
           {/* Cart */}
           <Link
             href="/cart"
-            className="relative flex h-10 w-10 items-center justify-center rounded-lg text-[#2C2C2A] hover:bg-[#1A3C2B]/5"
+            className="relative flex h-10 w-10 items-center justify-center rounded-lg text-fg hover:bg-[#1A3C2B]/5"
             aria-label="Basket"
           >
             <ShoppingCart className="h-5 w-5" />
@@ -192,7 +195,7 @@ export function Navbar() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
-                className="flex h-10 items-center gap-2 rounded-lg px-2 text-[#2C2C2A] hover:bg-[#1A3C2B]/5"
+                className="flex h-10 items-center gap-2 rounded-lg px-2 text-fg hover:bg-[#1A3C2B]/5"
                 aria-label="Account"
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1A3C2B] text-xs font-bold text-white">
@@ -208,7 +211,7 @@ export function Navbar() {
                 <>
                   <DropdownMenuLabel>
                     <p className="font-semibold">{user!.name}</p>
-                    <p className="text-xs font-normal text-[#6B7280]">{roleLabel(user!.role)}</p>
+                    <p className="text-xs font-normal text-mut">{roleLabel(user!.role)}</p>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
@@ -296,7 +299,7 @@ export function Navbar() {
           </DropdownMenu>
 
           <button
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-[#2C2C2A] hover:bg-[#1A3C2B]/5 md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-fg hover:bg-[#1A3C2B]/5 md:hidden"
             onClick={() => setMobileOpen((o) => !o)}
             aria-label="Menu"
           >
@@ -307,7 +310,7 @@ export function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-[#E5E7EB] bg-[#FAF7F2] md:hidden">
+        <div className="border-t border-line bg-appbg md:hidden">
           <ul className="space-y-1 px-4 py-3">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
@@ -315,7 +318,7 @@ export function Navbar() {
                   href={link.href}
                   className={cn(
                     "block rounded-lg px-3 py-2.5 text-base font-medium",
-                    pathname === link.href ? "bg-[#1A3C2B]/5 text-[#1A3C2B]" : "text-[#2C2C2A]"
+                    pathname === link.href ? "bg-[#1A3C2B]/5 text-brand" : "text-fg"
                   )}
                 >
                   {link.label}

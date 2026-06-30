@@ -10,10 +10,10 @@ const buttonVariants = cva(
       variant: {
         default: "bg-[#1A3C2B] text-white hover:bg-[#1A3C2B]/90",
         destructive: "bg-red-500 text-white hover:bg-red-500/90",
-        outline: "border border-gray-300 bg-white hover:bg-gray-100 text-gray-900",
+        outline: "border border-gray-300 bg-surface hover:bg-gray-100 text-gray-900",
         secondary: "bg-gray-100 text-gray-900 hover:bg-gray-200",
         ghost: "hover:bg-gray-100 text-gray-900",
-        link: "text-[#1A3C2B] underline-offset-4 hover:underline",
+        link: "text-brand underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-4 py-2",

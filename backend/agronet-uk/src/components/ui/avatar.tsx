@@ -39,7 +39,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
             onError={() => setErrored(true)}
           />
         ) : (
-          <span className="text-sm font-semibold text-[#1A3C2B]">{initials || "?"}</span>
+          <span className="text-sm font-semibold text-brand">{initials || "?"}</span>
         )}
       </span>
     )

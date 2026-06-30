@@ -30,58 +30,58 @@ export default function OrderConfirmationPage() {
           <Check className="h-12 w-12 text-white" strokeWidth={3} />
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-          <h1 className="mt-6 font-playfair text-3xl font-bold text-[#2C2C2A]">Thank you for your order!</h1>
-          <p className="mt-2 text-[#6B7280]">Your farm-fresh produce is on its way. We&apos;ve emailed your receipt.</p>
-          <p className="mt-4 inline-block rounded-full bg-[#1A3C2B]/8 px-4 py-1.5 text-sm font-semibold text-[#1A3C2B]">
+          <h1 className="mt-6 font-playfair text-3xl font-bold text-fg">Thank you for your order!</h1>
+          <p className="mt-2 text-mut">Your farm-fresh produce is on its way. We&apos;ve emailed your receipt.</p>
+          <p className="mt-4 inline-block rounded-full bg-[#1A3C2B]/8 px-4 py-1.5 text-sm font-semibold text-brand">
             Order reference: {orderRef}
           </p>
         </motion.div>
       </div>
 
       {/* Summary */}
-      <div className="mt-10 rounded-2xl border border-[#E5E7EB] bg-white p-6">
-        <h2 className="font-playfair text-lg font-semibold text-[#2C2C2A]">Order summary</h2>
+      <div className="mt-10 rounded-2xl border border-line bg-surface p-6">
+        <h2 className="font-playfair text-lg font-semibold text-fg">Order summary</h2>
         <div className="mt-4 space-y-3">
           {order.items.map((item) => (
             <div key={item.productId} className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={item.image} alt={item.name} className="h-14 w-14 rounded-lg object-cover" />
               <div className="flex-1">
-                <p className="text-sm font-semibold text-[#2C2C2A]">{item.name}</p>
-                <p className="text-xs text-[#6B7280]">Qty {item.quantity}</p>
+                <p className="text-sm font-semibold text-fg">{item.name}</p>
+                <p className="text-xs text-mut">Qty {item.quantity}</p>
               </div>
-              <span className="text-sm font-semibold text-[#1A3C2B]">£{(item.price * item.quantity).toFixed(2)}</span>
+              <span className="text-sm font-semibold text-brand">£{(item.price * item.quantity).toFixed(2)}</span>
             </div>
           ))}
         </div>
         <Separator className="my-4" />
         <div className="flex items-baseline justify-between">
-          <span className="font-semibold text-[#2C2C2A]">Total paid</span>
-          <span className="font-playfair text-xl font-bold text-[#1A3C2B]">£{order.total.toFixed(2)}</span>
+          <span className="font-semibold text-fg">Total paid</span>
+          <span className="font-playfair text-xl font-bold text-brand">£{order.total.toFixed(2)}</span>
         </div>
       </div>
 
       {/* Delivery timeline */}
-      <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-white p-6">
-        <h2 className="font-playfair text-lg font-semibold text-[#2C2C2A]">Delivery timeline</h2>
+      <div className="mt-8 rounded-2xl border border-line bg-surface p-6">
+        <h2 className="font-playfair text-lg font-semibold text-fg">Delivery timeline</h2>
         <div className="mt-5 space-y-5">
           {TIMELINE.map((t, i) => (
             <div key={i} className="flex gap-4">
               <div className="flex flex-col items-center">
-                <span className={`flex h-9 w-9 items-center justify-center rounded-full ${t.done ? "bg-[#4A7C59] text-white" : "bg-[#1A3C2B]/8 text-[#6B7280]"}`}>
+                <span className={`flex h-9 w-9 items-center justify-center rounded-full ${t.done ? "bg-[#4A7C59] text-white" : "bg-[#1A3C2B]/8 text-mut"}`}>
                   <t.icon className="h-4 w-4" />
                 </span>
                 {i < TIMELINE.length - 1 && <span className="my-1 h-6 w-0.5 bg-[#E5E7EB]" />}
               </div>
               <div className="pb-1">
-                <p className={`text-sm font-semibold ${t.done ? "text-[#2C2C2A]" : "text-[#6B7280]"}`}>{t.label}</p>
-                <p className="text-xs text-[#6B7280]">{t.date}</p>
+                <p className={`text-sm font-semibold ${t.done ? "text-fg" : "text-mut"}`}>{t.label}</p>
+                <p className="text-xs text-mut">{t.date}</p>
               </div>
             </div>
           ))}
         </div>
-        <p className="mt-4 flex items-center gap-1.5 rounded-xl bg-[#1A3C2B]/5 px-4 py-3 text-sm text-[#2C2C2A]">
-          <MapPin className="h-4 w-4 text-[#1A3C2B]" /> Delivering to {order.address}
+        <p className="mt-4 flex items-center gap-1.5 rounded-xl bg-[#1A3C2B]/5 px-4 py-3 text-sm text-fg">
+          <MapPin className="h-4 w-4 text-brand" /> Delivering to {order.address}
         </p>
       </div>
 
@@ -92,10 +92,10 @@ export default function OrderConfirmationPage() {
 
       {/* Share */}
       <div className="mt-8 text-center">
-        <p className="text-sm text-[#6B7280]">Loved your order? Share AgroNet with friends.</p>
+        <p className="text-sm text-mut">Loved your order? Share AgroNet with friends.</p>
         <div className="mt-3 flex justify-center gap-3">
           {[Globe, MessageCircle, Share2].map((Icon, i) => (
-            <button key={i} className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1A3C2B]/8 text-[#1A3C2B] transition-colors hover:bg-[#1A3C2B] hover:text-white">
+            <button key={i} className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1A3C2B]/8 text-brand transition-colors hover:bg-[#1A3C2B] hover:text-white">
               <Icon className="h-4 w-4" />
             </button>
           ))}

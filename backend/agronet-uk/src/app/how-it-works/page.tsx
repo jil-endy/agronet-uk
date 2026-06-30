@@ -33,24 +33,24 @@ export default function HowItWorksPage() {
         {/* Steps */}
         <div className="grid gap-6 md:grid-cols-4">
           {STEPS.map((s, i) => (
-            <div key={s.title} className="relative rounded-2xl border border-[#E5E7EB] bg-white p-6">
-              <span className="absolute right-4 top-4 font-playfair text-3xl font-bold text-[#1A3C2B]/10">{i + 1}</span>
+            <div key={s.title} className="relative rounded-2xl border border-line bg-surface p-6">
+              <span className="absolute right-4 top-4 font-playfair text-3xl font-bold text-brand/10">{i + 1}</span>
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1A3C2B] text-white"><s.icon className="h-6 w-6" /></span>
-              <h3 className="mt-4 font-playfair text-lg font-semibold text-[#2C2C2A]">{s.title}</h3>
-              <p className="mt-1 text-sm text-[#6B7280]">{s.desc}</p>
+              <h3 className="mt-4 font-playfair text-lg font-semibold text-fg">{s.title}</h3>
+              <p className="mt-1 text-sm text-mut">{s.desc}</p>
             </div>
           ))}
         </div>
 
         {/* Promises */}
         <div className="mt-16">
-          <h2 className="text-center font-playfair text-2xl font-bold text-[#2C2C2A]">Our promise</h2>
+          <h2 className="text-center font-playfair text-2xl font-bold text-fg">Our promise</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
             {PROMISES.map((p) => (
               <div key={p.title} className="rounded-2xl bg-[#1A3C2B]/[0.04] p-6 text-center">
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#4A7C59]/12 text-[#4A7C59]"><p.icon className="h-6 w-6" /></span>
-                <h3 className="mt-3 font-playfair text-lg font-semibold text-[#2C2C2A]">{p.title}</h3>
-                <p className="mt-1 text-sm text-[#6B7280]">{p.desc}</p>
+                <h3 className="mt-3 font-playfair text-lg font-semibold text-fg">{p.title}</h3>
+                <p className="mt-1 text-sm text-mut">{p.desc}</p>
               </div>
             ))}
           </div>
@@ -65,8 +65,8 @@ export default function HowItWorksPage() {
           </div>
           <div className="rounded-2xl border-2 border-[#C8832A]/30 bg-[#C8832A]/5 p-8">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#C8832A] text-white"><Sprout className="h-5 w-5" /></span>
-            <h3 className="mt-3 font-playfair text-2xl font-bold text-[#2C2C2A]">Are you a farmer?</h3>
-            <p className="mt-1 text-[#6B7280]">List your produce, reach new customers and get paid fairly.</p>
+            <h3 className="mt-3 font-playfair text-2xl font-bold text-fg">Are you a farmer?</h3>
+            <p className="mt-1 text-mut">List your produce, reach new customers and get paid fairly.</p>
             <Button asChild className="mt-4"><Link href="/register">Sell on AgroNet</Link></Button>
           </div>
         </div>

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "agronet",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "backend/agronet-uk", "run", "start"],
+      "port": 3000
+    }
+  ]
+}

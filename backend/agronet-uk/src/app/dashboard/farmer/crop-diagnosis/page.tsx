@@ -127,14 +127,14 @@ export default function CropDiagnosisPage() {
         <Badge className="bg-[#1A3C2B] text-white"><Sparkles className="mr-1 h-3 w-3" />AI Powered</Badge>
         <Badge className="bg-[#C8832A] text-white">Beta</Badge>
       </div>
-      <h1 className="font-playfair text-3xl font-bold text-[#2C2C2A]">Crop Diagnosis</h1>
-      <p className="mb-8 mt-1 text-[#6B7280]">Upload a photo of an affected crop and our AI agronomist will identify the issue, severity and a treatment plan in seconds.</p>
+      <h1 className="font-playfair text-3xl font-bold text-fg">Crop Diagnosis</h1>
+      <p className="mb-8 mt-1 text-mut">Upload a photo of an affected crop and our AI agronomist will identify the issue, severity and a treatment plan in seconds.</p>
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Input */}
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
-          <h2 className="font-playfair text-lg font-semibold text-[#2C2C2A]">1. Choose a sample image</h2>
-          <p className="text-sm text-[#6B7280]">Pick a sample, or use the upload button to simulate your own.</p>
+        <div className="rounded-2xl border border-line bg-surface p-6">
+          <h2 className="font-playfair text-lg font-semibold text-fg">1. Choose a sample image</h2>
+          <p className="text-sm text-mut">Pick a sample, or use the upload button to simulate your own.</p>
 
           <div className="mt-4 grid grid-cols-3 gap-3">
             {SAMPLES.map((s) => (
@@ -146,7 +146,7 @@ export default function CropDiagnosisPage() {
             ))}
           </div>
 
-          <div className="mt-4 overflow-hidden rounded-xl border border-[#E5E7EB]">
+          <div className="mt-4 overflow-hidden rounded-xl border border-line">
             <div className="relative aspect-[4/3]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={sample.image} alt={sample.label} className="h-full w-full object-cover" />
@@ -176,13 +176,13 @@ export default function CropDiagnosisPage() {
         </div>
 
         {/* Result */}
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
-          <h2 className="font-playfair text-lg font-semibold text-[#2C2C2A]">2. Diagnosis</h2>
+        <div className="rounded-2xl border border-line bg-surface p-6">
+          <h2 className="font-playfair text-lg font-semibold text-fg">2. Diagnosis</h2>
 
           {!result && status !== "analysing" && (
             <div className="flex h-[85%] flex-col items-center justify-center py-16 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1A3C2B]/8"><ScanLine className="h-7 w-7 text-[#1A3C2B]" /></span>
-              <p className="mt-4 max-w-xs text-sm text-[#6B7280]">Your AI diagnosis will appear here once you analyse a crop image.</p>
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1A3C2B]/8"><ScanLine className="h-7 w-7 text-brand" /></span>
+              <p className="mt-4 max-w-xs text-sm text-mut">Your AI diagnosis will appear here once you analyse a crop image.</p>
             </div>
           )}
 
@@ -197,30 +197,30 @@ export default function CropDiagnosisPage() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge className={sevStyle[result.severity]}><AlertTriangle className="mr-1 h-3 w-3" />{result.severity}</Badge>
-                  <Badge className="bg-[#1A3C2B]/8 text-[#1A3C2B]"><Leaf className="mr-1 h-3 w-3" />{result.crop}</Badge>
+                  <Badge className="bg-[#1A3C2B]/8 text-brand"><Leaf className="mr-1 h-3 w-3" />{result.crop}</Badge>
                 </div>
-                <h3 className="mt-2 font-playfair text-xl font-bold text-[#2C2C2A]">{result.disease}</h3>
-                <p className="mt-1 text-sm text-[#6B7280]">{result.summary}</p>
+                <h3 className="mt-2 font-playfair text-xl font-bold text-fg">{result.disease}</h3>
+                <p className="mt-1 text-sm text-mut">{result.summary}</p>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl bg-[#1A3C2B]/5 p-3">
-                  <p className="text-xs text-[#6B7280]">AI confidence</p>
-                  <p className="font-playfair text-2xl font-bold text-[#1A3C2B]">{result.confidence}%</p>
+                  <p className="text-xs text-mut">AI confidence</p>
+                  <p className="font-playfair text-2xl font-bold text-brand">{result.confidence}%</p>
                   <Progress value={result.confidence} className="mt-1 h-1.5" indicatorClassName="bg-[#1A3C2B]" />
                 </div>
                 <div className="rounded-xl bg-[#C0392B]/5 p-3">
-                  <p className="flex items-center gap-1 text-xs text-[#6B7280]"><TrendingDown className="h-3 w-3" />Est. yield impact</p>
+                  <p className="flex items-center gap-1 text-xs text-mut"><TrendingDown className="h-3 w-3" />Est. yield impact</p>
                   <p className="font-playfair text-2xl font-bold text-[#C0392B]">{result.yieldImpact}%</p>
                   <Progress value={result.yieldImpact} className="mt-1 h-1.5" indicatorClassName="bg-[#C0392B]" />
                 </div>
               </div>
 
               <div>
-                <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-[#2C2C2A]"><ShieldCheck className="h-4 w-4 text-[#C8832A]" /> Treatment plan</p>
+                <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-fg"><ShieldCheck className="h-4 w-4 text-[#C8832A]" /> Treatment plan</p>
                 <ul className="space-y-1.5">
                   {result.treatment.map((t, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-[#2C2C2A]/85">
+                    <li key={i} className="flex gap-2 text-sm text-fg/85">
                       <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#C8832A] text-[10px] font-bold text-white">{i + 1}</span>{t}
                     </li>
                   ))}
@@ -228,10 +228,10 @@ export default function CropDiagnosisPage() {
               </div>
 
               <div>
-                <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-[#2C2C2A]"><Leaf className="h-4 w-4 text-[#4A7C59]" /> Prevention</p>
+                <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-fg"><Leaf className="h-4 w-4 text-[#4A7C59]" /> Prevention</p>
                 <ul className="space-y-1.5">
                   {result.prevention.map((t, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-[#2C2C2A]/85"><span className="text-[#4A7C59]">•</span>{t}</li>
+                    <li key={i} className="flex gap-2 text-sm text-fg/85"><span className="text-[#4A7C59]">•</span>{t}</li>
                   ))}
                 </ul>
               </div>

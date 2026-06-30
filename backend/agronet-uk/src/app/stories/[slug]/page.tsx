@@ -28,36 +28,36 @@ export default function StoryPage({ params }: { params: Promise<{ slug: string }
       </div>
 
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-        <Link href="/stories" className="mb-6 inline-flex items-center gap-1 text-sm text-[#1A3C2B] hover:underline"><ArrowLeft className="h-4 w-4" /> All stories</Link>
+        <Link href="/stories" className="mb-6 inline-flex items-center gap-1 text-sm text-brand hover:underline"><ArrowLeft className="h-4 w-4" /> All stories</Link>
 
         {/* Author row */}
-        <div className="flex items-center gap-3 border-b border-[#E5E7EB] pb-6">
+        <div className="flex items-center gap-3 border-b border-line pb-6">
           <Avatar alt={story.author} className="h-11 w-11" />
           <div>
-            <p className="text-sm font-semibold text-[#2C2C2A]">{story.author}</p>
-            <p className="flex items-center gap-2 text-xs text-[#6B7280]">{story.farm} · {story.date} · <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{story.readMins} min read</span></p>
+            <p className="text-sm font-semibold text-fg">{story.author}</p>
+            <p className="flex items-center gap-2 text-xs text-mut">{story.farm} · {story.date} · <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{story.readMins} min read</span></p>
           </div>
         </div>
 
         {/* Body */}
         <div className="prose mt-6 space-y-5">
-          <p className="text-lg font-medium leading-relaxed text-[#2C2C2A]">{story.excerpt}</p>
+          <p className="text-lg font-medium leading-relaxed text-fg">{story.excerpt}</p>
           {story.body.map((p, i) => (
-            <p key={i} className="leading-relaxed text-[#2C2C2A]/85">{p}</p>
+            <p key={i} className="leading-relaxed text-fg/85">{p}</p>
           ))}
         </div>
 
         {/* More */}
-        <div className="mt-12 border-t border-[#E5E7EB] pt-8">
-          <h2 className="mb-4 font-playfair text-xl font-bold text-[#2C2C2A]">More stories</h2>
+        <div className="mt-12 border-t border-line pt-8">
+          <h2 className="mb-4 font-playfair text-xl font-bold text-fg">More stories</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {more.map((s) => (
-              <Link key={s.id} href={`/stories/${s.slug}`} className="group flex gap-3 rounded-2xl border border-[#E5E7EB] bg-white p-3 hover:border-[#1A3C2B]/30">
+              <Link key={s.id} href={`/stories/${s.slug}`} className="group flex gap-3 rounded-2xl border border-line bg-surface p-3 hover:border-[#1A3C2B]/30">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={s.image} alt={s.title} className="h-16 w-16 rounded-lg object-cover" />
                 <div className="min-w-0">
-                  <p className="line-clamp-2 text-sm font-semibold text-[#2C2C2A] group-hover:text-[#1A3C2B]">{s.title}</p>
-                  <span className="mt-1 flex items-center gap-1 text-xs text-[#1A3C2B]">Read <ArrowRight className="h-3 w-3" /></span>
+                  <p className="line-clamp-2 text-sm font-semibold text-fg group-hover:text-brand">{s.title}</p>
+                  <span className="mt-1 flex items-center gap-1 text-xs text-brand">Read <ArrowRight className="h-3 w-3" /></span>
                 </div>
               </Link>
             ))}

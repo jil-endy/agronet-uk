@@ -12,7 +12,7 @@ export default function Loading() {
         </div>
         <div className="grid flex-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
+            <div key={i} className="overflow-hidden rounded-2xl border border-line bg-surface">
               <Skeleton className="aspect-[4/3] w-full" />
               <div className="space-y-2 p-4">
                 <Skeleton className="h-5 w-3/4" />
