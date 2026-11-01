@@ -1,8 +1,8 @@
 # AgroNet UK - Technical Decisions Log
 
-## Framework Selection: Next.js 15 (App Router)
+## Framework Selection: Next.js 16 (App Router)
 
-**Decision**: Use Next.js 15 with App Router for the frontend and API routes.
+**Decision**: Use Next.js 16 with App Router for the frontend and API routes.
 
 **Rationale**:
 - App Router provides superior data fetching, layout, and routing capabilities

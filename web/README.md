@@ -14,7 +14,7 @@ AgroNet UK is the digital operating system for UK agriculture. It connects farme
 ## Overview
 
 AgroNet UK is building a production-ready SaaS platform for UK agriculture using:
-- Next.js 15 (App Router) with TypeScript
+- Next.js 16 (App Router) with TypeScript
 - Supabase for database, auth, storage, and realtime
 - Stripe for payments and Connect for farmer payouts
 - Anthropic Claude API for AI features
@@ -24,7 +24,7 @@ AgroNet UK is building a production-ready SaaS platform for UK agriculture using
 ## Technology Stack
 
 ### Frontend
-- Next.js 15 (App Router)
+- Next.js 16 (App Router)
 - React 18 with TypeScript
 - TailwindCSS with custom AgroNet UK design system
 - shadcn/ui for accessible components
@@ -78,7 +78,7 @@ AgroNet UK is building a production-ready SaaS platform for UK agriculture using
 
 All architectural decisions are documented in [DECISIONS.md](./DECISIONS.md). Key decisions include:
 
-- Framework: Next.js 15 with App Router
+- Framework: Next.js 16 with App Router
 - Database: Supabase (PostgreSQL) with Prisma ORM
 - Authentication: Supabase Auth with email/password + Google OAuth
 - Styling: TailwindCSS + shadcn/ui with custom AgroNet UK design system
