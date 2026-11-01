@@ -216,7 +216,7 @@ export const farmBySlug = (slug: string) => FARMS.find((f) => f.slug === slug)
 const now = new Date('2026-06-28')
 const daysAgo = (n: number) => new Date(now.getTime() - n * 86400000)
 
-type FullProduct = Product & ProductExtra
+export type FullProduct = Product & ProductExtra
 
 const mk = (
   p: Omit<Product, 'description' | 'createdAt' | 'updatedAt' | 'isAvailable' | 'image' | 'imageUrl'> &

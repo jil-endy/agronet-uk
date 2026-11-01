@@ -14,7 +14,7 @@ import type { NextRequest } from 'next/server'
 // Only these route trees require an authenticated session.
 const PROTECTED_PREFIXES = ['/dashboard', '/profile']
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   const isProtected = PROTECTED_PREFIXES.some(

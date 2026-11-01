@@ -1,7 +1,8 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
+// AgroNet UK data model.
+//
+// Money is stored as integer pence (`*Cents`) to avoid floating-point errors.
+// Profiles share their id with the Supabase Auth user (auth.users.id), so the
+// app can look up a signed-in user's profile without a second identifier.
 
 generator client {
   provider = "prisma-client"
@@ -10,4 +11,219 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+enum Role {
+  CONSUMER
+  FARMER
+  B2B
+  ENTERPRISE
+  GOVERNMENT
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  CONFIRMED
+  PACKED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum OrderChannel {
+  CONSUMER
+  B2B
+}
+
+enum DropPointKind {
+  CONSOLIDATION_HUB
+  COLLECTION_POINT
+  BUSINESS_ADDRESS
+}
+
+enum OrderCycleStatus {
+  DRAFT
+  OPEN
+  CLOSED
+  FULFILLED
+}
+
+model Profile {
+  /// Same UUID as the Supabase Auth user.
+  id           String   @id @db.Uuid
+  email        String   @unique
+  name         String
+  role         Role     @default(CONSUMER)
+  organisation String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  farm           Farm?
+  orders         Order[]
+  standingOrders StandingOrder[]
+}
+
+model Farm {
+  id              Int      @id @default(autoincrement())
+  slug            String   @unique
+  name            String
+  type            String
+  location        String
+  region          String
+  rating          Float    @default(0)
+  reviewCount     Int      @default(0)
+  followers       Int      @default(0)
+  established     Int
+  verified        Boolean  @default(false)
+  certifications  String[]
+  coverImage      String
+  logoImage       String
+  story           String
+  sizeAcres       Int
+  /// [{ name, role, avatar }]
+  team            Json     @default("[]")
+  /// Stripe Connect account that receives this farm's payouts.
+  stripeAccountId String?  @unique
+  ownerId         String?  @unique @db.Uuid
+  owner           Profile? @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  products   Product[]
+  orderItems OrderItem[]
+}
+
+model Product {
+  id                  Int       @id @default(autoincrement())
+  farmId              Int
+  farm                Farm      @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  name                String
+  description         String
+  priceCents          Int
+  category            String
+  unit                String
+  stockQty            Int       @default(0)
+  organic             Boolean   @default(false)
+  harvestDate         DateTime?
+  /// 'A+' | 'A' | 'B'
+  freshness           String    @default("A")
+  freshnessWindowDays Int       @default(7)
+  images              String[]
+  /// [{ label, value }]
+  nutrition           Json      @default("[]")
+  storage             String    @default("")
+  /// [{ stage, date, done }]
+  journey             Json      @default("[]")
+  rating              Float     @default(0)
+  reviewCount         Int       @default(0)
+  isAvailable         Boolean   @default(true)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  orderItems     OrderItem[]
+  standingOrders StandingOrder[]
+
+  @@index([farmId])
+  @@index([category])
+}
+
+/// Where orders are handed over: the chilled consolidation hub, a café
+/// collection point, or a business buyer's own address.
+model DropPoint {
+  id         Int           @id @default(autoincrement())
+  name       String
+  kind       DropPointKind
+  address    String
+  postcode   String
+  /// Host fee in basis points (835 = 8.35%) for collection-point hosts.
+  hostFeeBps Int           @default(0)
+  active     Boolean       @default(true)
+  orders     Order[]
+}
+
+/// A weekly ordering window. Producers pick only what was sold in the cycle.
+model OrderCycle {
+  id         Int              @id @default(autoincrement())
+  name       String
+  opensAt    DateTime
+  closesAt   DateTime
+  deliversAt DateTime
+  status     OrderCycleStatus @default(DRAFT)
+  orders     Order[]
+
+  @@index([status, closesAt])
+}
+
+model Order {
+  id                      String       @id @default(cuid())
+  ref                     String       @unique
+  buyerId                 String?      @db.Uuid
+  buyer                   Profile?     @relation(fields: [buyerId], references: [id], onDelete: SetNull)
+  email                   String
+  status                  OrderStatus  @default(PENDING_PAYMENT)
+  channel                 OrderChannel @default(CONSUMER)
+  subtotalCents           Int
+  discountCents           Int          @default(0)
+  deliveryCents           Int          @default(0)
+  totalCents              Int
+  /// AgroNet's application fee, kept from the payment before producer transfers.
+  platformFeeCents        Int          @default(0)
+  currency                String       @default("gbp")
+  deliveryAddress         String
+  deliverySlot            String?
+  giftMessage             String?
+  dropPointId             Int?
+  dropPoint               DropPoint?   @relation(fields: [dropPointId], references: [id], onDelete: SetNull)
+  orderCycleId            Int?
+  orderCycle              OrderCycle?  @relation(fields: [orderCycleId], references: [id], onDelete: SetNull)
+  stripeCheckoutSessionId String?      @unique
+  stripePaymentIntentId   String?      @unique
+  /// Groups the charge and the per-farm transfers in Stripe.
+  transferGroup           String       @unique
+  createdAt               DateTime     @default(now())
+  paidAt                  DateTime?
+
+  items OrderItem[]
+
+  @@index([buyerId, createdAt])
+  @@index([status])
+}
+
+model OrderItem {
+  id             Int     @id @default(autoincrement())
+  orderId        String
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      Int
+  product        Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  farmId         Int
+  farm           Farm    @relation(fields: [farmId], references: [id], onDelete: Restrict)
+  /// Snapshot of name, unit and price at the time of ordering.
+  name           String
+  unit           String
+  unitPriceCents Int
+  quantity       Int
+  lineTotalCents Int
+  /// Stripe transfer to the farm's connected account, once paid out.
+  transferId     String?
+
+  @@index([orderId])
+  @@index([farmId])
+}
+
+/// A B2B buyer's repeating weekly order, renewed into each open order cycle.
+model StandingOrder {
+  id        Int      @id @default(autoincrement())
+  buyerId   String   @db.Uuid
+  buyer     Profile  @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int
+  /// 0 = Sunday … 6 = Saturday
+  weekday   Int
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@unique([buyerId, productId, weekday])
 }
