@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/playfair-display'
 import '../styles/globals.css'
 import Providers from './providers'
 import { Navbar } from '@/components/layout/navbar'
 import { Footer } from '@/components/layout/footer'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' })
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://agronet-uk-web.vercel.app'
 const DESCRIPTION =
@@ -44,8 +43,8 @@ export const viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfair.variable}`}>
-      <body className={`${inter.className} min-h-screen bg-appbg text-fg`}>
+    <html lang="en-GB" suppressHydrationWarning>
+      <body className="min-h-screen bg-appbg font-sans text-fg">
         <Providers>
           <Navbar />
           <main className="min-h-[60vh]">{children}</main>

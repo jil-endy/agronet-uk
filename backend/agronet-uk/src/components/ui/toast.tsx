@@ -13,7 +13,7 @@ export function Toaster() {
       position="top-right"
       toastOptions={{
         style: {
-          fontFamily: "var(--font-inter), system-ui, sans-serif",
+          fontFamily: "var(--font-inter)",
           borderRadius: "12px",
         },
       }}
