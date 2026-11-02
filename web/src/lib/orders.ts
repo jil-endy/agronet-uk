@@ -100,7 +100,10 @@ export async function createPendingOrder(input: CheckoutInput, buyerId: string |
       orderCycleId: openCycle?.id ?? null,
       transferGroup: `order_${ref}`,
       items: {
-        create: lines.map(({ image: _image, ...l }) => l),
+        create: lines.map((l) => ({
+          productId: l.productId, farmId: l.farmId, name: l.name, unit: l.unit,
+          unitPriceCents: l.unitPriceCents, quantity: l.quantity, lineTotalCents: l.lineTotalCents,
+        })),
       },
     },
   })

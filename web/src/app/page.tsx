@@ -2,17 +2,16 @@
 import Link from "next/link"
 import { motion } from "framer-motion"
 import {
-  ShieldCheck, Search, Sprout, Truck, ArrowRight, Leaf, Star, Heart,
-  Clock, Quote, Building2, Users, MapPin,
+  ShieldCheck, Search, Sprout, Truck, ArrowRight, Leaf, Heart,
+  Clock, Building2, Users, MapPin,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Stars } from "@/components/shared/stars"
-import { Counter } from "@/components/shared/counter"
 import { Countdown } from "@/components/shared/countdown"
 import { ProductCard } from "@/components/shared/product-card"
 import {
-  PRODUCTS, FARMS, FLASH_SALES, SEASONAL, TRUST_BADGES, TESTIMONIALS,
+  PRODUCTS, FARMS, FLASH_SALES, SEASONAL, TRUST_BADGES,
 } from "@/lib/mock-data"
 
 const fadeUp = {
@@ -29,52 +28,55 @@ export default function HomePage() {
     <div>
       {/* ============== HERO ============== */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-[#1A3C2B]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80"
-            alt="UK farmland at sunrise"
+            alt=""
+            aria-hidden="true"
+            data-fallback="skip"
             className="h-full w-full object-cover"
+            onError={(e) => { e.currentTarget.style.display = "none" }}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#1A3C2B]/95 via-[#1A3C2B]/80 to-[#1A3C2B]/40" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-40">
+        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36">
           <motion.div initial="hidden" animate="show" variants={fadeUp} className="max-w-2xl">
-            <Badge className="mb-5 bg-[#C8832A]/90 text-white backdrop-blur">
-              <Leaf className="mr-1 h-3 w-3" /> 1,200+ verified British farms
-            </Badge>
-            <h1 className="font-playfair text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-              From UK Farms, <br />
-              <span className="text-[#C8832A]">To Your Table</span>
+            <h1 className="font-playfair text-4xl font-bold leading-[1.1] text-white text-balance sm:text-5xl lg:text-6xl">
+              Food from British farms, picked after you order it.
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-white/85">
-              Skip the supermarket. Buy fresh, traceable produce direct from the farmers who grew it —
-              delivered to your door at the peak of ripeness.
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
+              Order by the weekly cut-off and the farms harvest just what&apos;s been sold. Every item
+              comes with its farm&apos;s name, and growers are paid directly when it&apos;s delivered.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className="bg-[#C8832A] text-white hover:bg-[#C8832A]/90">
-                <Link href="/marketplace">
-                  Shop Now <ArrowRight className="h-4 w-4" />
-                </Link>
+                <Link href="/marketplace">Shop the marketplace</Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/20">
-                <Link href="/register">Sell on AgroNet</Link>
+              <Button asChild size="lg" variant="outline" className="border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/20 hover:text-white">
+                <Link href="/for-kitchens">Buying for a restaurant or café?</Link>
               </Button>
             </div>
+            <p className="mt-5 text-sm text-white/70">
+              Grow or make food?{" "}
+              <Link href="/register" className="font-medium text-white underline underline-offset-4 hover:text-[#F0C58A]">
+                Sell on AgroNet
+              </Link>
+            </p>
 
-            <div className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-8">
+            <dl className="mt-12 grid max-w-xl gap-6 border-t border-white/15 pt-8 sm:grid-cols-3">
               {[
-                { to: 1200, suffix: "+", label: "Farms" },
-                { to: 45000, suffix: "+", label: "Customers" },
-                { to: 98, suffix: "%", label: "Fresh Guarantee" },
-              ].map((s) => (
-                <div key={s.label}>
-                  <Counter to={s.to} suffix={s.suffix} className="font-playfair text-2xl font-bold text-white sm:text-3xl" />
-                  <p className="mt-1 text-xs text-white/70">{s.label}</p>
+                { term: "Picked to order", desc: "Nothing harvested sits waiting for a buyer" },
+                { term: "Traceable", desc: "Each item names the farm that grew it" },
+                { term: "Farmers paid fast", desc: "Payouts go straight to the farm on delivery" },
+              ].map((f) => (
+                <div key={f.term}>
+                  <dt className="font-playfair text-lg font-semibold text-white">{f.term}</dt>
+                  <dd className="mt-1 text-sm text-white/70">{f.desc}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </motion.div>
         </div>
       </section>
@@ -82,7 +84,7 @@ export default function HomePage() {
       {/* ============== TRUST BAR ============== */}
       <section className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-4 py-5 sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold uppercase tracking-wider text-mut">Certified &amp; trusted:</span>
+          <span className="text-sm text-mut">Our farms hold certifications including</span>
           {TRUST_BADGES.map((b) => (
             <span key={b} className="flex items-center gap-1.5 text-sm font-medium text-brand">
               <ShieldCheck className="h-4 w-4 text-[#C8832A]" /> {b}
@@ -94,15 +96,14 @@ export default function HomePage() {
       {/* ============== HOW IT WORKS ============== */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Simple &amp; transparent"
-          title="How AgroNet Works"
+          title="How AgroNet works"
           subtitle="Three steps between you and the freshest produce in Britain."
         />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
-            { icon: Search, n: "01", title: "Discover Local Farms", desc: "Browse verified farms near you and explore their seasonal produce, ratings and stories." },
-            { icon: Sprout, n: "02", title: "Choose Fresh Produce", desc: "Add farm-fresh fruit, veg, dairy and pantry goods to your basket at fair, farmer-set prices." },
-            { icon: Truck, n: "03", title: "Delivered to Your Door", desc: "We pick, pack and deliver within hours of harvest — at the very peak of freshness." },
+            { icon: Search, n: "01", title: "Find local farms", desc: "Browse verified farms near you and explore their seasonal produce, ratings and stories." },
+            { icon: Sprout, n: "02", title: "Order before the cut-off", desc: "Fill your basket at prices the farmers set. Each week's order window closes on a fixed day." },
+            { icon: Truck, n: "03", title: "Delivered on your slot", desc: "Farms pick what was ordered after the weekly cut-off, and it arrives in the delivery slot you chose." },
           ].map((step, i) => (
             <motion.div
               key={step.n}
@@ -128,7 +129,7 @@ export default function HomePage() {
       <section className="bg-surface py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between">
-            <SectionHeading align="left" eyebrow="Fresh this week" title="Featured Produce" />
+            <SectionHeading align="left" title="Featured produce" />
             <Button asChild variant="link" className="text-brand">
               <Link href="/marketplace">View all <ArrowRight className="h-4 w-4" /></Link>
             </Button>
@@ -143,7 +144,7 @@ export default function HomePage() {
 
       {/* ============== FEATURED FARMS ============== */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow="Meet the growers" title="Featured Farms" subtitle="Real farms, real families, real food." />
+        <SectionHeading title="Featured farms" subtitle="Real farms, real families, real food." />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {featuredFarms.map((farm) => (
             <div key={farm.id} className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_1px_3px_rgba(26,60,43,0.06)] transition-shadow hover:shadow-[0_12px_30px_rgba(26,60,43,0.12)]">
@@ -193,7 +194,7 @@ export default function HomePage() {
       {/* ============== FLASH SALES ============== */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between">
-          <SectionHeading align="left" eyebrow="Limited time" title="Flash Sales" />
+          <SectionHeading align="left" title="Flash sales" />
           <Button asChild variant="link" className="text-brand"><Link href="/flash-sales">See all deals <ArrowRight className="h-4 w-4" /></Link></Button>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -235,58 +236,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============== IMPACT STATS ============== */}
-      <section className="bg-[#14301F] py-16">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 text-center sm:grid-cols-3 sm:px-6 lg:px-8">
-          {[
-            { prefix: "£", to: 2.3, decimals: 1, suffix: "M", label: "Paid directly to farmers" },
-            { to: 890, suffix: " t", label: "Food waste prevented" },
-            { to: 12400, suffix: " t", label: "CO₂ emissions offset" },
-          ].map((s) => (
-            <div key={s.label}>
-              <Counter to={s.to} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} className="font-playfair text-4xl font-bold text-[#C8832A]" />
-              <p className="mt-2 text-sm text-white/70">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ============== TESTIMONIALS ============== */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow="Loved by households" title="What Our Customers Say" />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((t) => (
-            <div key={t.id} className="rounded-2xl border border-line bg-surface p-7 shadow-[0_1px_3px_rgba(26,60,43,0.06)]">
-              <Quote className="h-7 w-7 text-[#C8832A]/40" />
-              <p className="mt-3 text-sm leading-relaxed text-fg">&ldquo;{t.quote}&rdquo;</p>
-              <div className="mt-5 flex items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={t.avatar} alt={t.name} className="h-11 w-11 rounded-full object-cover" />
-                <div>
-                  <p className="text-sm font-semibold text-fg">{t.name}</p>
-                  <p className="text-xs text-mut">{t.location}</p>
-                </div>
-                <Stars rating={t.rating} className="ml-auto" />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* ============== FOR FARMERS / ENTERPRISES ============== */}
       <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
         <div className="grid overflow-hidden rounded-3xl md:grid-cols-2">
           <div className="bg-[#1A3C2B] p-10 sm:p-12">
             <Sprout className="h-9 w-9 text-[#C8832A]" />
-            <h3 className="mt-4 font-playfair text-2xl font-bold text-white">For Farmers</h3>
-            <p className="mt-2 text-white/75">Reach thousands of local customers, set your own prices and get paid fairly. Free tools for inventory, orders and analytics.</p>
+            <h3 className="mt-4 font-playfair text-2xl font-bold text-white">For farmers and makers</h3>
+            <p className="mt-2 text-white/80">Set your own prices, harvest only what&apos;s sold each week, and get paid straight to your bank through Stripe.</p>
             <Button asChild className="mt-6 bg-surface text-brand hover:bg-white/90"><Link href="/register">Become a seller</Link></Button>
           </div>
           <div className="bg-[#C8832A] p-10 sm:p-12">
             <Building2 className="h-9 w-9 text-white" />
-            <h3 className="mt-4 font-playfair text-2xl font-bold text-white">For Enterprises</h3>
-            <p className="mt-2 text-white/85">Restaurants, retailers and government buyers — source British produce at scale with full traceability and bulk pricing.</p>
-            <Button asChild className="mt-6 bg-[#1A3C2B] text-white hover:bg-[#1A3C2B]/90"><Link href="/register">Talk to us</Link></Button>
+            <h3 className="mt-4 font-playfair text-2xl font-bold text-white">For restaurants and cafés</h3>
+            <p className="mt-2 text-white/90">Set a standing weekly order from nearby farms, get one consolidated delivery, and keep a traceability record for every dish.</p>
+            <Button asChild className="mt-6 bg-[#1A3C2B] text-white hover:bg-[#1A3C2B]/90"><Link href="/for-kitchens">See how it works for kitchens</Link></Button>
           </div>
         </div>
       </section>
@@ -295,22 +258,15 @@ export default function HomePage() {
 }
 
 function SectionHeading({
-  eyebrow, title, subtitle, align = "center",
+  title, subtitle, align = "center",
 }: {
-  eyebrow?: string
   title: string
   subtitle?: string
   align?: "center" | "left"
 }) {
   return (
     <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      {eyebrow && (
-        <span
-          className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C8832A]"
-          dangerouslySetInnerHTML={{ __html: eyebrow }}
-        />
-      )}
-      <h2 className="mt-2 font-playfair text-3xl font-bold text-fg sm:text-4xl">{title}</h2>
+      <h2 className="font-playfair text-3xl font-bold text-fg sm:text-4xl">{title}</h2>
       {subtitle && <p className="mt-3 text-mut">{subtitle}</p>}
     </div>
   )

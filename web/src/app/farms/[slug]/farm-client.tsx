@@ -1,5 +1,4 @@
 "use client"
-import Link from "next/link"
 import {
   MapPin, ShieldCheck, Heart, Share2, Calendar, Ruler, CheckCircle2, Star,
 } from "lucide-react"

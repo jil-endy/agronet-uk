@@ -61,9 +61,12 @@ function Checkout() {
   const { user } = useAuth()
 
   const [step, setStep] = useState(1)
-  const [values, setValues] = useState<Record<Field, string>>({
-    name: "", email: "", phone: "", addressLine1: "", city: "", postcode: "",
-  })
+  // Only what the user has typed; account details fill any field they haven't touched.
+  const [typed, setTyped] = useState<Partial<Record<Field, string>>>({})
+  const accountDefaults: Partial<Record<Field, string>> = { name: user?.name, email: user?.email }
+  const values = Object.fromEntries(
+    FIELD_ORDER.map((f) => [f, typed[f] ?? accountDefaults[f] ?? ""])
+  ) as Record<Field, string>
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({})
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [slot, setSlot] = useState<SlotId>("morning")
@@ -75,12 +78,6 @@ function Checkout() {
   const [submitting, setSubmitting] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
   const refs = useRef<Partial<Record<Field, HTMLInputElement | null>>>({})
-
-  // Prefill from the signed-in profile once.
-  useEffect(() => {
-    if (!user) return
-    setValues((v) => ({ ...v, name: v.name || user.name, email: v.email || user.email }))
-  }, [user])
 
   useEffect(() => {
     if (searchParams.get("cancelled")) toast.info("Payment cancelled — your basket is still here.")
@@ -104,7 +101,7 @@ function Checkout() {
   }
 
   const setValue = (f: Field, v: string) => {
-    setValues((s) => ({ ...s, [f]: v }))
+    setTyped((s) => ({ ...s, [f]: v }))
     // Once a field has been left, keep it honest as the user corrects it.
     if (touched[f]) setErrors((e) => ({ ...e, [f]: validate(f, v) ?? undefined }))
   }

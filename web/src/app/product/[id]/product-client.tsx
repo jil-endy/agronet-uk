@@ -11,6 +11,7 @@ import { Progress } from "@/components/ui/progress"
 import { Separator } from "@/components/ui/separator"
 import { Stars } from "@/components/shared/stars"
 import { ProductCard } from "@/components/shared/product-card"
+import { SafeImage } from "@/components/shared/safe-image"
 import { useCart } from "@/lib/context/cart-context"
 import { useData } from "@/lib/context/data-context"
 import { useAuth } from "@/lib/context/auth-context"
@@ -60,7 +61,7 @@ export default function ProductClient({ product, farm, related, reviews, catalog
   })
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 pb-28 pt-8 sm:px-6 lg:px-8 lg:pb-8">
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-mut">
         <Link href="/marketplace" className="hover:text-brand">Marketplace</Link>
         <span className="mx-2">/</span>
@@ -71,8 +72,7 @@ export default function ProductClient({ product, farm, related, reviews, catalog
         {/* Gallery */}
         <div>
           <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={product.images[activeImg]} alt={product.name} className="aspect-square w-full object-cover" />
+            <SafeImage src={product.images[activeImg]} alt={product.name} placeholderLabel={product.name} className="aspect-square w-full object-cover" />
           </div>
           <div className="mt-3 flex gap-3">
             {product.images.map((src, i) => (
@@ -274,6 +274,19 @@ export default function ProductClient({ product, farm, related, reviews, catalog
           </div>
         </section>
       )}
+
+      {/* Mobile: keep the price and add button in reach while scrolling */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur lg:hidden">
+        <div className="mx-auto flex max-w-7xl items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold text-fg">{product.name}</p>
+            <p className="text-xs text-mut">£{product.price.toFixed(2)} per {product.unit}</p>
+          </div>
+          <Button disabled={soldOut} onClick={() => { addItem(product, qty); toast.success(`${qty} × ${product.name} added to basket`) }}>
+            <ShoppingCart className="h-4 w-4" aria-hidden="true" /> {soldOut ? "Sold out" : `Add${qty > 1 ? ` ${qty}` : ""} · £${(product.price * qty).toFixed(2)}`}
+          </Button>
+        </div>
+      </div>
 
       {/* Recently viewed */}
       {(() => {

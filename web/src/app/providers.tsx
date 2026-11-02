@@ -8,7 +8,7 @@ import { DataProvider } from '@/lib/context/data-context'
 import { CartProvider } from '@/lib/context/cart-context'
 import { CommandPalette } from '@/components/shared/command-palette'
 import { CompareBar } from '@/components/shared/compare-bar'
-import { LiveActivity } from '@/components/shared/live-activity'
+import { ImageFallback } from '@/components/shared/image-fallback'
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient({
@@ -30,7 +30,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
               {children}
               <CommandPalette />
               <CompareBar />
-              <LiveActivity />
+              <ImageFallback />
               <Toaster richColors position="top-right" />
             </CartProvider>
           </DataProvider>
