@@ -44,45 +44,63 @@ AgroNet UK is a full-featured marketplace where consumers, farmers, B2B buyers, 
 
 | Layer | Tech |
 |-------|------|
-| Framework | Next.js (App Router, Turbopack) + React 19 |
+| Framework | Next.js 16 (App Router, Turbopack) + React 19 |
 | Language | TypeScript |
-| Styling | Tailwind CSS + custom design system |
-| UI | Radix UI primitives, custom components, Lucide icons |
-| Charts | Recharts |
-| Animation | Framer Motion |
-| Search | cmdk |
-| State | React Context + localStorage persistence |
-| Backend (optional API) | NestJS + TypeORM + PostgreSQL |
+| Data | PostgreSQL (Supabase) via Prisma 7 |
+| Payments | Stripe Checkout + Stripe Connect (separate charges and transfers) |
+| Styling | Tailwind CSS 4 + custom design system |
+| UI | Radix UI primitives, Lucide icons, Recharts, Framer Motion |
 
 ---
 
 ## 🚀 Getting Started
 
-The web app lives in `backend/agronet-uk`.
+The web app lives in `web/`.
 
 ```bash
-cd backend/agronet-uk
-npm install
-cp .env.example .env.local   # fill in if you wire up Supabase/Stripe
-npm run dev                  # http://localhost:3000
+cd web
+npm install                 # also generates the Prisma client
+cp .env.example .env.local  # everything is optional
+npm run dev                 # http://localhost:3000
 ```
 
-Production build:
+With no environment variables the app runs on bundled demo data and checkout
+runs in demo mode. To use a real database and payments:
 
 ```bash
-npm run build
-npm run start
+# 1. Database (Supabase or any Postgres)
+#    set DATABASE_URL in .env.local, then:
+npm run db:migrate -- --name init   # creates prisma/migrations and the tables
+npm run db:seed                     # loads the demo farms and products
+
+# 2. Stripe (test mode)
+#    set STRIPE_SECRET_KEY, then forward webhooks while developing:
+stripe listen --forward-to localhost:3000/api/stripe/webhook
+#    and put the printed whsec_… into STRIPE_WEBHOOK_SECRET
 ```
 
-> The app runs fully on rich mock data out of the box — no backend or database required for the demo.
+### How an order flows
 
-### Optional NestJS API
+1. `POST /api/checkout` validates the form, re-prices the basket from the
+   database, checks stock and creates a `PENDING_PAYMENT` order.
+2. The buyer pays on Stripe's hosted page (card details never reach AgroNet).
+3. `POST /api/stripe/webhook` marks the order `PAID` once, reduces stock, and
+   transfers each farm its share minus the platform fee (`PLATFORM_FEE_BPS`)
+   to the farm's connected Stripe account.
 
-```bash
-cd backend
-npm install
-npm run start:dev            # requires a local PostgreSQL
-```
+Farms need a `stripeAccountId` (a Stripe Connect account) to receive transfers.
+Until a farm finishes onboarding, its share stays in the platform balance.
+
+### Not done yet
+
+- **Accounts are still demo-only.** Login is client-side; Supabase Auth is the
+  next step, then farm Stripe onboarding and order history per user.
+- Reviews, events, recipes, rewards and the wallet still use demo data.
+
+### Legacy NestJS API
+
+The original NestJS service is kept in `legacy/nest-api` for reference and is
+no longer used by the web app.
 
 ---
 
@@ -90,13 +108,13 @@ npm run start:dev            # requires a local PostgreSQL
 
 ```
 agronet-uk/
-├─ backend/
-│  ├─ agronet-uk/          # Next.js web app (the main product)
-│  │  ├─ src/app/          # routes & pages
-│  │  ├─ src/components/   # UI, layout & shared components
-│  │  ├─ src/lib/          # contexts, mock data, utils
-│  │  └─ middleware.ts     # route protection
-│  └─ src/                 # NestJS API (auth, products, orders…)
+├─ web/                     # Next.js app (the product)
+│  ├─ prisma/               # schema.prisma, seed.ts
+│  ├─ src/app/              # routes, pages and API routes (api/checkout, api/stripe/webhook)
+│  ├─ src/components/       # UI, layout & shared components
+│  ├─ src/lib/              # db, catalog, orders, stripe, contexts, demo data
+│  └─ src/proxy.ts          # route protection (Next.js 16 "proxy")
+├─ legacy/nest-api/         # retired NestJS API
 └─ README.md
 ```
 
@@ -120,6 +138,10 @@ On the login page, the email prefix picks a role:
 | `npm run build` | Production build |
 | `npm run start` | Run production build |
 | `npm run lint` | Lint |
+| `npm run typecheck` | TypeScript check |
+| `npm run db:migrate` | Create/apply migrations (dev) |
+| `npm run db:deploy` | Apply migrations (production) |
+| `npm run db:seed` | Load demo farms and products |
 
 ---
 

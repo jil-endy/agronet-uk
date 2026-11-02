@@ -4,7 +4,7 @@
     {
       "name": "agronet",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "backend/agronet-uk", "run", "start"],
+      "runtimeArgs": ["--prefix", "web", "run", "start"],
       "port": 3000
     }
   ]
